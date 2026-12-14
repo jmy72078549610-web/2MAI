@@ -1,0 +1,2676 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한림디자인고등학교 전공 맞춤형 AI 융합교육 워크숍</title>
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#090E1A',
+              900: '#0F172A',
+              800: '#1E293B',
+            },
+            neon: {
+              blue: '#38BDF8',
+              teal: '#2DD4BF',
+              lime: '#A3E635',
+              gold: '#FACC15',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #090E1A;
+      color: #F8FAFC;
+      font-family: 'Pretendard', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.38);
+    }
+
+    .glass-panel {
+      background: rgba(30, 41, 59, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38BDF8 0%, #2DD4BF 50%, #A3E635 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090E1A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+
+    /* Certificate Print & Styling */
+    .certificate-frame {
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+      color: #0f172a;
+      border: 12px solid #090E1A;
+      outline: 3px solid #FACC15;
+      outline-offset: -8px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificatePrintArea, #certificatePrintArea * {
+        visibility: visible;
+      }
+      #certificatePrintArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 20px;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-400 selection:text-slate-950">
+
+  <!-- ==================== WORKSHOP ACCESS GATE MODAL ==================== -->
+  <div id="accessGateOverlay" class="fixed inset-0 z-50 bg-navy-950/95 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-sky-400/30 shadow-2xl space-y-6 relative overflow-hidden">
+      <div class="absolute -right-12 -top-12 w-40 h-40 bg-sky-400/15 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute -left-12 -bottom-12 w-40 h-40 bg-lime-400/15 rounded-full blur-2xl pointer-events-none"></div>
+
+      <!-- Brand & Intro -->
+      <div class="text-center space-y-2.5 relative z-10">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 via-teal-400 to-lime-400 p-0.5 mx-auto shadow-lg shadow-sky-400/20">
+          <div class="w-full h-full bg-navy-950 rounded-[14px] flex items-center justify-center">
+            <i class="fa-solid fa-wand-magic-sparkles text-sky-400 text-2xl"></i>
+          </div>
+        </div>
+        <div class="inline-block px-3 py-0.5 rounded-full bg-sky-400/15 border border-sky-400/30 text-sky-300 text-[11px] font-extrabold tracking-wide">
+          HALLIM DESIGN HIGH SCHOOL · AI WORKSHOP
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">
+          한림디자인고등학교<br/>전공 맞춤형 AI 융합교육 실습실
+        </h2>
+        <p class="text-xs text-slate-300 leading-relaxed pt-1">
+          5개 학과 맞춤형 기획·시안·데이터 분석부터 바이브 코딩 프로토타입과 이수증 발급까지 한 번에 진행하는 올인원 실습 웹앱입니다.
+        </p>
+        <div class="p-2.5 rounded-xl bg-teal-400/10 border border-teal-400/30 text-[11px] sm:text-xs font-bold text-teal-300">
+          <i class="fa-solid fa-bullseye mr-1 text-lime-400"></i> 교육목표: 전공 문제를 AI 기획·데이터·바이브 코딩으로 직접 해결하기
+        </div>
+      </div>
+
+      <!-- Access Code Input -->
+      <div class="space-y-3 relative z-10">
+        <div>
+          <label for="workshopAccessCodeInput" class="block text-xs font-bold text-slate-300 mb-1.5 text-center">
+            사전 부여받은 수강생 인증번호를 입력하세요
+          </label>
+          <input
+            type="text"
+            id="workshopAccessCodeInput"
+            maxlength="8"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="인증번호 8자리 입력"
+            onkeydown="if(event.key==='Enter'){ event.preventDefault(); verifyWorkshopAccessCode(); }"
+            class="relative z-20 w-full bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-2xl px-4 py-3.5 text-center text-lg font-mono font-extrabold tracking-widest uppercase text-sky-300 placeholder:text-slate-600 focus:outline-none transition"
+          />
+          <p id="accessCodeErrorMsg" class="hidden text-center text-xs font-bold text-rose-400 mt-2">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i>유효하지 않은 인증번호입니다. 부여받은 번호를 확인해 주세요.
+          </p>
+        </div>
+
+        <button
+          onclick="verifyWorkshopAccessCode()"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 via-teal-400 to-lime-400 text-slate-950 font-extrabold text-sm hover:opacity-95 transition shadow-lg shadow-teal-400/20 flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>인증번호 확인 및 실습실 입장</span>
+        </button>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="text-center text-[11px] text-slate-500 pt-2 border-t border-slate-800/80 relative z-10">
+        2M 인재개발원 · 한국AI크리에이터진흥원 | 문의: 010-2490-9610
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Official Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-sky-400/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 via-teal-400 to-lime-400 p-0.5 flex-shrink-0 shadow-lg shadow-sky-500/20">
+            <div class="w-full h-full bg-navy-950 rounded-[10px] flex items-center justify-center">
+              <i class="fa-solid fa-wand-magic-sparkles text-sky-400 text-lg"></i>
+            </div>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/30">
+                HALLIM DESIGN HIGH SCHOOL
+              </span>
+            </div>
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white mt-0.5">
+              한림디자인고등학교 전공 맞춤형 AI 융합교육
+            </h1>
+            <p class="text-xs text-slate-400">
+              AI 리터러시 및 데이터 기반 바이브 코딩 실무 과정 (이론 20% + 실습 80% 프로젝트 워크숍)
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Progress & Admin -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Authenticated Code Pill -->
+          <div id="activeAccessCodeBadge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-sky-400/10 border border-sky-400/30 text-[11px] font-mono font-bold text-sky-300">
+            <i class="fa-solid fa-key text-teal-400"></i>
+            <span id="activeAccessCodeText">2MAI0100</span>
+          </div>
+
+          <!-- Progress Pill -->
+          <button onclick="switchTab('tab5')" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl glass-panel hover:border-lime-400/50 transition text-left">
+            <div>
+              <div class="flex items-center justify-between gap-3 text-[11px] font-semibold">
+                <span class="text-slate-300">나의 실습 진행률</span>
+                <span id="headerProgressText" class="text-lime-400 font-bold">0%</span>
+              </div>
+              <div class="w-24 sm:w-28 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
+                <div id="headerProgressBar" class="h-full bg-gradient-to-r from-sky-400 via-teal-400 to-lime-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+            <span class="px-2 py-1 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/30 text-xs font-bold whitespace-nowrap">
+              <i class="fa-solid fa-award mr-1"></i>이수증 발급
+            </span>
+          </button>
+
+          <!-- Instructor/Admin Mode Button -->
+          <button onclick="openAdminModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/50 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-user-shield text-amber-400"></i>
+            <span>강사/관리자 모드</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Major Switcher & Student Info Bar -->
+      <div class="mt-3.5 pt-3 border-t border-slate-800/90 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <!-- 5 Majors Switcher -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 xl:pb-0" id="majorButtons">
+          <span class="text-xs font-bold text-slate-400 mr-1 whitespace-nowrap"><i class="fa-solid fa-layer-group text-sky-400 mr-1"></i>전공 선택:</span>
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Student Profile Quick Bar -->
+        <div class="flex flex-wrap items-center gap-2 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-800">
+          <span class="text-xs text-teal-400 font-semibold whitespace-nowrap"><i class="fa-solid fa-id-card mr-1"></i>학습자 정보:</span>
+          <input type="text" id="studentMajorDisplay" readonly class="w-24 bg-slate-800/70 text-sky-300 text-xs font-bold px-2 py-1 rounded-lg border border-slate-700 text-center" value="뷰티과" />
+          <input type="text" id="studentClassInput" placeholder="학년/반 (예: 2학년 1반)" oninput="saveStudentInfo()" class="w-32 sm:w-36 bg-slate-800 text-white text-xs px-2.5 py-1 rounded-lg border border-slate-700 focus:border-sky-400 focus:outline-none" />
+          <input type="text" id="studentNameInput" placeholder="이름 입력" oninput="saveStudentInfo()" class="w-24 sm:w-28 bg-slate-800 text-white text-xs px-2.5 py-1 rounded-lg border border-slate-700 focus:border-sky-400 focus:outline-none" />
+          <span id="saveStatusBadge" class="text-[11px] text-lime-400 hidden sm:inline"><i class="fa-solid fa-check-circle"></i> 자동저장됨</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5">
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 p-1.5 rounded-2xl glass-card">
+      <button onclick="switchTab('tab1')" id="nav-tab1" class="tab-btn active flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span>1. 커리큘럼 & 평가</span>
+      </button>
+      <button onclick="switchTab('tab2')" id="nav-tab2" class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        <i class="fa-solid fa-palette"></i>
+        <span>2. 기획 & 비주얼 시안</span>
+      </button>
+      <button onclick="switchTab('tab3')" id="nav-tab3" class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>3. 전공 데이터 분석</span>
+      </button>
+      <button onclick="switchTab('tab4')" id="nav-tab4" class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        <i class="fa-solid fa-code"></i>
+        <span>4. 바이브 코딩 실습</span>
+      </button>
+      <button onclick="switchTab('tab5')" id="nav-tab5" class="tab-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+        <i class="fa-solid fa-certificate"></i>
+        <span>5. 포트폴리오 & 이수증</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== TAB 1: 커리큘럼 & 4단계 로드맵 ==================== -->
+    <section id="tab1" class="tab-content space-y-6">
+      <!-- Hero Banner -->
+      <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-56 h-56 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-56 h-56 bg-lime-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+          <div class="space-y-2 max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-400/15 text-teal-300 border border-teal-400/30">
+              <i class="fa-solid fa-sparkles"></i> <span id="heroMajorBadge">뷰티과</span> 맞춤형 프로젝트 워크숍 안내
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+              단순 AI 툴 사용을 넘어, <span class="gradient-text">여러분의 전공 문제를 해결하는</span> 실무 프로젝트
+            </h2>
+            <p id="heroMajorDesc" class="text-sm text-slate-300 leading-relaxed">
+              1차시에는 생성형 AI로 브랜드 기획과 패키지·텍스처 시안을 완성하고, 2차시에는 실제 고객 데이터 분석 근거를 결합해 바이브 코딩으로 인터랙티브 웹·앱 프로토타입까지 직접 구현합니다.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 flex-shrink-0">
+            <button onclick="switchTab('tab2')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-teal-400 text-slate-950 font-extrabold text-sm hover:opacity-95 transition shadow-lg shadow-sky-400/20 flex items-center justify-center gap-2">
+              <span>STEP 1-1 실습 시작하기</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <div class="text-[11px] text-center text-slate-400">
+              준비물: 인터넷 PC/노트북 + <span class="text-amber-300 font-semibold">구글 계정</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Curriculum Roadmap -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+            <i class="fa-solid fa-route text-sky-400"></i> 2차시 연계형 4단계 실습 로드맵
+          </h3>
+          <span class="text-xs text-slate-400">차시별 100분 운영: 도입(15분) · 시연(15분) · 실습(55분) · 정리(15분)</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="roadmapCards">
+          <!-- Injected dynamically based on selected major -->
+        </div>
+      </div>
+
+      <!-- Time Allocation & Recommended Free AI Tools -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Time Breakdown -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <h4 class="text-base font-extrabold text-white flex items-center gap-2">
+            <i class="fa-solid fa-clock text-teal-400"></i> 차시별 100분 수업 운영 비율
+          </h4>
+          <p class="text-xs text-slate-400">이론(20%) + 실습(80%) 중심의 몰입형 프로젝트 운영 구조입니다.</p>
+          
+          <div class="w-full h-5 rounded-full overflow-hidden flex text-[10px] font-extrabold text-slate-950">
+            <div class="bg-sky-400 flex items-center justify-center" style="width: 15%">도입 15m</div>
+            <div class="bg-teal-400 flex items-center justify-center" style="width: 15%">시연 15m</div>
+            <div class="bg-lime-400 flex items-center justify-center" style="width: 55%">전공 프로젝트 실습 55m</div>
+            <div class="bg-amber-400 flex items-center justify-center" style="width: 15%">정리 15m</div>
+          </div>
+
+          <ul class="space-y-2.5 text-xs">
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-900/70">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-400 mt-1 flex-shrink-0"></span>
+              <div>
+                <strong class="text-sky-300">도입 (15분):</strong> AI 핵심 원리, 저작권·윤리 가이드 및 학과별 우수 사례 분석
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-900/70">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-400 mt-1 flex-shrink-0"></span>
+              <div>
+                <strong class="text-teal-300">시연 (15분):</strong> 단계별 AI 도구 조작 및 프롬프트·바이브 코딩 라이브 시연
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-900/70">
+              <span class="w-2.5 h-2.5 rounded-full bg-lime-400 mt-1 flex-shrink-0"></span>
+              <div>
+                <strong class="text-lime-300">실습 (55분):</strong> 5개 학과 맞춤형 개인·모둠 단계별 프로젝트 집중 수행
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-900/70">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 mt-1 flex-shrink-0"></span>
+              <div>
+                <strong class="text-amber-300">정리 (15분):</strong> 결과물 시연 공유, 상호 피드백 및 윤리·팩트체크 점검
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Recommended Free AI Tools -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <h4 class="text-base font-extrabold text-white flex items-center gap-2">
+            <i class="fa-solid fa-toolbox text-sky-400"></i> 무료 실습 AI 도구 가이드
+          </h4>
+          <p class="text-xs text-slate-400">구글 계정 하나로 무료 버전 범위 내에서 모든 실습을 완료할 수 있습니다.</p>
+
+          <div class="space-y-2.5">
+            <a href="https://gemini.google.com" target="_blank" class="flex items-center justify-between p-3 rounded-xl glass-panel hover:border-sky-400/50 transition group">
+              <div>
+                <div class="text-xs font-bold text-sky-300">STEP 1-1 · 2-1 | Google Gemini</div>
+                <div class="text-[11px] text-slate-400">전공 브랜드 기획, 카피라이팅 및 CSV 데이터 분석</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-sky-400 text-xs"></i>
+            </a>
+
+            <a href="https://labs.google/fx/tools/image-fx" target="_blank" class="flex items-center justify-between p-3 rounded-xl glass-panel hover:border-teal-400/50 transition group">
+              <div>
+                <div class="text-xs font-bold text-teal-300">STEP 1-2 | Google ImageFX / Whisk</div>
+                <div class="text-[11px] text-slate-400">패키지, 룩북, 조형 오브제, 포스터, 배너 시안 생성</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-teal-400 text-xs"></i>
+            </a>
+
+            <a href="https://aistudio.google.com" target="_blank" class="flex items-center justify-between p-3 rounded-xl glass-panel hover:border-lime-400/50 transition group">
+              <div>
+                <div class="text-xs font-bold text-lime-300">STEP 2-2 | Google AI Studio</div>
+                <div class="text-[11px] text-slate-400">자연어 프롬프트 기반 바이브 코딩 웹·앱 빌드</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-lime-400 text-xs"></i>
+            </a>
+
+            <a href="https://claude.ai" target="_blank" class="flex items-center justify-between p-3 rounded-xl glass-panel hover:border-amber-400/50 transition group">
+              <div>
+                <div class="text-xs font-bold text-amber-300">보조 도구 | Claude Artifacts</div>
+                <div class="text-[11px] text-slate-400">실시간 화면 미리보기 기반 인터랙티브 프로토타입</div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 group-hover:text-amber-400 text-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Competency Evaluation Criteria (100 Points) -->
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-base font-extrabold text-white flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-amber-400"></i> 과정 중심 역량 평가 (100점)
+            </h4>
+            <span id="evalScoreBadge" class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold">
+              자가점검: 0 / 100점
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">각 단계 실습을 완료할 때마다 아래 체크박스를 클릭해 자가 진단을 진행하세요.</p>
+
+          <div class="space-y-2.5" id="evalChecklistContainer">
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-sky-400/40 cursor-pointer transition">
+              <input type="checkbox" class="eval-check mt-1 w-4 h-4 accent-sky-400 rounded" data-points="25" onchange="updateProgress()" />
+              <div class="text-xs">
+                <div class="font-bold text-white flex items-center justify-between">
+                  <span>1. 프롬프트 설계 및 윤리 준수</span>
+                  <span class="text-sky-400 font-extrabold">25점</span>
+                </div>
+                <p class="text-slate-400 mt-0.5">목적 부합성 및 저작권·초상권·팩트체크 준수 여부</p>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-teal-400/40 cursor-pointer transition">
+              <input type="checkbox" class="eval-check mt-1 w-4 h-4 accent-teal-400 rounded" data-points="25" onchange="updateProgress()" />
+              <div class="text-xs">
+                <div class="font-bold text-white flex items-center justify-between">
+                  <span>2. 전공 비주얼 시안 완성도</span>
+                  <span class="text-teal-400 font-extrabold">25점</span>
+                </div>
+                <p class="text-slate-400 mt-0.5">학과 콘셉트 반영도 및 시각적 표현력·심미성</p>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-lime-400/40 cursor-pointer transition">
+              <input type="checkbox" class="eval-check mt-1 w-4 h-4 accent-lime-400 rounded" data-points="25" onchange="updateProgress()" />
+              <div class="text-xs">
+                <div class="font-bold text-white flex items-center justify-between">
+                  <span>3. 데이터 해석 및 근거 도출</span>
+                  <span class="text-lime-400 font-extrabold">25점</span>
+                </div>
+                <p class="text-slate-400 mt-0.5">전공 데이터 기반 의사결정 논리성 및 개선안 타당성</p>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-amber-400/40 cursor-pointer transition">
+              <input type="checkbox" class="eval-check mt-1 w-4 h-4 accent-amber-400 rounded" data-points="25" onchange="updateProgress()" />
+              <div class="text-xs">
+                <div class="font-bold text-white flex items-center justify-between">
+                  <span>4. 바이브 코딩 구현 및 발표</span>
+                  <span class="text-amber-400 font-extrabold">25점</span>
+                </div>
+                <p class="text-slate-400 mt-0.5">웹·앱 프로토타입 정상 동작 및 기획 의도 전달력</p>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certificate Issuance Requirements Banner in Tab 1 -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 border border-amber-400/30 bg-amber-400/5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-amber-300 flex items-center gap-2">
+            <i class="fa-solid fa-award"></i> 공식 이수증 발급 필수 조건 및 수료 기준 안내
+          </h3>
+          <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
+            권장 수료 기준: 역량 평가 80점 이상 · 4대 요건 충족
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-extrabold text-sky-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-key"></i> 1. 교육 인증번호 입장
+            </div>
+            <p class="text-slate-300 leading-relaxed">강사로부터 부여받은 고유 인증번호로 워크숍 시스템에 정상 접속한 참여자</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-extrabold text-teal-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-layer-group"></i> 2. 1·2차시 4단계 실습 완수
+            </div>
+            <p class="text-slate-300 leading-relaxed">기획 프롬프트(1-1), 비주얼 시안(1-2), 데이터 분석(2-1), 바이브 코딩(2-2) 전 과정 수행</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-extrabold text-lime-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-shield-halved"></i> 3. AI 윤리·저작권 점검
+            </div>
+            <p class="text-slate-300 leading-relaxed">저작권·초상권 유의사항 준수 및 생성 결과물 팩트체크 3대 자가점검 완료</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+            <div class="font-extrabold text-amber-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-file-signature"></i> 4. 포트폴리오 최종 제출
+            </div>
+            <p class="text-slate-300 leading-relaxed">[5. 포트폴리오 & 이수증] 탭에서 학반·이름, 프로젝트 요약 및 소감 제출 완료</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: STEP 1-1 & 1-2 프롬프트 빌더 & 비주얼 시안 ==================== -->
+    <section id="tab2" class="tab-content hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-400">1차시 (2026.12.15) · STEP 1-1 & STEP 1-2</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">
+              P-T-C-F 기획 프롬프트 빌더 & 비주얼 시안 스튜디오
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              여러분의 <span id="tab2MajorName" class="text-sky-300 font-bold">뷰티과</span> 프로젝트 키워드를 입력하면 기획안 생성 프롬프트와 이미지 생성 AI용 영문 시안 프롬프트가 자동 완성됩니다.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://gemini.google.com" target="_blank" class="px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 text-xs font-bold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-robot"></i> Gemini 바로 열기
+            </a>
+            <a href="https://chatgpt.com" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-comments"></i> ChatGPT 바로 열기
+            </a>
+            <a href="https://labs.google/fx/tools/image-fx" target="_blank" class="px-4 py-2 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/40 text-teal-300 text-xs font-bold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-image"></i> ImageFX 바로 열기
+            </a>
+          </div>
+        </div>
+
+        <!-- Input Controls -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-5">
+          <!-- 1. 브랜드 / 프로젝트 주제 + 예시 5종 -->
+          <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <label class="block text-xs font-extrabold text-sky-300 mb-1.5">1. 브랜드 / 프로젝트 주제</label>
+              <input type="text" id="pBrandTopic" oninput="clearPresetHighlight('topic'); generateStep1Prompts()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-sky-400 focus:outline-none" />
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-slate-400 mb-1.5 flex items-center gap-1">
+                <i class="fa-solid fa-wand-sparkles text-sky-400"></i>
+                <span>예시 5종 선택 적용:</span>
+              </div>
+              <div id="topicPresetsContainer" class="flex flex-wrap gap-1.5">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 핵심 타깃 고객층 + 예시 5종 -->
+          <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <label class="block text-xs font-extrabold text-teal-300 mb-1.5">2. 핵심 타깃 고객층</label>
+              <input type="text" id="pTargetAudience" oninput="clearPresetHighlight('target'); generateStep1Prompts()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-teal-400 focus:outline-none" />
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-slate-400 mb-1.5 flex items-center gap-1">
+                <i class="fa-solid fa-users text-teal-400"></i>
+                <span>예시 5종 선택 적용:</span>
+              </div>
+              <div id="targetPresetsContainer" class="flex flex-wrap gap-1.5">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. 비주얼 아트 스타일 + 예시 5종 -->
+          <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <label class="block text-xs font-extrabold text-lime-300 mb-1.5">3. 비주얼 아트 스타일 (영문 키워드 자동연동)</label>
+              <input type="text" id="pVisualStyle" oninput="clearPresetHighlight('style'); generateStep1Prompts()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-lime-100 font-mono focus:border-lime-400 focus:outline-none" />
+            </div>
+            <div>
+              <div class="text-[11px] font-bold text-slate-400 mb-1.5 flex items-center gap-1">
+                <i class="fa-solid fa-palette text-lime-400"></i>
+                <span>예시 5종 선택 적용:</span>
+              </div>
+              <div id="stylePresetsContainer" class="flex flex-wrap gap-1.5">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 시안 화면 비율 (Aspect Ratio) -->
+        <div class="mt-4 glass-panel rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-amber-300">4. 시안 화면 비율 (Aspect Ratio)</label>
+            <p class="text-[11px] text-slate-400">매체 용도(인스타그램 피드 1:1, 릴스/쇼츠 9:16, 웹 배너/프레젠테이션 16:9)에 맞춰 비율을 선택하세요.</p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 sm:w-80" id="aspectRatioGroup">
+            <button type="button" onclick="setAspectRatio('1:1')" class="ratio-btn active py-2 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-xs border border-sky-400">1:1 정방형</button>
+            <button type="button" onclick="setAspectRatio('9:16')" class="ratio-btn py-2 rounded-xl bg-slate-900 text-slate-300 font-bold text-xs border border-slate-700">9:16 세로</button>
+            <button type="button" onclick="setAspectRatio('16:9')" class="ratio-btn py-2 rounded-xl bg-slate-900 text-slate-300 font-bold text-xs border border-slate-700">16:9 가로</button>
+          </div>
+        </div>
+
+        <!-- Generated Prompts Output -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6">
+          <!-- STEP 1-1 Text Prompt -->
+          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-400/15 text-sky-300 text-xs font-extrabold">
+                  STEP 1-1 | 텍스트 AI 기획 프롬프트 (P-T-C-F 구조)
+                </span>
+                <button onclick="copyTextById('step1TextPrompt', '기획 프롬프트가 복사되었습니다! Gemini에 붙여넣으세요.')" class="px-3 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5">
+                  <i class="fa-regular fa-copy"></i> 원클릭 복사
+                </button>
+              </div>
+              <textarea id="step1TextPrompt" rows="8" readonly class="w-full bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed focus:outline-none"></textarea>
+            </div>
+            <div class="text-[11px] text-slate-400 bg-slate-900/70 p-2.5 rounded-xl">
+              <strong class="text-sky-300">실습 팁:</strong> Gemini가 제안한 브랜드명과 슬로건 중 가장 마음에 드는 안을 선택해 5번 탭 포트폴리오에 기록하세요.
+            </div>
+          </div>
+
+          <!-- STEP 1-2 Image Prompt -->
+          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-teal-400/15 text-teal-300 text-xs font-extrabold">
+                  STEP 1-2 | 이미지 생성 AI 비주얼 시안 프롬프트 (영문)
+                </span>
+                <button onclick="copyTextById('step1ImagePrompt', '비주얼 시안 프롬프트가 복사되었습니다! ImageFX에 붙여넣으세요.')" class="px-3 py-1.5 rounded-lg bg-teal-400 hover:bg-teal-300 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5">
+                  <i class="fa-regular fa-copy"></i> 원클릭 복사
+                </button>
+              </div>
+              <textarea id="step1ImagePrompt" rows="8" readonly class="w-full bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-teal-100 leading-relaxed focus:outline-none font-mono"></textarea>
+            </div>
+            <div class="text-[11px] text-slate-400 bg-slate-900/70 p-2.5 rounded-xl">
+              <strong class="text-teal-300">산출물 미션:</strong> <span id="tab2VisualMission">메인 패키지 목업 1장 + 텍스처 무드컷 1장 총 2종의 비주얼 시안을 생성해 저장하세요.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Ethics & Copyright 3-Point Self-Check -->
+        <div class="mt-6 p-5 rounded-2xl bg-amber-400/5 border border-amber-400/30">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm sm:text-base font-extrabold text-amber-300 flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved"></i> AI 윤리 · 저작권 · 팩트체크 3대 자가점검 (필수 완료)
+            </h3>
+            <span id="ethicsStatusBadge" class="text-xs font-bold text-slate-400">0 / 3 항목 점검 완료</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer hover:border-amber-400/50 transition">
+              <input type="checkbox" class="ethics-check mt-0.5 w-4 h-4 accent-amber-400" onchange="checkEthicsComplete()" />
+              <span class="text-xs text-slate-300">
+                <strong class="text-white block mb-0.5">1. 저작권 및 상표권 침해 방지</strong>
+                특정 실존 브랜드 로고, 유명 캐릭터, 현존 작가의 화풍을 그대로 복제하지 않았습니다.
+              </span>
+            </label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer hover:border-amber-400/50 transition">
+              <input type="checkbox" class="ethics-check mt-0.5 w-4 h-4 accent-amber-400" onchange="checkEthicsComplete()" />
+              <span class="text-xs text-slate-300">
+                <strong class="text-white block mb-0.5">2. 초상권 및 딥페이크 윤리 준수</strong>
+                실존 인물(연예인·친구·교사)의 얼굴을 무단 합성하거나 왜곡하지 않았습니다.
+              </span>
+            </label>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 cursor-pointer hover:border-amber-400/50 transition">
+              <input type="checkbox" class="ethics-check mt-0.5 w-4 h-4 accent-amber-400" onchange="checkEthicsComplete()" />
+              <span class="text-xs text-slate-300">
+                <strong class="text-white block mb-0.5">3. 할루시네이션(환각) 팩트체크</strong>
+                AI가 생성한 통계·성분·소재·법규 정보의 사실 여부를 직접 검증했습니다.
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: STEP 2-1 전공 데이터 리터러시 & AI 인사이트 Lab ==================== -->
+    <section id="tab3" class="tab-content hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 space-y-6">
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold text-lime-400">2차시 1교시 (2026.12.22) · STEP 2-1</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">
+              전공 데이터 리터러시 & AI 인사이트 분석 Lab
+            </h2>
+            <p id="dataDatasetTitle" class="text-xs sm:text-sm text-slate-400 mt-1">
+              뷰티과 실습 데이터셋: 피부타입별 트러블 고민 및 스킨케어 재구매율 데이터
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="downloadMajorCSV()" class="px-4 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5 shadow-lg shadow-lime-400/15">
+              <i class="fa-solid fa-file-csv text-sm"></i> 샘플 CSV 다운로드
+            </button>
+            <button onclick="copyDataPrompt()" class="px-4 py-2.5 rounded-xl bg-sky-400/20 hover:bg-sky-400/30 border border-sky-400/40 text-sky-300 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> AI 분석 프롬프트 복사
+            </button>
+          </div>
+        </div>
+
+        <!-- Chart + Table Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Chart Box -->
+          <div class="lg:col-span-6 glass-panel rounded-2xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                <i class="fa-solid fa-chart-column text-sky-400"></i> 데이터 시각화 프리뷰
+              </h3>
+              <div class="flex gap-1.5">
+                <button onclick="changeChartType('bar')" class="chart-type-btn px-2.5 py-1 rounded-lg bg-sky-400 text-slate-950 text-[11px] font-bold">막대</button>
+                <button onclick="changeChartType('line')" class="chart-type-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[11px] font-bold">꺾은선</button>
+                <button onclick="changeChartType('doughnut')" class="chart-type-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[11px] font-bold">도넛</button>
+              </div>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="majorDataChart"></canvas>
+            </div>
+            <p id="chartGuideNote" class="text-[11px] text-slate-400 mt-3 bg-slate-900/70 p-2.5 rounded-xl">
+              <i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i> 차트에서 가장 높은 수치와 가장 낮은 수치를 비교해 개선 타깃을 선정해 보세요.
+            </p>
+          </div>
+
+          <!-- Data Table Box -->
+          <div class="lg:col-span-6 glass-panel rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-table text-teal-400"></i> 전공 샘플 데이터 테이블
+                </h3>
+                <span class="text-[11px] text-slate-400">CSV 다운로드 후 Gemini에 업로드 가능</span>
+              </div>
+              <div class="overflow-x-auto max-h-64 rounded-xl border border-slate-800">
+                <table class="w-full text-left text-xs" id="majorDataTable">
+                  <!-- Populated via JS -->
+                </table>
+              </div>
+            </div>
+            <div class="mt-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+              <div class="text-[11px] font-bold text-sky-300 mb-1">자동 생성된 AI 데이터 분석 프롬프트 미리보기:</div>
+              <p id="dataAnalysisPromptPreview" class="text-[11px] text-slate-300 line-clamp-2"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Data Insight Worksheet -->
+        <div class="glass-panel rounded-2xl p-5 space-y-4 border border-lime-400/25">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square text-lime-400"></i> 나의 데이터 분석 인사이트 & 개선 전략 워크시트
+            </h3>
+            <button onclick="saveInsightWorksheet()" class="px-3.5 py-1.5 rounded-xl bg-lime-400/20 hover:bg-lime-400/30 border border-lime-400/40 text-lime-300 text-xs font-bold transition">
+              <i class="fa-solid fa-floppy-disk mr-1"></i> 워크시트 임시저장
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">1. 데이터에서 발견한 핵심 문제점 / 패턴 (수치 근거 포함)</label>
+              <textarea id="insightFindingInput" rows="3" oninput="autoSaveField('insightFinding', this.value)" placeholder="예: 민감성 피부 고객군의 재구매율이 78%로 가장 높은 반면, 지성 피부군의 이탈률이 높고 트러블 진정 니즈가 큼을 확인함." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs sm:text-sm text-white focus:border-lime-400 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">2. 1차시 기획안에 반영할 데이터 기반 개선 전략</label>
+              <textarea id="insightStrategyInput" rows="3" oninput="autoSaveField('insightStrategy', this.value)" placeholder="예: 병풀 추출물 기반의 저자극 수분 진정 라인을 주력 패키지로 전면 배치하고, 피부타입 자가진단 웹 서비스를 런칭함." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs sm:text-sm text-white focus:border-lime-400 focus:outline-none"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: STEP 2-2 바이브 코딩 실습 & 라이브 샌드박스 ==================== -->
+    <section id="tab4" class="tab-content hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 space-y-6">
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold text-teal-400">2차시 2교시 (2026.12.22) · STEP 2-2</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">
+              바이브 코딩(Vibe Coding) 단계별 프롬프트 & 라이브 샌드박스
+            </h2>
+            <p id="vibeProjectSubtitle" class="text-xs sm:text-sm text-slate-400 mt-1">
+              뷰티과 추천 프로젝트: AI 퍼스널컬러 & 피부타입 자가진단 제품 추천 웹
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://aistudio.google.com" target="_blank" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-terminal"></i> Google AI Studio 열기
+            </a>
+            <a href="https://claude.ai" target="_blank" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-sparkles"></i> Claude Artifacts 열기
+            </a>
+          </div>
+        </div>
+
+        <!-- 3-Step Progressive Vibe Coding Prompts -->
+        <div>
+          <h3 class="text-sm font-extrabold text-white mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-stairs text-lime-400"></i> 실패 없는 3단계 점진적 바이브 코딩 프롬프트 (순서대로 복사해 AI에 입력)
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="vibeStepsContainer">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Built-in Live Code Preview Sandbox -->
+        <div class="glass-panel rounded-2xl p-5 border border-sky-400/30 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                <i class="fa-solid fa-laptop-code text-sky-400"></i> 내장 라이브 코드 미리보기 샌드박스 (실시간 실행기)
+              </h3>
+              <p class="text-xs text-slate-400">
+                AI가 생성한 단일 HTML 코드를 아래에 붙여넣거나, <strong class="text-teal-300">'전공 기본 프로토타입 템플릿 불러오기'</strong>를 눌러 바로 테스트해 보세요!
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="loadMajorStarterCode()" class="px-3.5 py-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> 전공 기본 템플릿 불러오기
+              </button>
+              <button onclick="runSandboxCode()" class="px-3.5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-play"></i> 코드 실행하기
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Code Editor -->
+            <div class="flex flex-col">
+              <div class="flex items-center justify-between bg-slate-950 px-3.5 py-2 rounded-t-xl border border-b-0 border-slate-800">
+                <span class="text-xs font-mono text-slate-400">index.html (HTML / CSS / JS)</span>
+                <button onclick="copyTextById('sandboxCodeInput', '샌드박스 코드가 복사되었습니다!')" class="text-[11px] text-sky-400 hover:underline">
+                  코드 복사
+                </button>
+              </div>
+              <textarea id="sandboxCodeInput" rows="14" placeholder="여기에 AI가 만들어준 HTML 코드를 붙여넣고 [코드 실행하기]를 누르세요..." class="w-full bg-slate-950 border border-slate-800 rounded-b-xl p-3.5 text-xs font-mono text-lime-200 focus:border-sky-400 focus:outline-none leading-relaxed"></textarea>
+            </div>
+
+            <!-- Live Iframe Preview -->
+            <div class="flex flex-col">
+              <div class="flex items-center justify-between bg-slate-900 px-3.5 py-2 rounded-t-xl border border-b-0 border-slate-700">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="text-xs font-bold text-slate-300 ml-1.5">실시간 웹·앱 프로토타입 화면</span>
+                </div>
+                <span class="text-[11px] text-teal-400 font-semibold">Interactive Preview</span>
+              </div>
+              <iframe id="sandboxPreviewFrame" class="w-full h-[310px] bg-white rounded-b-xl border border-slate-700" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 포트폴리오 제출 & 공식 이수증 발급 ==================== -->
+    <section id="tab5" class="tab-content hidden space-y-6">
+      <!-- Certificate Issuance Criteria & Live Status Checklist -->
+      <div class="glass-card rounded-2xl p-5 border border-amber-400/35 bg-gradient-to-r from-slate-900/95 via-slate-900/90 to-amber-950/20 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <span class="text-[11px] font-extrabold text-amber-400 tracking-wider uppercase">CERTIFICATE ISSUANCE CRITERIA</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2 mt-0.5">
+              <i class="fa-solid fa-clipboard-check text-amber-400"></i> 공식 이수증 발급 조건 및 평가 기준 안내
+            </h3>
+          </div>
+          <div class="text-xs text-slate-300 bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800">
+            발급기관: <strong class="text-sky-300">2M 인재개발원 · 한국AI크리에이터진흥원</strong> (PDF 인쇄 및 JPG 저장 지원)
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <!-- Left: 4 Mandatory Conditions -->
+          <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2.5">
+            <div class="font-extrabold text-amber-300 flex items-center justify-between">
+              <span><i class="fa-solid fa-circle-check mr-1.5"></i>이수증 발급 4대 필수 조건</span>
+              <span class="text-[11px] text-slate-400 font-normal">전 항목 이행 권장</span>
+            </div>
+            <ul class="space-y-2 text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-sky-400/15 text-sky-300 font-bold text-[10px] mt-0.5">조건 1</span>
+                <span><strong class="text-white">교육 인증번호 입장 완료:</strong> 부여받은 고유 인증번호로 워크숍 시스템 정상 접속</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-teal-400/15 text-teal-300 font-bold text-[10px] mt-0.5">조건 2</span>
+                <span><strong class="text-white">1·2차시 실습 미션 완수:</strong> 기획 프롬프트(1-1), 비주얼 시안(1-2), 데이터 분석(2-1), 바이브 코딩(2-2) 수행</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-lime-400/15 text-lime-300 font-bold text-[10px] mt-0.5">조건 3</span>
+                <span><strong class="text-white">AI 윤리·저작권 자가점검:</strong> 저작권·초상권 유의사항 준수 및 팩트체크 3대 항목 점검</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 font-bold text-[10px] mt-0.5">조건 4</span>
+                <span><strong class="text-white">최종 포트폴리오 제출:</strong> 아래 양식에 학반·이름, 프로젝트명, 결과 요약 및 소감 제출</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: 100-Point Evaluation Standard -->
+          <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2.5">
+            <div class="font-extrabold text-sky-300 flex items-center justify-between">
+              <span><i class="fa-solid fa-scale-balanced mr-1.5"></i>과정 중심 역량 평가 기준 (총 100점)</span>
+              <span class="px-2 py-0.5 rounded bg-lime-400/15 text-lime-300 text-[11px] font-bold">수료 권장: 80점 이상</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800/90">
+                <div class="font-bold text-white flex justify-between"><span>① 프롬프트 설계·윤리</span><span class="text-sky-400">25점</span></div>
+                <p class="text-slate-400 mt-0.5">목적 부합성 및 저작권·팩트체크</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800/90">
+                <div class="font-bold text-white flex justify-between"><span>② 전공 비주얼 시안</span><span class="text-teal-400">25점</span></div>
+                <p class="text-slate-400 mt-0.5">학과 콘셉트 반영 및 표현력</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800/90">
+                <div class="font-bold text-white flex justify-between"><span>③ 데이터 해석·근거</span><span class="text-lime-400">25점</span></div>
+                <p class="text-slate-400 mt-0.5">데이터 기반 의사결정 논리성</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800/90">
+                <div class="font-bold text-white flex justify-between"><span>④ 바이브 코딩·발표</span><span class="text-amber-400">25점</span></div>
+                <p class="text-slate-400 mt-0.5">프로토타입 동작 및 전달력</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Portfolio Submission Form -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-6 space-y-4">
+          <div class="border-b border-slate-800 pb-3">
+            <span class="text-xs font-bold text-amber-400">FINAL PORTFOLIO & CERTIFICATE</span>
+            <h2 class="text-xl font-extrabold text-white mt-0.5">
+              최종 전공 프로젝트 포트폴리오 제출
+            </h2>
+            <p class="text-xs text-slate-400 mt-1">
+              1~4단계 실습 결과물을 정리해 제출하면 공식 <strong class="text-amber-300">이수증</strong>이 즉시 발급됩니다.
+            </p>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">소속 학과 (자동연동)</label>
+                <input type="text" id="pfMajor" readonly class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-sky-300" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">학년/반 및 이름 <span class="text-rose-400">*</span></label>
+                <input type="text" id="pfStudentInfo" placeholder="예: 2학년 1반 김한림" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">1. 프로젝트 제목 및 브랜드 기획 요약 (STEP 1-1)</label>
+              <input type="text" id="pfTitle" oninput="syncCertPreview()" placeholder="예: 1020 민감성 피부를 위한 비건 시카 스킨케어 '퓨어리프'" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">2. 비주얼 시안 제작 메모 또는 공유 링크 (STEP 1-2)</label>
+              <input type="text" id="pfVisualNote" placeholder="예: ImageFX로 친환경 튜브 패키지 목업 및 수분 제형 텍스처 컷 2종 완성" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-teal-400 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">3. 데이터 분석 핵심 인사이트 요약 (STEP 2-1)</label>
+              <textarea id="pfDataSummary" rows="2" placeholder="데이터 분석을 통해 도출한 핵심 근거와 개선 방향을 간단히 적어주세요." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-white focus:border-lime-400 focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">4. 바이브 코딩 웹·앱 구현 내용 및 링크 (STEP 2-2)</label>
+              <input type="text" id="pfAppSummary" placeholder="예: 피부타입 자가진단 및 맞춤 제품 추천 인터랙티브 웹 프로토타입 구현 완료" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">5. 워크숍 참여 소감 <span class="text-amber-300 text-[11px]">(이수증 하단에 함께 기록됩니다)</span></label>
+              <textarea id="pfReflection" rows="2" oninput="syncCertPreview()" placeholder="전공과 AI 융합 실습을 통해 느낀 점을 자유롭게 작성해 주세요." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-white focus:border-sky-400 focus:outline-none"></textarea>
+            </div>
+
+            <button onclick="submitFinalPortfolio()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-400 via-teal-400 to-lime-400 text-slate-950 font-extrabold text-sm hover:opacity-95 transition shadow-xl shadow-teal-500/20 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>최종 포트폴리오 제출 및 이수증 발급</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Official A4-Proportion Certificate -->
+        <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
+          <div id="certificatePrintArea" class="certificate-frame rounded-xl p-6 sm:p-8 flex flex-col justify-between min-h-[540px] relative overflow-hidden">
+            <!-- Watermark -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-[0.04] pointer-events-none select-none">
+              <i class="fa-solid fa-award text-[280px] text-slate-900"></i>
+            </div>
+
+            <!-- Top Header -->
+            <div class="text-center relative z-10">
+              <div class="text-[11px] font-bold tracking-widest text-slate-500 uppercase">
+                HALLIM DESIGN HIGH SCHOOL · AI CONVERGENCE WORKSHOP
+              </div>
+              <h3 class="text-3xl sm:text-4xl font-black tracking-[0.25em] text-slate-900 mt-3 mb-1">
+                이 수 증
+              </h3>
+              <div class="w-24 h-1 bg-amber-400 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Recipient Details -->
+            <div class="my-6 space-y-4 relative z-10">
+              <div class="flex flex-col items-end text-xs sm:text-sm space-y-1 text-slate-700 font-semibold border-b border-slate-200 pb-4">
+                <div><span class="text-slate-500 mr-2">소 속:</span> 한림디자인고등학교 <span id="certMajorText" class="font-bold text-slate-900">뷰티과</span></div>
+                <div><span class="text-slate-500 mr-2">학반/이름:</span> <span id="certNameText" class="font-extrabold text-slate-950 text-base">홍길동</span></div>
+                <div><span class="text-slate-500 mr-2">교육과정:</span> AI 리터러시 및 데이터 기반 바이브 코딩 실무 과정</div>
+              </div>
+
+              <!-- Certificate Body Text -->
+              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed text-center font-medium px-2 break-keep">
+                위 학생은 한림디자인고등학교 전공 맞춤형 AI 융합교육 워크숍에 성실히 참여하여
+                <strong class="text-slate-950 font-bold">전공 기획·비주얼 시안·데이터 분석 및 바이브 코딩 프로토타입</strong>
+                전 과정을 우수하게 이수하였기에 이 증서를 수여합니다.
+              </p>
+
+              <div class="bg-slate-100 rounded-lg p-3 text-center border border-slate-200 space-y-2">
+                <div>
+                  <div class="text-[10px] font-bold text-slate-500">완성 프로젝트명</div>
+                  <div id="certProjectTitle" class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">
+                    전공 맞춤형 AI 융합 프로젝트
+                  </div>
+                </div>
+                <div id="certReflectionBox" class="pt-2 border-t border-slate-200/90">
+                  <div class="text-[10px] font-bold text-slate-500">교육 참여 소감</div>
+                  <p id="certReflectionText" class="text-[11px] sm:text-xs font-medium text-slate-700 mt-0.5 leading-relaxed break-keep">
+                    전공 지식과 생성형 AI·데이터 분석·바이브 코딩을 결합해 나만의 아이디어를 실제 프로토타입으로 구현한 뜻깊은 시간이었습니다.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Issue Date & Organizers -->
+            <div class="text-center space-y-4 relative z-10 pt-2">
+              <div class="text-xs sm:text-sm font-bold text-slate-700">
+                2026년 12월 22일
+              </div>
+              <div class="flex items-center justify-center gap-3">
+                <div class="text-sm sm:text-base font-black text-slate-900 tracking-tight">
+                  2M 인재개발원 · 한국AI크리에이터진흥원
+                </div>
+                <div class="w-11 h-11 rounded-full border-2 border-rose-600 text-rose-600 flex items-center justify-center text-[9px] font-black leading-tight rotate-6 select-none">
+                  한국AI<br/>진흥원인
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Print / Save Actions -->
+          <div class="flex flex-wrap gap-3">
+            <button onclick="printCertificateWithLog()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-print text-amber-400"></i> 이수증 인쇄 / PDF 저장
+            </button>
+            <button onclick="downloadCertificateImage()" class="flex-1 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-download"></i> 이수증 JPG 이미지 저장
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Official Footer -->
+  <footer class="border-t border-slate-800/80 bg-navy-950/95 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+        <span class="font-semibold text-slate-300">© 2M 인재개발원 · 한국AI크리에이터진흥원</span>
+        <span class="hidden md:inline text-slate-600">|</span>
+        <span class="hidden md:inline">한림디자인고등학교 전공 맞춤형 AI 융합교육</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="tel:010-2490-9610" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sky-300 font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-phone-volume text-teal-400"></i>
+          <span>교육문의: 010-2490-9610</span>
+        </a>
+        <a href="sms:010-2490-9610" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-lime-300 font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-comment-sms"></i>
+          <span>문자 문의</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INSTRUCTOR / ADMIN MODAL ==================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 border border-amber-400/30">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-user-shield text-amber-400 text-lg"></i>
+          <h3 class="text-lg font-extrabold text-white">강사 / 관리자 대시보드 (실습 현황 및 평가 관리)</h3>
+        </div>
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Password Gate -->
+      <div id="adminAuthBox" class="py-8 max-w-sm mx-auto text-center space-y-4">
+        <div class="w-12 h-12 rounded-2xl bg-amber-400/15 text-amber-400 flex items-center justify-center mx-auto text-xl">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <div>
+          <h4 class="text-base font-bold text-white">강사 전용 접근 인증</h4>
+          <p class="text-xs text-slate-400 mt-1">운영진 비밀번호를 입력해 주세요.</p>
+        </div>
+        <input type="password" id="adminPasswordInput" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter') verifyAdminPassword()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-center text-sm text-white focus:border-amber-400 focus:outline-none" />
+        <button onclick="verifyAdminPassword()" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition">
+          관리자 모드 입장
+        </button>
+      </div>
+
+      <!-- Admin Content -->
+      <div id="adminDashboardContent" class="hidden space-y-5">
+        <!-- Top KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-[11px] text-slate-400">포트폴리오 · 이수증 발급</div>
+            <div id="adminTotalSubmissions" class="text-2xl font-black text-sky-400 mt-1">0건</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-[11px] text-slate-400">이수증 다운로드/인쇄</div>
+            <div id="adminTotalCertDownloads" class="text-2xl font-black text-amber-400 mt-1">0회</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-[11px] text-slate-400">현재 브라우저 역량 점수</div>
+            <div id="adminCurrentEvalScore" class="text-2xl font-black text-lime-400 mt-1">0 / 100점</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="text-[11px] text-slate-400">윤리 3대 점검 상태</div>
+            <div id="adminEthicsSummary" class="text-lg font-extrabold text-teal-300 mt-1">미완료</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center">
+            <button onclick="exportAllSubmissionsCSV()" class="w-full h-full py-2 rounded-lg bg-teal-400 hover:bg-teal-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-file-export"></i> 전체 현황 CSV 저장
+            </button>
+          </div>
+        </div>
+
+        <!-- Major Distribution & Certificate Status Summary -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold text-sky-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-chart-bar"></i> 학과별 이수증 발급 현황
+              </h4>
+              <span class="text-[11px] text-slate-400">5개 전공 기준</span>
+            </div>
+            <div id="adminMajorStatsContainer" class="space-y-2 text-xs">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-download"></i> 최근 이수증 다운로드 · 인쇄 이력
+              </h4>
+              <button onclick="clearAdminLogs()" class="text-[11px] text-rose-400 hover:underline">체험 이력 초기화</button>
+            </div>
+            <div id="adminCertDownloadLogs" class="max-h-36 overflow-y-auto space-y-1.5 text-xs">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Submissions Table -->
+        <div>
+          <h4 class="text-xs font-extrabold text-slate-300 mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-table-list text-teal-400"></i> 수강생 포트폴리오 제출 및 이수증 발급 상세 현황
+          </h4>
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-900 text-slate-300 border-b border-slate-800">
+                <tr>
+                  <th class="p-3">발급시각</th>
+                  <th class="p-3">인증번호</th>
+                  <th class="p-3">학과</th>
+                  <th class="p-3">학반/이름</th>
+                  <th class="p-3">프로젝트 제목</th>
+                  <th class="p-3">역량점수</th>
+                  <th class="p-3">다운로드 상태</th>
+                </tr>
+              </thead>
+              <tbody id="adminSubmissionsTableBody" class="divide-y divide-slate-800 bg-slate-950/60">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Canvas for JPG Certificate Generation -->
+  <canvas id="certExportCanvas" width="1240" height="1754" class="hidden"></canvas>
+
+  <script>
+    // ==================== 1. 5개 전공 맞춤형 데이터 모델 ====================
+    const MAJORS = {
+      beauty: {
+        id: 'beauty',
+        name: '뷰티과',
+        icon: 'fa-sparkles',
+        color: 'sky',
+        heroDesc: '1차시에는 비건·저자극 스킨케어 브랜드 기획과 패키지·텍스처 시안을 완성하고, 2차시에는 피부타입별 구매·재구매 데이터 분석을 바탕으로 퍼스널컬러/피부 진단 웹을 바이브 코딩으로 구현합니다.',
+        roadmap: [
+          { step: 'STEP 1-1', time: '1차시 1교시 (50분)', title: '뷰티 브랜드 콘셉트 기획', desc: '1020 타깃 비건·저자극 화장품 브랜드 스토리, 핵심 성분 소구점 및 네이밍·슬로건 도출', output: '브랜드 기획안 & 프롬프트 시트' },
+          { step: 'STEP 1-2', time: '1차시 2교시 (50분)', title: '패키지 목업 & 텍스처 시안', desc: '친환경 화장품 용기 패키지 목업과 크림·세럼 제형 클로즈업 텍스처 비주얼 생성', output: '패키지 & 텍스처 시안 2종' },
+          { step: 'STEP 2-1', time: '2차시 1교시 (50분)', title: '피부타입·재구매 데이터 분석', desc: '피부타입별 트러블 고민, 만족도, 재구매율 CSV 분석으로 주력 타깃 라인업 선정', output: '데이터 요약 차트 & 개선 전략' },
+          { step: 'STEP 2-2', time: '2차시 2교시 (50분)', title: '퍼스널컬러/피부 진단 웹', desc: '사용자 피부 고민과 톤을 선택하면 맞춤 스킨케어 루틴을 추천하는 인터랙티브 웹 구현', output: 'AI 뷰티 진단 웹 프로토타입' }
+        ],
+        defaultTopic: '민감성 피부를 위한 비건 시카 수분 진정 브랜드 "퓨어리프(PureLeaf)"',
+        defaultTarget: '트러블과 속건조를 고민하는 1020 Z세대 학생층',
+        topicPresets: [
+          { label: '비건 시카 진정 스킨케어', value: '민감성 피부를 위한 비건 시카 수분 진정 브랜드 "퓨어리프(PureLeaf)"' },
+          { label: '퍼스널컬러 커스텀 립틴트', value: 'AI 톤 진단 기반 퍼스널컬러 맞춤형 글로우 립틴트 "컬러핏(ColorFit)"' },
+          { label: '리필형 친환경 고체 샴푸바', value: '제로웨이스트 실천을 위한 리필형 약산성 고체 샴푸바 "에코바(EcoBar)"' },
+          { label: '10대 저자극 수분 선세럼', value: '백탁 없이 산뜻한 1020 데일리 수분 톤업 선세럼 "선듀(SunDew)"' },
+          { label: '아로마 테라피 슬립 미스트', value: '시험기간 수험생 숙면을 돕는 천연 라벤더 필로우 미스트 "드림오라(DreamAura)"' }
+        ],
+        targetPresets: [
+          { label: '트러블 고민 1020 학생층', value: '트러블과 속건조를 고민하는 1020 Z세대 학생층' },
+          { label: '퍼스널컬러 탐색 뷰티 입문자', value: '자신에게 어울리는 색조를 찾는 18~24세 뷰티 입문자' },
+          { label: '가치소비 중시 클린뷰티족', value: '동물실험 반대와 친환경 패키지를 중시하는 20대 가치소비층' },
+          { label: '간편한 올인원 선호 남성층', value: '복잡한 단계 없이 산뜻한 보습을 원하는 1020 남성 소비자' },
+          { label: '수면·힐링 니즈 수험생·직장인', value: '학업·업무 스트레스로 숙면과 아로마 케어가 필요한 1030 세대' }
+        ],
+        stylePresets: [
+          { label: '미니멀 스튜디오 화보', value: 'Commercial studio product photography, soft natural lighting, minimalist luxury aesthetic, 8k resolution' },
+          { label: '수분 제형 클로즈업 컷', value: 'Macro beauty texture photography, crystal clear water droplets and silky serum swatch, bright clean lighting' },
+          { label: '보태니컬 친환경 무드', value: 'Botanical eco-friendly cosmetic mockup, fresh green leaves on travertine stone podium, sunlit shadows' },
+          { label: 'Y2K 글로시 팝 에디토리얼', value: 'Vibrant Y2K glossy beauty editorial photography, iridescent holographic reflections, trendy pastel pop colors' },
+          { label: '클린 랩 더마코스메틱', value: 'Clean clinical dermocosmetic product design, frosted glass dropper bottle, sleek white architectural background' }
+        ],
+        visualSubject: 'Minimalist frosted glass skincare serum bottle with fresh green centella leaves and water droplets on clean white stone podium',
+        visualMission: '메인 화장품 용기 패키지 목업 1장 + 수분 세럼 제형 클로즈업 텍스처 컷 1장을 제작하세요.',
+        datasetTitle: '뷰티과 실습 데이터셋: 피부타입별 트러블 고민 및 스킨케어 재구매율 데이터 (N=500)',
+        chartLabels: ['민감성 피부', '지성/트러블성', '건성 피부', '수부지(복합성)', '중성 피부'],
+        chartDataset1Label: '재구매율 (%)',
+        chartDataset1: [78, 54, 65, 72, 61],
+        chartDataset2Label: '고객 만족도 (점)',
+        chartDataset2: [91, 68, 82, 85, 79],
+        csvHeaders: ['피부타입', '주요고민', '선호제형', '평균구매단가(원)', '재구매율(%)', '고객만족도(점)'],
+        csvRows: [
+          ['민감성 피부', '붉은기/자극진정', '워터리 세럼', '24000', '78', '91'],
+          ['지성/트러블성', '피지/모공케어', '산뜻한 젤크림', '19500', '54', '68'],
+          ['건성 피부', '속당김/보습장벽', '고보습 크림', '28000', '65', '82'],
+          ['수부지(복합성)', '유수분밸런스', '약산성 토너패드', '21000', '72', '85'],
+          ['중성 피부', '톤업/광채케어', '비타민 앰플', '26000', '61', '79']
+        ],
+        vibeProject: 'AI 퍼스널컬러 & 피부타입 자가진단 제품 추천 웹',
+        vibeSteps: [
+          { step: '1단계: 기본 화면 뼈대', prompt: '1020 세대를 위한 트렌디한 뷰티 브랜드 "퓨어리프"의 피부타입 & 퍼스널컬러 자가진단 웹앱을 단일 HTML로 만들어줘. 파스텔 민트와 화이트 톤의 깔끔한 카드 UI로 구성해 줘.' },
+          { step: '2단계: 진단 인터랙션 추가', prompt: '피부타입(민감성/지성/건성/수부지)과 피부톤(봄웜/여름쿨/가을웜/겨울쿨)을 버튼으로 선택하고 [맞춤 진단 결과 보기]를 누르면 추천 성분과 립/베이스 컬러가 동적으로 바뀌게 해줘.' },
+          { step: '3단계: 데이터 근거 및 디자인 고도화', prompt: '진단 결과 화면 하단에 "민감성 피부 고객 재구매율 78% 데이터 기반 추천" 배지를 추가하고, 추천 루틴 복사 버튼과 애니메이션 효과를 넣어 완성도를 높여줘.' }
+        ],
+        starterCode: `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: sans-serif; background: #f0fdf4; color: #064e3b; display: flex; justify-content: center; padding: 24px; }
+  .card { background: white; max-width: 420px; width: 100%; border-radius: 20px; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+  h2 { margin: 0 0 8px; font-size: 20px; color: #059669; }
+  select, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 12px; border: 1px solid #a7f3d0; font-size: 14px; }
+  button { background: #10b981; color: white; font-weight: bold; border: none; cursor: pointer; }
+  .result { margin-top: 16px; padding: 14px; background: #ecfdf5; border-radius: 12px; font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>🌿 PureLeaf AI 뷰티 진단기</h2>
+    <p style="font-size:12px;color:#64748b;">피부타입과 퍼스널컬러를 선택해 맞춤 솔루션을 확인하세요.</p>
+    <select id="skin">
+      <option value="민감성 (재구매율 1위 78%)">민감성 피부</option>
+      <option value="수부지 (만족도 85점)">수부지(복합성) 피부</option>
+      <option value="지성/트러블성">지성/트러블성 피부</option>
+    </select>
+    <select id="tone">
+      <option value="봄 웜톤 (피치 코랄 추천)">봄 웜톤</option>
+      <option value="여름 쿨톤 (로즈 핑크 추천)">여름 쿨톤</option>
+      <option value="가을 웜톤 (테라코타 추천)">가을 웜톤</option>
+      <option value="겨울 쿨톤 (베리 플럼 추천)">겨울 쿨톤</option>
+    </select>
+    <button onclick="diagnose()">맞춤 뷰티 처방 받기</button>
+    <div id="res" class="result">버튼을 누르면 AI 분석 결과가 표시됩니다.</div>
+  </div>
+  <script>
+    function diagnose() {
+      const s = document.getElementById('skin').value;
+      const t = document.getElementById('tone').value;
+      document.getElementById('res').innerHTML = '<strong>✨ AI 진단 완료!</strong><br>• 피부 처방: ' + s + ' 맞춤 시카 진정 세럼<br>• 컬러 매칭: ' + t;
+    }
+  <\/script>
+</body>
+</html>`
+      },
+
+      fashion: {
+        id: 'fashion',
+        name: '패션과',
+        icon: 'fa-shirt',
+        color: 'teal',
+        heroDesc: '1차시에는 업사이클링 스트리트 패션 캡슐 컬렉션 기획과 가상 모델 룩북(Lookbook) 화보를 제작하고, 2차시에는 시즌별 판매·반품 사유 데이터 분석을 바탕으로 TPO 스타일링 추천 앱을 구현합니다.',
+        roadmap: [
+          { step: 'STEP 1-1', time: '1차시 1교시 (50분)', title: '패션 캡슐 컬렉션 기획', desc: '폐데님·친환경 소재 기반 스트리트웨어 컬렉션 콘셉트, 시즌 무드보드 및 네이밍 도출', output: '컬렉션 기획서 & 프롬프트 시트' },
+          { step: 'STEP 1-2', time: '1차시 2교시 (50분)', title: '가상 모델 룩북(Lookbook) 화보', desc: '실제 착장 실루엣과 원단 디테일이 돋보이는 전신 룩북 화보 및 디테일 컷 생성', output: '시즌 룩북 화보 2종' },
+          { step: 'STEP 2-1', time: '2차시 1교시 (50분)', title: '시즌 판매량·반품 사유 분석', desc: '카테고리별 판매율 및 사이즈 오차·핏 불만 반품 데이터 분석으로 패턴 개선안 도출', output: '판매/반품 차트 & 개선 리포트' },
+          { step: 'STEP 2-2', time: '2차시 2교시 (50분)', title: 'TPO·체형별 스타일링 추천 웹', desc: '날씨, TPO, 체형을 선택하면 캡슐 컬렉션 코디 조합을 제안하는 인터랙티브 룩북 구현', output: 'AI 스타일링 추천 웹앱' }
+        ],
+        defaultTopic: '폐데님 업사이클링 스트리트 캡슐 컬렉션 "리워크(RE:WORK) 26"',
+        defaultTarget: '개성 있는 지속가능 패션을 선호하는 1020 스트리트 패션 소비자',
+        topicPresets: [
+          { label: '폐데님 업사이클링 스트리트', value: '폐데님 업사이클링 스트리트 캡슐 컬렉션 "리워크(RE:WORK) 26"' },
+          { label: '한복 모티프 모던 젠더리스룩', value: '전통 한복의 깃과 고름을 재해석한 모던 젠더리스 셋업 "결(GYEOL)"' },
+          { label: '방수 테크웨어 아웃도어 캡슐', value: '변덕스러운 도심 기후에 대응하는 모듈형 테크웨어 컬렉션 "플럭스(FLUX)"' },
+          { label: '폐교복 리폼 Y2K 프레피룩', value: '빈티지 교복 원단을 재해석한 하이틴 Y2K 프레피 캡슐 라인 "스쿨코드(SchoolCode)"' },
+          { label: '3D 니팅 제로웨이스트 라운지', value: '봉제선 없는 3D 니팅 공법의 친환경 원마일웨어 "루프니트(LoopKnit)"' }
+        ],
+        targetPresets: [
+          { label: '지속가능 스트리트 1020층', value: '개성 있는 지속가능 패션을 선호하는 1020 스트리트 패션 소비자' },
+          { label: 'K-헤리티지 관심 글로벌 MZ', value: '한국적 미학과 현대적 스트리트 감성을 동시에 즐기는 20대 트렌드세터' },
+          { label: '실용성 중시 도심 통학·통근족', value: '수납력과 생활 방수 기능을 중시하는 활동적인 1030 도시 생활자' },
+          { label: '빈티지·커스텀 선호 하이틴', value: '세상에 하나뿐인 리폼 아이템과 믹스매치를 즐기는 10대 패셔니스타' },
+          { label: '편안함 추구 미니멀 원마일족', value: '집과 카페를 오가며 스타일과 편안함을 모두 챙기는 2030 세대' }
+        ],
+        stylePresets: [
+          { label: '에디토리얼 스트리트 룩북', value: 'Editorial fashion lookbook photography, dynamic street perspective, cinematic color grading, Vogue style' },
+          { label: '스튜디오 풀바디 룩북', value: 'Full-body studio fashion lookbook photo, clean neutral cyclorama backdrop, sharp garment tailoring details' },
+          { label: '사이버 테크웨어 네온 무드', value: 'Futuristic techwear fashion editorial, moody urban night lighting, subtle neon cyan reflections, 8k' },
+          { label: '원단 스티치 매크로 디테일', value: 'Close-up macro textile and garment stitching detail photography, raw denim patchwork texture, dramatic side light' },
+          { label: '3D 디지털 가먼트 시뮬레이션', value: '3D CLO virtual fashion garment rendering, floating fabric simulation, sleek futuristic showroom lighting' }
+        ],
+        visualSubject: 'Full-body fashion editorial lookbook photo of a young Korean model wearing upcycled patchwork denim jacket and wide cargo pants in concrete urban studio',
+        visualMission: '가상 모델 전신 착장 룩북 화보 1장 + 의류 원단·스티치 디테일 클로즈업 컷 1장을 제작하세요.',
+        datasetTitle: '패션과 실습 데이터셋: 카테고리별 시즌 판매량 및 반품 사유 분석 데이터',
+        chartLabels: ['업사이클링 데님자켓', '와이드 카고팬츠', '크롭 그래픽후드', '나일론 메신저백', '니트 바라클라바'],
+        chartDataset1Label: '판매량 (장)',
+        chartDataset1: [420, 510, 380, 290, 210],
+        chartDataset2Label: '반품률 (%)',
+        chartDataset2: [18, 9, 14, 5, 7],
+        csvHeaders: ['카테고리', '시즌판매량(장)', '반품률(%)', '주요반품사유', '평균마진율(%)'],
+        csvRows: [
+          ['업사이클링 데님자켓', '420', '18', '어깨/소매 사이즈 오차', '52'],
+          ['와이드 카고팬츠', '510', '9', '기장 수선 필요', '58'],
+          ['크롭 그래픽후드', '380', '14', '세탁 후 수축 우려', '61'],
+          ['나일론 메신저백', '290', '5', '단순 변심', '65'],
+          ['니트 바라클라바', '210', '7', '색상 화면 차이', '60']
+        ],
+        vibeProject: 'TPO·체형별 믹스매치 스타일링 추천 디지털 룩북 앱',
+        vibeSteps: [
+          { step: '1단계: 기본 화면 뼈대', prompt: '스트리트 패션 브랜드 "RE:WORK 26"의 TPO·체형별 스타일링 추천 디지털 룩북 웹앱을 단일 HTML로 만들어줘. 다크 그레이와 네온 라임 포인트의 매거진 스타일로 디자인해 줘.' },
+          { step: '2단계: 코디 매칭 기능 추가', prompt: '상황(등교룩/전시회/페스티벌)과 선호 핏(오버핏/크롭핏)을 선택하면 상의·하의·액세서리 조합과 실측 사이즈 가이드를 추천해 주는 기능을 구현해 줘.' },
+          { step: '3단계: 반품 예방 사이즈 팁 고도화', prompt: '데님자켓 반품률 18% 데이터 분석 결과를 반영해 "체형별 권장 사이즈 팁" 알림 박스와 찜하기(북마크) 기능을 추가해 줘.' }
+        ],
+        starterCode: `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: sans-serif; background: #111827; color: #f9fafb; display: flex; justify-content: center; padding: 24px; }
+  .box { background: #1f2937; max-width: 420px; width: 100%; border-radius: 20px; padding: 24px; border: 1px solid #374151; }
+  h2 { color: #a3e635; margin: 0 0 8px; font-size: 20px; }
+  select, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 12px; border: 1px solid #4b5563; background: #111827; color: white; }
+  button { background: #a3e635; color: #111827; font-weight: 800; border: none; cursor: pointer; }
+  .look { margin-top: 16px; padding: 14px; background: #111827; border-left: 4px solid #a3e635; border-radius: 8px; font-size: 13px; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h2>🧥 RE:WORK 26 AI 스타일리스트</h2>
+    <p style="font-size:12px;color:#9ca3af;">TPO와 선호 핏을 선택하면 캡슐 컬렉션 룩북을 제안합니다.</p>
+    <select id="tpo">
+      <option value="감각적인 전시회/갤러리 나들이">전시회 / 갤러리 관람</option>
+      <option value="활동성 높은 캠퍼스/등교룩">캠퍼스 / 등교 데일리룩</option>
+      <option value="트렌디한 뮤직 페스티벌">뮤직 페스티벌 / 스트리트</option>
+    </select>
+    <select id="fit">
+      <option value="세미 오버핏 (어깨라인 여유)">세미 오버핏</option>
+      <option value="트렌디 크롭 & 와이드 실루엣">크롭 & 와이드 핏</option>
+    </select>
+    <button onclick="styleMe()">AI 룩북 코디 추천받기</button>
+    <div id="out" class="look">원하는 스타일 옵션을 선택해 주세요.</div>
+  </div>
+  <script>
+    function styleMe() {
+      const t = document.getElementById('tpo').value;
+      const f = document.getElementById('fit').value;
+      document.getElementById('out').innerHTML = '<strong>🔥 추천 캡슐 코디</strong><br>• 테마: ' + t + '<br>• 상의: 패치워크 데님자켓 (' + f + ')<br>• 하의: 판매 1위 와이드 카고팬츠<br><span style="color:#a3e635;font-size:11px;">*반품 데이터 기반 팁: 한 치수 여유 선택 권장</span>';
+    }
+  <\/script>
+</body>
+</html>`
+      },
+
+      sculpture: {
+        id: 'sculpture',
+        name: '조형과',
+        icon: 'fa-cubes',
+        color: 'lime',
+        heroDesc: '1차시에는 학교·지역 공간을 위한 공공 조형물 설치 기획과 야외 광장 3D 오브제 투시도를 제작하고, 2차시에는 전시 관람 동선·체류시간 데이터 분석을 바탕으로 QR 모바일 전시 도슨트 웹을 구현합니다.',
+        roadmap: [
+          { step: 'STEP 1-1', time: '1차시 1교시 (50분)', title: '공공 조형물 설치 프로젝트 기획', desc: '한림디자인고 교정 또는 지역 문화광장을 위한 친환경 키네틱·빛 조형물 기획서 작성', output: '조형 기획안 & 프롬프트 시트' },
+          { step: 'STEP 1-2', time: '1차시 2교시 (50분)', title: '야외 광장 3D 오브제 투시도', desc: '스테인리스·강화유리·빛 반사 물성과 실제 공간 배치가 드러나는 3D 투시도 시안 생성', output: '조형 오브제 투시도 2종' },
+          { step: 'STEP 2-1', time: '2차시 1교시 (50분)', title: '전시 관람 동선·체류시간 분석', desc: '전시 존(Zone)별 관람객 유입 수, 평균 체류시간, 포토존 촬영률 데이터 분석', output: '동선 효율 차트 & 배치 개선안' },
+          { step: 'STEP 2-2', time: '2차시 2교시 (50분)', title: 'QR 모바일 전시 도슨트 페이지', desc: '조형물 앞 QR 스캔 시 작품 의도, 소재 정보, 작가 노트와 감상평을 남기는 도슨트 웹 구현', output: '모바일 전시 도슨트 웹' }
+        ],
+        defaultTopic: '빛과 바람에 반응하는 친환경 키네틱 공공 조형물 "프리즘 웨이브(Prism Wave)"',
+        defaultTarget: '전시 공간을 방문하는 지역 주민 및 청소년 관람객',
+        topicPresets: [
+          { label: '빛·바람 반응 키네틱 조형물', value: '빛과 바람에 반응하는 친환경 키네틱 공공 조형물 "프리즘 웨이브(Prism Wave)"' },
+          { label: '학교 정원 친환경 업사이클 벤치', value: '해양 폐플라스틱을 압출해 제작한 곡선형 아트 벤치 "오션 커브(Ocean Curve)"' },
+          { label: '터치 반응형 LED 인터랙티브 벽면', value: '관람객의 손길과 발걸음에 따라 파동이 퍼지는 미디어 조형월 "에코 펄스(Eco Pulse)"' },
+          { label: '도심 속 야간 반딧불이 라이트 아트', value: '태양광 축전으로 밤마다 은은하게 발광하는 정원 조형물 "루미나 포레스트(Lumina Forest)"' },
+          { label: '모듈형 조립식 전시 파빌리온', value: '전시 후 분해하여 재사용 가능한 친환경 목재·알루미늄 파빌리온 "모듈 돔(Module Dome)"' }
+        ],
+        targetPresets: [
+          { label: '전시 방문 지역주민·청소년', value: '전시 공간을 방문하는 지역 주민 및 청소년 관람객' },
+          { label: '교내 휴식공간 이용 학생·교직원', value: '등하교 및 쉬는 시간에 교정 정원에서 소통하는 고등학생과 교직원' },
+          { label: 'SNS 인증샷 선호 MZ 나들이객', value: '감각적인 포토존과 체험형 전시를 찾아다니는 2030 문화 관람객' },
+          { label: '야간 산책 즐기는 가족 단위 시민', value: '저녁 시간대 공원과 문화광장을 산책하는 가족 단위 지역 시민' },
+          { label: '지속가능 공간 기획 큐레이터', value: '친환경 전시 연출과 공간 재생에 관심이 높은 문화예술 관계자' }
+        ],
+        stylePresets: [
+          { label: '야외 광장 3D 건축 투시도', value: 'Contemporary public sculpture architectural rendering in a sunlit modern plaza, realistic shadows, 8k' },
+          { label: '다이크로익 글라스 빛 반사', value: 'Iridescent dichroic glass and brushed stainless steel sculpture, colorful rainbow light refraction on ground' },
+          { label: '야간 라이트 아트 경관 사진', value: 'Nighttime outdoor light installation art photography, glowing warm and neon ambient illumination, long exposure' },
+          { label: '화이트큐브 갤러리 오브제', value: 'Minimalist white cube art gallery installation view, museum spotlighting, polished concrete floor reflections' },
+          { label: '친환경 우드·메탈 3D 아이소메트릭', value: '3D isometric pavilion design model, sustainable timber and anodized aluminum structure, clean studio render' }
+        ],
+        visualSubject: 'Contemporary public sculpture made of iridescent dichroic glass and brushed stainless steel installed in a sunlit modern school plaza, architectural photography',
+        visualMission: '야외 광장 전체 투시도 1장 + 조형물 소재·조명 디테일 컷 1장을 제작하세요.',
+        datasetTitle: '조형과 실습 데이터셋: 전시 구역별 관람객 유입 수 및 평균 체류시간 데이터',
+        chartLabels: ['Zone A (입구 메인홀)', 'Zone B (빛 조형관)', 'Zone C (인터랙티브존)', 'Zone D (야외 정원)', 'Zone E (출구 아카이브)'],
+        chartDataset1Label: '평균 체류시간 (분)',
+        chartDataset1: [4.2, 8.5, 11.4, 3.1, 5.0],
+        chartDataset2Label: '포토존 촬영률 (%)',
+        chartDataset2: [45, 76, 89, 28, 52],
+        csvHeaders: ['전시구역', '일평균관람객(명)', '평균체류시간(분)', '포토존촬영률(%)', '주요이탈원인'],
+        csvRows: [
+          ['Zone A (입구 메인홀)', '320', '4.2', '45', '동선 혼잡'],
+          ['Zone B (빛 조형관)', '295', '8.5', '76', '조명 반사 우수'],
+          ['Zone C (인터랙티브존)', '280', '11.4', '89', '체험 몰입도 최고'],
+          ['Zone D (야외 정원)', '140', '3.1', '28', '안내 표지판 부족'],
+          ['Zone E (출구 아카이브)', '210', '5.0', '52', '휴식 공간 부족']
+        ],
+        vibeProject: 'QR코드 연동 모바일 전시 도슨트 & 관람객 방명록 웹',
+        vibeSteps: [
+          { step: '1단계: 기본 화면 뼈대', prompt: '공공 조형물 전시회 "프리즘 웨이브"의 모바일 QR 전시 도슨트 페이지를 단일 HTML로 만들어줘. 갤러리 큐레이션 느낌의 세련된 다크 네이비와 골드 포인트 디자인으로 구성해 줘.' },
+          { step: '2단계: 작품 해설 & 동선 탭 추가', prompt: '작품 선택 버튼(메인 키네틱 조형물 / 빛의 회랑 / 바람의 파동)을 누르면 작품 크기, 사용 소재(스테인리스·다이크로익 글라스), 작가 의도가 전환되게 해줘.' },
+          { step: '3단계: 관람객 방명록 기능 고도화', prompt: '관람객이 전시 감상평을 입력하고 등록하면 실시간으로 화면 아래 카드 리스트에 추가되는 인터랙티브 방명록 기능을 넣어줘.' }
+        ],
+        starterCode: `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; padding: 24px; }
+  .docent { background: #1e293b; max-width: 420px; width: 100%; border-radius: 20px; padding: 24px; border: 1px solid #334155; }
+  h2 { color: #38bdf8; margin: 0 0 6px; font-size: 20px; }
+  .tabs { display: flex; gap: 6px; margin: 14px 0; }
+  .tabs button { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #cbd5e1; cursor: pointer; font-size: 12px; font-weight: bold; }
+  .tabs button.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+  .info { background: #0f172a; padding: 14px; border-radius: 12px; font-size: 13px; line-height: 1.6; }
+  input { width: 72%; padding: 10px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: white; margin-top: 12px; }
+  .add-btn { width: 24%; padding: 10px; border-radius: 10px; background: #facc15; color: #0f172a; font-weight: bold; border: none; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="docent">
+    <h2>🗿 PRISM WAVE 모바일 도슨트</h2>
+    <p style="font-size:12px;color:#94a3b8;">전시 구역을 선택해 조형 작품 해설을 확인하세요.</p>
+    <div class="tabs">
+      <button class="active" onclick="showArt(0, this)">Zone B 빛 조형</button>
+      <button onclick="showArt(1, this)">Zone C 키네틱</button>
+    </div>
+    <div id="artInfo" class="info">
+      <strong>작품명: 빛의 프리즘 (2026)</strong><br>• 소재: 다이크로익 글라스, 스테인리스<br>• 의도: 태양 각도에 따라 광장 바닥에 무지개 스펙트럼을 투영합니다.
+    </div>
+    <div style="margin-top:14px;">
+      <input id="msg" placeholder="관람 소감 한 줄 남기기..." />
+      <button class="add-btn" onclick="addNote()">등록</button>
+      <ul id="notes" style="font-size:12px;color:#cbd5e1;padding-left:16px;margin-top:10px;">
+        <li>빛 반사가 너무 아름다워요! - 2학년 조형과</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    const arts = [
+      '<strong>작품명: 빛의 프리즘 (2026)</strong><br>• 소재: 다이크로익 글라스, 스테인리스<br>• 의도: 태양 각도에 따라 광장 바닥에 무지개 스펙트럼을 투영합니다.',
+      '<strong>작품명: 바람의 파동 (체류시간 1위 11.4분)</strong><br>• 소재: 알루미늄 모빌, LED 센서<br>• 의도: 관람객의 움직임과 바람에 반응해 소리와 빛이 파동칩니다.'
+    ];
+    function showArt(idx, btn) {
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('artInfo').innerHTML = arts[idx];
+    }
+    function addNote() {
+      const v = document.getElementById('msg').value.trim();
+      if(!v) return;
+      const li = document.createElement('li');
+      li.textContent = v;
+      document.getElementById('notes').prepend(li);
+      document.getElementById('msg').value = '';
+    }
+  <\/script>
+</body>
+</html>`
+      },
+
+      visual: {
+        id: 'visual',
+        name: '시각디자인과',
+        icon: 'fa-pen-nib',
+        color: 'gold',
+        heroDesc: '1차시에는 로컬 문화축제·브랜드 리브랜딩 기획과 타이포그래피 중심 메인 포스터·굿즈 시안을 제작하고, 2차시에는 SNS 광고 시안별 클릭률(CTR)·전환율 데이터 분석을 바탕으로 인터랙티브 브랜드 쇼케이스 웹을 구현합니다.',
+        roadmap: [
+          { step: 'STEP 1-1', time: '1차시 1교시 (50분)', title: '리브랜딩 & 캠페인 비주얼 기획', desc: '브랜드 아이덴티티(BI) 핵심 가치, 컬러 팔레트, 타이포그래피 시스템 및 카피라이팅 도출', output: 'BI 기획서 & 프롬프트 시트' },
+          { step: 'STEP 1-2', time: '1차시 2교시 (50분)', title: '메인 포스터 & 굿즈 목업 시안', desc: '그래픽 모티프가 적용된 전시·축제 메인 포스터와 에코백·엽서 굿즈 목업 시안 제작', output: '포스터 & 굿즈 시안 2종' },
+          { step: 'STEP 2-1', time: '2차시 1교시 (50분)', title: '광고 시안별 CTR·전환율 A/B 분석', desc: 'SNS 배너 디자인 유형별 노출수, 클릭률(CTR), 사전예약 전환율 데이터 비교 분석', output: '마케팅 효율 차트 & 디자인 개선안' },
+          { step: 'STEP 2-2', time: '2차시 2교시 (50분)', title: '인터랙티브 브랜드 가이드 쇼케이스', desc: '브랜드 컬러 시스템, 로고 규정, 굿즈 갤러리와 사전예약 폼을 담은 쇼케이스 웹 구현', output: '브랜드 쇼케이스 웹 프로토타입' }
+        ],
+        defaultTopic: '청년 로컬 디자인 페스티벌 리브랜딩 프로젝트 "인사이트 웨이브(INSIGHT WAVE)"',
+        defaultTarget: '디자인 트렌드와 로컬 문화 콘텐츠에 관심이 높은 1030 세대',
+        topicPresets: [
+          { label: '로컬 디자인 페스티벌 리브랜딩', value: '청년 로컬 디자인 페스티벌 리브랜딩 프로젝트 "인사이트 웨이브(INSIGHT WAVE)"' },
+          { label: '제로웨이스트 로컬 카페 BI 패키지', value: '다회용 컵 순환 캠페인을 담은 로컬 스페셜티 카페 "그린빈 로스터스" 리브랜딩' },
+          { label: '청소년 마음건강 디지털 캠페인', value: '학업 스트레스 해소를 돕는 인터랙티브 타이포 캠페인 "숨표(BREATH MARK)"' },
+          { label: '지역 전통시장 청년 야시장 아이덴티티', value: '레트로 간판과 네온 그래픽을 결합한 로컬 야시장 브랜딩 "밤마실 마켓"' },
+          { label: '한림디자인고 졸업전시회 통합 그래픽', value: '5개 학과의 융합 에너지를 시각화한 졸업전시회 키비주얼 "SPECTRUM 2026"' }
+        ],
+        targetPresets: [
+          { label: '트렌드·로컬 관심 1030 세대', value: '디자인 트렌드와 로컬 문화 콘텐츠에 관심이 높은 1030 세대' },
+          { label: 'SNS 굿즈·카페 투어 선호 Z세대', value: '감각적인 패키지 디자인과 한정판 굿즈를 수집하는 1020 Z세대' },
+          { label: '정서적 위로가 필요한 청소년층', value: '일상 속 긍정 메시지와 시각적 힐링을 원하는 중·고등학생 및 대학생' },
+          { label: '주말 로컬 나들이 2030 커플·가족', value: '지역 축제와 먹거리·문화 체험을 즐기는 2030 나들이객' },
+          { label: '전시 관람 학부모·디자인 관계자', value: '학생들의 창의적인 포트폴리오와 브랜드 스토리에 주목하는 전시 방문객' }
+        ],
+        stylePresets: [
+          { label: '스위스 그리드 타이포 포스터', value: 'Modern Swiss graphic design poster, bold typography layout, vibrant risograph texture, high contrast' },
+          { label: '3D 키네틱 그래픽 키비주얼', value: '3D abstract kinetic wave graphic poster, glossy electric blue and lime gradients, futuristic exhibition branding' },
+          { label: '카페 패키지·굿즈 목업 세트', value: 'Minimalist brand identity stationery and coffee cup packaging mockup, eco kraft and neon accent stickers' },
+          { label: '레트로 네온 일러스트 캠페인', value: 'Retro Korean street signage inspired neon vector illustration poster, vibrant night market atmosphere' },
+          { label: '옵티컬 아트 키네틱 패턴', value: 'Dynamic optical illusion geometric poster design, high contrast monochrome with vivid gold accent, gallery frame mockup' }
+        ],
+        visualSubject: 'Bold Swiss-style graphic design festival poster layout with vibrant neon blue and lime geometric waves, clean grid typography mockup on gallery wall',
+        visualMission: '타이포그래피 중심 메인 포스터 1장 + 페스티벌 굿즈(에코백/배지) 목업 1장을 제작하세요.',
+        datasetTitle: '시각디자인과 실습 데이터셋: SNS 광고 시안 유형별 클릭률(CTR) 및 전환율 A/B 테스트',
+        chartLabels: ['A안: 3D 그래픽형', 'B안: 볼드 타이포형', 'C안: 인물 감성사진형', 'D안: 모션 일러스트형', 'E안: 미니멀 텍스트형'],
+        chartDataset1Label: '클릭률 CTR (%)',
+        chartDataset1: [4.8, 3.9, 2.7, 5.4, 1.9],
+        chartDataset2Label: '예약 전환율 (%)',
+        chartDataset2: [12.5, 14.2, 8.1, 15.8, 6.4],
+        csvHeaders: ['광고시안유형', '노출수(회)', '클릭수(회)', '클릭률CTR(%)', '사전예약전환율(%)'],
+        csvRows: [
+          ['A안: 3D 그래픽형', '15000', '720', '4.8', '12.5'],
+          ['B안: 볼드 타이포형', '15000', '585', '3.9', '14.2'],
+          ['C안: 인물 감성사진형', '15000', '405', '2.7', '8.1'],
+          ['D안: 모션 일러스트형', '15000', '810', '5.4', '15.8'],
+          ['E안: 미니멀 텍스트형', '15000', '285', '1.9', '6.4']
+        ],
+        vibeProject: '인터랙티브 브랜드 아이덴티티(BI) 가이드북 & 쇼케이스 웹',
+        vibeSteps: [
+          { step: '1단계: 기본 화면 뼈대', prompt: '디자인 페스티벌 "INSIGHT WAVE"의 인터랙티브 브랜드 아이덴티티(BI) 쇼케이스 웹페이지를 단일 HTML로 만들어줘. 모던한 그리드 레이아웃과 고대비 타이포그래피로 디자인해 줘.' },
+          { step: '2단계: 컬러 시스템 인터랙션 추가', prompt: '브랜드 공식 컬러 팔레트(네온 블루 #38BDF8, 딥 네이비 #090E1A, 라임 #A3E635) 카드를 클릭하면 HEX 컬러 코드가 클립보드에 복사되고 배경 테마 미리보기가 바뀌게 해줘.' },
+          { step: '3단계: A/B 데이터 반영 사전예약 폼', prompt: '광고 A/B 테스트 1위(전환율 15.8%) 모션 그래픽 배너 섹션과 페스티벌 티켓 사전예약 신청 모달을 추가해 완성해 줘.' }
+        ],
+        starterCode: `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: sans-serif; background: #090e1a; color: #f8fafc; display: flex; justify-content: center; padding: 24px; }
+  .wrap { background: #1e293b; max-width: 420px; width: 100%; border-radius: 20px; padding: 24px; border: 1px solid #38bdf8; }
+  h2 { margin: 0; font-size: 22px; letter-spacing: -0.5px; }
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+  .swatch { padding: 18px 8px; border-radius: 12px; text-align: center; font-size: 11px; font-weight: 800; cursor: pointer; color: #090e1a; }
+  .badge { background: rgba(56,189,248,0.15); color: #38bdf8; padding: 8px 12px; border-radius: 10px; font-size: 12px; margin-bottom: 12px; }
+  button.cta { width: 100%; padding: 12px; border-radius: 12px; background: #38bdf8; color: #090e1a; font-weight: 900; border: none; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">📊 A/B 테스트 CTR 5.4% 1위 비주얼 시스템</div>
+    <h2>INSIGHT WAVE 2026</h2>
+    <p style="font-size:12px;color:#94a3b8;">컬러 칩을 클릭해 브랜드 공식 HEX 코드를 확인하세요.</p>
+    <div class="swatches">
+      <div class="swatch" style="background:#38bdf8;" onclick="pick('#38BDF8 Electric Blue')">#38BDF8</div>
+      <div class="swatch" style="background:#a3e635;" onclick="pick('#A3E635 Cyber Lime')">#A3E635</div>
+      <div class="swatch" style="background:#facc15;" onclick="pick('#FACC15 Signal Gold')">#FACC15</div>
+    </div>
+    <p id="colorMsg" style="font-size:12px;color:#a3e635;text-align:center;">선택된 컬러: #38BDF8 Electric Blue</p>
+    <button class="cta" onclick="alert('사전예약 신청이 접수되었습니다!')">페스티벌 얼리버드 사전예약</button>
+  </div>
+  <script>
+    function pick(name) {
+      document.getElementById('colorMsg').textContent = '선택된 브랜드 컬러: ' + name;
+    }
+  <\/script>
+</body>
+</html>`
+      },
+
+      business: {
+        id: 'business',
+        name: '경영회계과',
+        icon: 'fa-chart-pie',
+        color: 'sky',
+        heroDesc: '1차시에는 학내 창업 동아리 신제품 사업계획서와 크라우드 펀딩 프로모션 배너를 제작하고, 2차시에는 월별 매출·원재료비·고정비 손익 데이터 분석을 바탕으로 실시간 손익분기점(BEP) 시뮬레이터 대시보드를 구현합니다.',
+        roadmap: [
+          { step: 'STEP 1-1', time: '1차시 1교시 (50분)', title: '창업 아이템 사업계획서 & IR 카피', desc: '비즈니스 모델 캔버스(BMC), 수익 구조, 핵심 타깃 가치제안 및 크라우드 펀딩 카피 도출', output: '사업계획 요약서 & 프롬프트 시트' },
+          { step: 'STEP 1-2', time: '1차시 2교시 (50분)', title: '크라우드 펀딩 프로모션 배너', desc: '펀딩 상세페이지 상단 히어로 배너와 핵심 혜택 인포그래픽 비주얼 시안 생성', output: '펀딩 프로모션 배너 2종' },
+          { step: 'STEP 2-1', time: '2차시 1교시 (50분)', title: '월별 매출·원가율·영업이익 분석', desc: '월별 매출액, 변동비(원재료비), 고정비(마케팅·운영비) 데이터 분석으로 원가 절감안 도출', output: '손익 분석 차트 & 재무 개선안' },
+          { step: 'STEP 2-2', time: '2차시 2교시 (50분)', title: '손익분기점(BEP) 재무 대시보드', desc: '판매단가, 변동비, 고정비를 슬라이더로 조절하면 손익분기점 판매량과 순이익이 계산되는 웹 구현', output: '인터랙티브 BEP 대시보드' }
+        ],
+        defaultTopic: '친환경 텀블러 공유 구독 서비스 스타트업 "에코루프(EcoLoop)" 창업 프로젝트',
+        defaultTarget: '합리적 소비와 ESG 가치를 중시하는 대학생·직장인 펀딩 서포터',
+        topicPresets: [
+          { label: '친환경 텀블러 공유 구독 스타트업', value: '친환경 텀블러 공유 구독 서비스 스타트업 "에코루프(EcoLoop)" 창업 프로젝트' },
+          { label: 'AI 기반 학교 앞 못난이 농산물 마켓', value: '지역 농가와 1인 가구를 연결하는 직거래 정기배송 플랫폼 "프레시브릿지"' },
+          { label: '청소년 용돈·소비습관 코칭 핀테크', value: '게임형 저축 챌린지로 합리적 소비를 돕는 10대 금융 앱 "머니시드(MoneySeed)"' },
+          { label: '교내 창업동아리 업사이클 굿즈 펀딩', value: '자투리 원단과 폐현수막으로 제작한 학생 창업 굿즈 크라우드 펀딩 "리메이크랩"' },
+          { label: '소상공인 AI 재고·손익 예측 솔루션', value: '동네 카페·베이커리의 폐기율을 줄여주는 간편 매출 분석 SaaS "스마트카운트"' }
+        ],
+        targetPresets: [
+          { label: 'ESG 가치소비 대학생·직장인', value: '합리적 소비와 ESG 가치를 중시하는 대학생·직장인 펀딩 서포터' },
+          { label: '가성비·신선식품 선호 1인 가구', value: '합리적인 가격으로 신선한 식재료를 소량 구매하려는 2030 1인 가구' },
+          { label: '금융·저축 습관 형성 10대 청소년', value: '용돈을 계획적으로 관리하고 첫 저축 목표를 달성하려는 중·고등학생' },
+          { label: '학교·지역 상생 응원 펀딩 후원자', value: '청소년 창업가의 아이디어와 사회적 가치를 응원하는 크라우드 펀딩 후원자' },
+          { label: '매장 원가 절감이 시급한 소상공인', value: '원재료비 상승과 재고 손실을 데이터로 해결하려는 동네 자영업자' }
+        ],
+        stylePresets: [
+          { label: '핀테크·ESG 크라우드 펀딩 배너', value: 'Clean modern fintech and eco-startup crowdfunding hero banner, sleek reusable tumbler with upward 3D glass chart icons' },
+          { label: '데이터 인포그래픽 비즈니스 배너', value: 'Corporate financial growth infographic banner, deep navy and gold color palette, glowing upward arrow and clean UI cards' },
+          { label: '로컬 상생 따뜻하고 신뢰감 있는 배너', value: 'Warm trustworthy local commerce promotional banner, fresh organic produce basket with modern mobile app UI mockup' },
+          { label: '모바일 금융 앱 3D 프로모션', value: 'Isometric 3D mobile banking and savings app illustration, cute coin piggy bank and growth sprout, soft studio lighting' },
+          { label: '클린 B2B SaaS 대시보드 홍보컷', value: 'Sleek B2B analytics dashboard presentation mockup on laptop screen, modern office desk, professional corporate lighting' }
+        ],
+        visualSubject: 'Clean modern fintech and eco-startup crowdfunding hero banner, sleek reusable smart tumbler with upward growth 3D glass chart icons, navy and gold corporate aesthetic',
+        visualMission: '크라우드 펀딩 메인 프로모션 배너 1장 + 핵심 비즈니스 강점 홍보 배너 1장을 제작하세요.',
+        datasetTitle: '경영회계과 실습 데이터셋: 반기별 매출액·원재료비·마케팅비 및 영업이익 추이 (단위: 만원)',
+        chartLabels: ['1월', '2월', '3월', '4월', '5월', '6월'],
+        chartDataset1Label: '매출액 (만원)',
+        chartDataset1: [1200, 1450, 1680, 1520, 1950, 2300],
+        chartDataset2Label: '영업이익 (만원)',
+        chartDataset2: [180, 290, 410, 260, 540, 720],
+        csvHeaders: ['월', '매출액(만원)', '원재료비(만원)', '고정운영비(만원)', '영업이익(만원)', '영업이익률(%)'],
+        csvRows: [
+          ['1월', '1200', '540', '480', '180', '15.0'],
+          ['2월', '1450', '630', '530', '290', '20.0'],
+          ['3월', '1680', '710', '560', '410', '24.4'],
+          ['4월', '1520', '690', '570', '260', '17.1'],
+          ['5월', '1950', '810', '600', '540', '27.7'],
+          ['6월', '2300', '920', '660', '720', '31.3']
+        ],
+        vibeProject: '목표 매출·원가율 시뮬레이션 손익분기점(BEP) 경영 대시보드',
+        vibeSteps: [
+          { step: '1단계: 기본 화면 뼈대', prompt: '스타트업 "에코루프"의 손익분기점(BEP) 및 목표 영업이익 시뮬레이터 대시보드를 단일 HTML로 만들어줘. 신뢰감 있는 딥 네이비와 골드 포인트의 금융 대시보드 스타일로 구성해 줘.' },
+          { step: '2단계: 실시간 재무 계산 로직 추가', prompt: '제품 판매단가(원), 개당 변동비(원), 월 고정비(만원), 예상 판매수량(개)을 입력하거나 슬라이더로 조절하면 손익분기점(BEP) 판매량과 예상 순이익이 실시간 계산되게 해줘.' },
+          { step: '3단계: 흑자/적자 상태 시각화 고도화', prompt: '예상 순이익이 플러스면 초록색 "흑자 달성" 배지, 마이너스면 빨간색 "적자 주의" 배지가 표시되고 목표 이익률 달성 게이지 바가 움직이도록 고도화해 줘.' }
+        ],
+        starterCode: `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: sans-serif; background: #090e1a; color: #f8fafc; display: flex; justify-content: center; padding: 24px; }
+  .dash { background: #1e293b; max-width: 420px; width: 100%; border-radius: 20px; padding: 24px; border: 1px solid #facc15; }
+  h2 { color: #facc15; margin: 0 0 8px; font-size: 19px; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 13px; }
+  input { width: 130px; padding: 8px; border-radius: 8px; border: 1px solid #475569; background: #090e1a; color: white; text-align: right; font-weight: bold; }
+  .kpi { margin-top: 16px; padding: 14px; background: #090e1a; border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; }
+  .val { font-size: 18px; font-weight: 900; color: #38bdf8; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="dash">
+    <h2>📈 EcoLoop 손익분기점(BEP) 시뮬레이터</h2>
+    <p style="font-size:12px;color:#94a3b8;">단가와 원가를 조절해 손익분기점을 시뮬레이션하세요.</p>
+    <div class="row"><span>제품 판매단가 (원)</span><input type="number" id="price" value="25000" oninput="calc()"></div>
+    <div class="row"><span>개당 변동원가 (원)</span><input type="number" id="varCost" value="10000" oninput="calc()"></div>
+    <div class="row"><span>월 고정비 (원)</span><input type="number" id="fixedCost" value="6000000" oninput="calc()"></div>
+    <div class="row"><span>목표 판매수량 (개)</span><input type="number" id="qty" value="550" oninput="calc()"></div>
+    <div class="kpi">
+      <div><span style="font-size:11px;color:#94a3b8;">손익분기점(BEP)</span><div id="bepOut" class="val">400개</div></div>
+      <div><span style="font-size:11px;color:#94a3b8;">예상 영업이익</span><div id="profitOut" class="val" style="color:#a3e635;">+2,250,000원</div></div>
+    </div>
+  </div>
+  <script>
+    function calc() {
+      const p = Number(document.getElementById('price').value) || 0;
+      const v = Number(document.getElementById('varCost').value) || 0;
+      const f = Number(document.getElementById('fixedCost').value) || 0;
+      const q = Number(document.getElementById('qty').value) || 0;
+      const margin = p - v;
+      const bep = margin > 0 ? Math.ceil(f / margin) : 0;
+      const profit = (margin * q) - f;
+      document.getElementById('bepOut').textContent = bep.toLocaleString() + '개';
+      const pEl = document.getElementById('profitOut');
+      pEl.textContent = (profit >= 0 ? '+' : '') + profit.toLocaleString() + '원';
+      pEl.style.color = profit >= 0 ? '#a3e635' : '#f87171';
+    }
+  <\/script>
+</body>
+</html>`
+      }
+    };
+
+    // ==================== 2. 상태 관리 변수 ====================
+    let currentMajorId = 'beauty';
+    let currentAspectRatio = '1:1';
+    let currentChartType = 'bar';
+    let majorChartInstance = null;
+
+    // ==================== 3. 초기화 및 이벤트 바인딩 ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      checkSavedAccessCode();
+      renderMajorButtons();
+      loadSavedState();
+      selectMajor(currentMajorId, false);
+      updateProgress();
+    });
+
+    function isValidAccessCode(code) {
+      const match = /^2MAI(\d{4})$/.exec(code);
+      if (!match) return false;
+      const num = parseInt(match[1], 10);
+      return num >= 100 && num <= 1000;
+    }
+
+    function checkSavedAccessCode() {
+      const savedCode = localStorage.getItem('hallim_access_code');
+      if (savedCode && isValidAccessCode(savedCode)) {
+        unlockWorkshopGate(savedCode, false);
+      } else {
+        setTimeout(() => {
+          const input = document.getElementById('workshopAccessCodeInput');
+          if (input) input.focus();
+        }, 100);
+      }
+    }
+
+    function verifyWorkshopAccessCode() {
+      const input = document.getElementById('workshopAccessCodeInput');
+      const errorMsg = document.getElementById('accessCodeErrorMsg');
+      const code = (input.value || '').replace(/[^a-zA-Z0-9]/g, '').trim().toUpperCase();
+      input.value = code;
+
+      if (isValidAccessCode(code)) {
+        errorMsg.classList.add('hidden');
+        localStorage.setItem('hallim_access_code', code);
+        unlockWorkshopGate(code, true);
+      } else {
+        errorMsg.classList.remove('hidden');
+        input.classList.add('border-rose-500');
+        input.focus();
+      }
+    }
+
+    function unlockWorkshopGate(code, showNotify = true) {
+      const overlay = document.getElementById('accessGateOverlay');
+      if (overlay) overlay.classList.add('hidden');
+
+      const badge = document.getElementById('activeAccessCodeBadge');
+      const badgeText = document.getElementById('activeAccessCodeText');
+      if (badge && badgeText) {
+        badgeText.textContent = code;
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+      }
+
+      if (showNotify) {
+        showToast(`인증번호 [${code}] 확인 완료! 한림디자인고 AI 융합교육 실습실에 입장했습니다.`);
+      }
+    }
+
+    // ==================== 4. 탭 전환 네비게이션 ====================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-gradient-to-r', 'from-sky-400', 'to-teal-400', 'text-slate-950', 'shadow-lg');
+        btn.classList.add('text-slate-300', 'hover:bg-slate-800/70');
+      });
+
+      const activeNav = document.getElementById(`nav-${tabId}`);
+      if (activeNav) {
+        activeNav.classList.remove('text-slate-300', 'hover:bg-slate-800/70');
+        activeNav.classList.add('bg-gradient-to-r', 'from-sky-400', 'to-teal-400', 'text-slate-950', 'shadow-lg');
+      }
+
+      if (tabId === 'tab3') {
+        renderMajorChart(MAJORS[currentMajorId]);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize first tab style
+    switchTab('tab1');
+
+    // ==================== 4-2. 전공 선택 및 화면 갱신 ====================
+    function renderMajorButtons() {
+      const container = document.getElementById('majorButtons');
+      if (!container) return;
+      const labelHtml = `<span class="text-xs font-bold text-slate-400 mr-1 whitespace-nowrap"><i class="fa-solid fa-layer-group text-sky-400 mr-1"></i>전공 선택:</span>`;
+      const btnsHtml = Object.values(MAJORS).map(m => `
+        <button type="button" id="major-btn-${m.id}" onclick="selectMajor('${m.id}')"
+          class="major-select-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border ${m.id === currentMajorId ? 'bg-sky-400 text-slate-950 border-sky-400 shadow-md shadow-sky-400/20' : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-sky-400/50 hover:text-white'}">
+          <i class="fa-solid ${m.icon}"></i>
+          <span>${m.name}</span>
+        </button>
+      `).join('');
+      container.innerHTML = labelHtml + btnsHtml;
+    }
+
+    function selectMajor(majorId, notify = true) {
+      if (!MAJORS[majorId]) return;
+      currentMajorId = majorId;
+      localStorage.setItem('hallim_selected_major', majorId);
+      const m = MAJORS[majorId];
+
+      // Update Major Buttons Styling
+      document.querySelectorAll('.major-select-btn').forEach(btn => {
+        if (btn.id === `major-btn-${majorId}`) {
+          btn.className = 'major-select-btn px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1.5 border bg-sky-400 text-slate-950 border-sky-400 shadow-md shadow-sky-400/20';
+        } else {
+          btn.className = 'major-select-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 border bg-slate-900/90 text-slate-300 border-slate-700 hover:border-sky-400/50 hover:text-white';
+        }
+      });
+
+      // Update Header & Profile Displays
+      document.getElementById('studentMajorDisplay').value = m.name;
+      document.getElementById('pfMajor').value = m.name;
+      document.getElementById('certMajorText').textContent = m.name;
+
+      // Update Tab 1: Hero & Roadmap
+      document.getElementById('heroMajorBadge').textContent = m.name;
+      document.getElementById('heroMajorDesc').textContent = m.heroDesc;
+      const roadmapContainer = document.getElementById('roadmapCards');
+      const stepColors = ['sky', 'teal', 'lime', 'amber'];
+      roadmapContainer.innerHTML = m.roadmap.map((r, idx) => {
+        const c = stepColors[idx % stepColors.length];
+        return `
+          <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between space-y-3 border border-${c}-400/25 hover:border-${c}-400/60 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-${c}-400/15 text-${c}-300 text-xs font-extrabold">${r.step}</span>
+                <span class="text-[11px] text-slate-400 font-medium">${r.time}</span>
+              </div>
+              <h4 class="text-sm font-extrabold text-white mb-1">${r.title}</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">${r.desc}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-800/80 text-[11px] font-bold text-${c}-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-file-circle-check"></i>
+              <span>산출물: ${r.output}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Update Tab 2: Prompts & Presets
+      document.getElementById('tab2MajorName').textContent = m.name;
+      document.getElementById('pBrandTopic').value = m.defaultTopic;
+      document.getElementById('pTargetAudience').value = m.defaultTarget;
+      document.getElementById('pVisualStyle').value = m.stylePresets[0].value;
+      document.getElementById('tab2VisualMission').textContent = m.visualMission;
+      renderStep1Presets(m);
+      generateStep1Prompts();
+
+      // Update Tab 3: Data Lab
+      document.getElementById('dataDatasetTitle').textContent = m.datasetTitle;
+      document.getElementById('dataAnalysisPromptPreview').textContent = buildDataAnalysisPrompt(m);
+      renderMajorDataTable(m);
+      renderMajorChart(m);
+
+      // Update Tab 4: Vibe Coding
+      document.getElementById('vibeProjectSubtitle').textContent = `${m.name} 추천 프로젝트: ${m.vibeProject}`;
+      renderVibeSteps(m);
+      document.getElementById('sandboxCodeInput').value = m.starterCode;
+      runSandboxCode();
+
+      if (notify) {
+        showToast(`[${m.name}] 맞춤형 실습 커리큘럼 및 데이터로 전환되었습니다.`);
+      }
+    }
+
+    // ==================== 5. STEP 1-1 & 1-2 프롬프트 생성기 ====================
+    function renderStep1Presets(m) {
+      // 1. Topic Presets (5)
+      const topicContainer = document.getElementById('topicPresetsContainer');
+      topicContainer.innerHTML = m.topicPresets.map((item, idx) => `
+        <button type="button" data-group="topic" data-idx="${idx}"
+          onclick="applyStep1Preset('topic', ${idx})"
+          class="preset-chip-topic px-2.5 py-1 rounded-lg text-[11px] font-bold transition border ${idx === 0 ? 'bg-sky-400 text-slate-950 border-sky-400 shadow-sm' : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-sky-400/50 hover:text-white'}">
+          ${idx + 1}. ${item.label}
+        </button>
+      `).join('');
+
+      // 2. Target Presets (5)
+      const targetContainer = document.getElementById('targetPresetsContainer');
+      targetContainer.innerHTML = m.targetPresets.map((item, idx) => `
+        <button type="button" data-group="target" data-idx="${idx}"
+          onclick="applyStep1Preset('target', ${idx})"
+          class="preset-chip-target px-2.5 py-1 rounded-lg text-[11px] font-bold transition border ${idx === 0 ? 'bg-teal-400 text-slate-950 border-teal-400 shadow-sm' : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-teal-400/50 hover:text-white'}">
+          ${idx + 1}. ${item.label}
+        </button>
+      `).join('');
+
+      // 3. Visual Style Presets (5)
+      const styleContainer = document.getElementById('stylePresetsContainer');
+      styleContainer.innerHTML = m.stylePresets.map((item, idx) => `
+        <button type="button" data-group="style" data-idx="${idx}"
+          onclick="applyStep1Preset('style', ${idx})"
+          class="preset-chip-style px-2.5 py-1 rounded-lg text-[11px] font-bold transition border ${idx === 0 ? 'bg-lime-400 text-slate-950 border-lime-400 shadow-sm' : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-lime-400/50 hover:text-white'}">
+          ${idx + 1}. ${item.label}
+        </button>
+      `).join('');
+    }
+
+    function applyStep1Preset(group, idx) {
+      const m = MAJORS[currentMajorId];
+      const colorMap = {
+        topic: { inputId: 'pBrandTopic', list: m.topicPresets, activeClass: 'bg-sky-400 text-slate-950 border-sky-400 shadow-sm', hoverClass: 'hover:border-sky-400/50', label: '브랜드/주제' },
+        target: { inputId: 'pTargetAudience', list: m.targetPresets, activeClass: 'bg-teal-400 text-slate-950 border-teal-400 shadow-sm', hoverClass: 'hover:border-teal-400/50', label: '핵심 타깃' },
+        style: { inputId: 'pVisualStyle', list: m.stylePresets, activeClass: 'bg-lime-400 text-slate-950 border-lime-400 shadow-sm', hoverClass: 'hover:border-lime-400/50', label: '비주얼 스타일' }
+      };
+
+      const cfg = colorMap[group];
+      const selected = cfg.list[idx];
+      if (!selected) return;
+
+      document.getElementById(cfg.inputId).value = selected.value;
+
+      document.querySelectorAll(`.preset-chip-${group}`).forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = `preset-chip-${group} px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition border ${cfg.activeClass}`;
+        } else {
+          btn.className = `preset-chip-${group} px-2.5 py-1 rounded-lg text-[11px] font-bold transition border bg-slate-900/90 text-slate-300 border-slate-700 ${cfg.hoverClass} hover:text-white`;
+        }
+      });
+
+      generateStep1Prompts();
+      showToast(`[${cfg.label}] 예시 ${idx + 1}번("${selected.label}")이 프롬프트에 적용되었습니다.`);
+    }
+
+    function clearPresetHighlight(group) {
+      const hoverMap = {
+        topic: 'hover:border-sky-400/50',
+        target: 'hover:border-teal-400/50',
+        style: 'hover:border-lime-400/50'
+      };
+      document.querySelectorAll(`.preset-chip-${group}`).forEach(btn => {
+        btn.className = `preset-chip-${group} px-2.5 py-1 rounded-lg text-[11px] font-bold transition border bg-slate-900/90 text-slate-300 border-slate-700 ${hoverMap[group]} hover:text-white`;
+      });
+    }
+
+    function setAspectRatio(ratio) {
+      currentAspectRatio = ratio;
+      document.querySelectorAll('.ratio-btn').forEach(btn => {
+        if (btn.textContent.includes(ratio)) {
+          btn.className = 'ratio-btn active py-2 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-xs border border-sky-400';
+        } else {
+          btn.className = 'ratio-btn py-2 rounded-xl bg-slate-900 text-slate-300 font-bold text-xs border border-slate-700';
+        }
+      });
+      generateStep1Prompts();
+    }
+
+    function generateStep1Prompts() {
+      const m = MAJORS[currentMajorId];
+      const topic = document.getElementById('pBrandTopic').value.trim() || m.defaultTopic;
+      const target = document.getElementById('pTargetAudience').value.trim() || m.defaultTarget;
+      const style = document.getElementById('pVisualStyle').value.trim() || m.stylePresets[0].value;
+
+      const textPrompt = `[역할 Persona] 너는 10년 차 ${m.name} 수석 크리에이티브 디렉터이자 브랜드 전략가야.
+[맥락 Context] 한림디자인고등학교 ${m.name} 전공 프로젝트 워크숍에서 신규 아이템을 기획하고 있어.
+[과업 Task] "${topic}" 프로젝트를 위한 실무 기획안을 작성해 줘.
+- 핵심 타깃: ${target}
+- 추구하는 비주얼 무드: ${style}
+[출력 형식 Format] 다음 4가지 항목을 표와 개조식으로 명확히 정리해 줘:
+1) 브랜드명 및 타깃의 공감을 이끄는 핵심 슬로건 3안
+2) 기존 시장 대비 차별화 포인트 3가지
+3) ${m.name} 전공 특성을 살린 메인 비주얼 시안 콘셉트(컬러 팔레트, 질감, 구도)
+4) 이미지 생성 AI에 바로 입력할 수 있는 고품질 영문 묘사 프롬프트 2종`;
+
+      const imagePrompt = `${m.visualSubject}, concept of "${topic}", tailored for ${target}, ${style}, dramatic soft rim lighting, ultra-detailed texture, professional design portfolio presentation, no watermark, no distorted text --ar ${currentAspectRatio}`;
+
+      document.getElementById('step1TextPrompt').value = textPrompt;
+      document.getElementById('step1ImagePrompt').value = imagePrompt;
+    }
+
+    function checkEthicsComplete() {
+      const checks = document.querySelectorAll('.ethics-check');
+      const checkedCount = Array.from(checks).filter(c => c.checked).length;
+      const badge = document.getElementById('ethicsStatusBadge');
+      badge.textContent = `${checkedCount} / 3 항목 점검 완료`;
+
+      if (checkedCount === 3) {
+        badge.className = 'text-xs font-extrabold text-lime-400';
+        showToast('AI 윤리·저작권·팩트체크 3대 자가점검이 완료되었습니다!');
+      } else {
+        badge.className = 'text-xs font-bold text-slate-400';
+      }
+      updateProgress();
+    }
+
+    // ==================== 6. STEP 2-1 데이터 시각화 & CSV Lab ====================
+    function renderMajorDataTable(m) {
+      const table = document.getElementById('majorDataTable');
+      const thead = `<thead class="bg-slate-900 text-sky-300 border-b border-slate-800">
+        <tr>${m.csvHeaders.map(h => `<th class="p-2.5 font-bold whitespace-nowrap">${h}</th>`).join('')}</tr>
+      </thead>`;
+      const tbody = `<tbody class="divide-y divide-slate-800 bg-slate-950/60 text-slate-200">
+        ${m.csvRows.map(row => `<tr>${row.map((cell, i) => `<td class="p-2.5 whitespace-nowrap ${i===0 ? 'font-bold text-white' : ''}">${cell}</td>`).join('')}</tr>`).join('')}
+      </tbody>`;
+      table.innerHTML = thead + tbody;
+    }
+
+    function changeChartType(type) {
+      currentChartType = type;
+      document.querySelectorAll('.chart-type-btn').forEach(btn => {
+        const map = { '막대': 'bar', '꺾은선': 'line', '도넛': 'doughnut' };
+        if (map[btn.textContent.trim()] === type) {
+          btn.className = 'chart-type-btn px-2.5 py-1 rounded-lg bg-sky-400 text-slate-950 text-[11px] font-bold';
+        } else {
+          btn.className = 'chart-type-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[11px] font-bold';
+        }
+      });
+      renderMajorChart(MAJORS[currentMajorId]);
+    }
+
+    function renderMajorChart(m) {
+      const ctx = document.getElementById('majorDataChart').getContext('2d');
+      if (majorChartInstance) {
+        majorChartInstance.destroy();
+      }
+
+      const datasets = currentChartType === 'doughnut'
+        ? [{
+            label: m.chartDataset1Label,
+            data: m.chartDataset1,
+            backgroundColor: ['#38BDF8', '#2DD4BF', '#A3E635', '#FACC15', '#F472B6', '#818CF8'],
+            borderColor: '#090E1A',
+            borderWidth: 2
+          }]
+        : [
+            {
+              label: m.chartDataset1Label,
+              data: m.chartDataset1,
+              backgroundColor: 'rgba(56, 189, 248, 0.75)',
+              borderColor: '#38BDF8',
+              borderWidth: 2,
+              borderRadius: 6,
+              tension: 0.35
+            },
+            {
+              label: m.chartDataset2Label,
+              data: m.chartDataset2,
+              backgroundColor: 'rgba(163, 230, 53, 0.75)',
+              borderColor: '#A3E635',
+              borderWidth: 2,
+              borderRadius: 6,
+              tension: 0.35
+            }
+          ];
+
+      majorChartInstance = new Chart(ctx, {
+        type: currentChartType,
+        data: {
+          labels: m.chartLabels,
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { color: '#CBD5E1', font: { family: 'Pretendard', size: 11 } }
+            }
+          },
+          scales: currentChartType === 'doughnut' ? {} : {
+            x: {
+              ticks: { color: '#94A3B8', font: { size: 11 } },
+              grid: { color: 'rgba(148, 163, 184, 0.1)' }
+            },
+            y: {
+              ticks: { color: '#94A3B8', font: { size: 11 } },
+              grid: { color: 'rgba(148, 163, 184, 0.1)' }
+            }
+          }
+        }
+      });
+    }
+
+    function downloadMajorCSV() {
+      const m = MAJORS[currentMajorId];
+      const csvContent = '\uFEFF' + [m.csvHeaders.join(','), ...m.csvRows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `한림디자인고_${m.name}_실습데이터.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`${m.name} 샘플 CSV 파일이 다운로드되었습니다.`);
+    }
+
+    function buildDataAnalysisPrompt(m) {
+      return `너는 ${m.name} 전문 데이터 애널리스트야. 첨부한 [${m.name}_실습데이터.csv]를 분석해서 1) 가장 성과가 우수한 항목과 개선이 시급한 취약 항목을 수치 근거와 함께 진단하고, 2) 한눈에 비교할 수 있는 시각화 차트를 생성한 뒤, 3) 우리 브랜드에 즉시 적용할 수 있는 데이터 기반 개선 전략 3가지를 제안해 줘.`;
+    }
+
+    function copyDataPrompt() {
+      const text = buildDataAnalysisPrompt(MAJORS[currentMajorId]);
+      copyRawText(text, 'AI 데이터 분석용 프롬프트가 복사되었습니다! CSV 파일과 함께 Gemini에 입력하세요.');
+    }
+
+    function saveInsightWorksheet() {
+      const f = document.getElementById('insightFindingInput').value;
+      const s = document.getElementById('insightStrategyInput').value;
+      localStorage.setItem('hallim_insightFinding', f);
+      localStorage.setItem('hallim_insightStrategy', s);
+      // Sync to final portfolio tab automatically
+      if (f || s) {
+        document.getElementById('pfDataSummary').value = `[핵심발견] ${f} / [개선전략] ${s}`;
+      }
+      updateProgress();
+      showToast('데이터 인사이트 워크시트가 저장되었습니다.');
+    }
+
+    // ==================== 7. STEP 2-2 바이브 코딩 & 라이브 샌드박스 ====================
+    function renderVibeSteps(m) {
+      const container = document.getElementById('vibeStepsContainer');
+      const stepColors = ['sky', 'teal', 'lime'];
+      container.innerHTML = m.vibeSteps.map((vs, idx) => {
+        const c = stepColors[idx];
+        return `
+          <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between space-y-3 border border-${c}-400/25">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-${c}-400/15 text-${c}-300 text-xs font-extrabold">${vs.step}</span>
+                <button onclick="copyRawText(\`${vs.prompt.replace(/"/g, '&quot;')}\`, '${vs.step} 프롬프트가 복사되었습니다!')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-${c}-300 text-[11px] font-bold transition">
+                  <i class="fa-regular fa-copy mr-1"></i>복사
+                </button>
+              </div>
+              <p class="text-xs text-slate-200 leading-relaxed bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                "${vs.prompt}"
+              </p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadMajorStarterCode() {
+      const m = MAJORS[currentMajorId];
+      document.getElementById('sandboxCodeInput').value = m.starterCode;
+      runSandboxCode();
+      showToast(`${m.name} 기본 프로토타입 템플릿을 불러와 실행했습니다.`);
+    }
+
+    function runSandboxCode() {
+      const code = document.getElementById('sandboxCodeInput').value;
+      const iframe = document.getElementById('sandboxPreviewFrame');
+      iframe.srcdoc = code;
+    }
+
+    // ==================== 8. 학습자 정보 저장 & 진행률 계산 ====================
+    function saveStudentInfo() {
+      const cls = document.getElementById('studentClassInput').value;
+      const name = document.getElementById('studentNameInput').value;
+      localStorage.setItem('hallim_student_class', cls);
+      localStorage.setItem('hallim_student_name', name);
+
+      const combined = `${cls} ${name}`.trim();
+      document.getElementById('pfStudentInfo').value = combined;
+      document.getElementById('certNameText').textContent = combined || '홍길동';
+      updateProgress();
+    }
+
+    function autoSaveField(key, val) {
+      localStorage.setItem(`hallim_${key}`, val);
+      updateProgress();
+    }
+
+    function loadSavedState() {
+      const savedMajor = localStorage.getItem('hallim_selected_major');
+      if (savedMajor && MAJORS[savedMajor]) {
+        currentMajorId = savedMajor;
+      }
+
+      const cls = localStorage.getItem('hallim_student_class') || '';
+      const name = localStorage.getItem('hallim_student_name') || '';
+      document.getElementById('studentClassInput').value = cls;
+      document.getElementById('studentNameInput').value = name;
+      const combined = `${cls} ${name}`.trim();
+      document.getElementById('pfStudentInfo').value = combined;
+      if (combined) {
+        document.getElementById('certNameText').textContent = combined;
+      }
+
+      const finding = localStorage.getItem('hallim_insightFinding') || '';
+      const strategy = localStorage.getItem('hallim_insightStrategy') || '';
+      document.getElementById('insightFindingInput').value = finding;
+      document.getElementById('insightStrategyInput').value = strategy;
+      if (finding || strategy) {
+        document.getElementById('pfDataSummary').value = `[핵심발견] ${finding} / [개선전략] ${strategy}`;
+      }
+    }
+
+    function updateProgress() {
+      let score = 0;
+
+      // 1. Student Name (15%)
+      if (document.getElementById('studentNameInput').value.trim()) score += 15;
+
+      // 2. Ethics Check (20%)
+      const ethicsChecked = Array.from(document.querySelectorAll('.ethics-check')).filter(c => c.checked).length;
+      score += Math.round((ethicsChecked / 3) * 20);
+
+      // 3. Insight Worksheet (20%)
+      if (document.getElementById('insightFindingInput').value.trim()) score += 10;
+      if (document.getElementById('insightStrategyInput').value.trim()) score += 10;
+
+      // 4. Evaluation Checklist (30%)
+      const evalChecks = document.querySelectorAll('.eval-check');
+      let evalPoints = 0;
+      evalChecks.forEach(c => {
+        if (c.checked) evalPoints += Number(c.dataset.points);
+      });
+      document.getElementById('evalScoreBadge').textContent = `자가점검: ${evalPoints} / 100점`;
+      score += Math.round((evalPoints / 100) * 30);
+
+      // 5. Final Portfolio Submitted (15%)
+      if (localStorage.getItem('hallim_portfolio_submitted') === 'true') score += 15;
+
+      score = Math.min(100, score);
+      document.getElementById('headerProgressText').textContent = `${score}%`;
+      document.getElementById('headerProgressBar').style.width = `${score}%`;
+    }
+
+    // ==================== 9. 최종 포트폴리오 제출 & 공식 이수증 발급 ====================
+    function syncCertPreview() {
+      const titleVal = document.getElementById('pfTitle').value.trim();
+      const reflectionVal = document.getElementById('pfReflection').value.trim();
+      document.getElementById('certProjectTitle').textContent = titleVal || '전공 맞춤형 AI 융합 프로젝트';
+      document.getElementById('certReflectionText').textContent = reflectionVal || '전공 지식과 생성형 AI·데이터 분석·바이브 코딩을 결합해 나만의 아이디어를 실제 프로토타입으로 구현한 뜻깊은 시간이었습니다.';
+    }
+
+    function submitFinalPortfolio() {
+      const major = document.getElementById('pfMajor').value;
+      const studentInfo = document.getElementById('pfStudentInfo').value.trim();
+      const title = document.getElementById('pfTitle').value.trim();
+      const visualNote = document.getElementById('pfVisualNote').value.trim();
+      const dataSummary = document.getElementById('pfDataSummary').value.trim();
+      const appSummary = document.getElementById('pfAppSummary').value.trim();
+      const reflection = document.getElementById('pfReflection').value.trim();
+
+      if (!studentInfo) {
+        showToast('학년/반 및 이름을 입력해 주세요!', 'error');
+        document.getElementById('pfStudentInfo').focus();
+        return;
+      }
+      if (!title) {
+        showToast('프로젝트 제목을 입력해 주세요!', 'error');
+        document.getElementById('pfTitle').focus();
+        return;
+      }
+
+      // Update Certificate Preview
+      document.getElementById('certMajorText').textContent = major;
+      document.getElementById('certNameText').textContent = studentInfo;
+      document.getElementById('certProjectTitle').textContent = title;
+      document.getElementById('certReflectionText').textContent = reflection || '전공 지식과 생성형 AI·데이터 분석·바이브 코딩을 결합해 나만의 아이디어를 실제 프로토타입으로 구현한 뜻깊은 시간이었습니다.';
+
+      // Save to Admin Submissions List in localStorage
+      const evalPoints = Array.from(document.querySelectorAll('.eval-check')).reduce((acc, c) => c.checked ? acc + Number(c.dataset.points) : acc, 0);
+      const accessCode = localStorage.getItem('hallim_access_code') || '미등록';
+      const record = {
+        id: 'CERT-' + Date.now(),
+        timestamp: new Date().toLocaleString('ko-KR'),
+        accessCode,
+        major,
+        studentInfo,
+        title,
+        visualNote,
+        dataSummary,
+        appSummary,
+        reflection,
+        evalPoints,
+        downloadCount: 0,
+        lastDownloadType: '미다운로드'
+      };
+
+      const existing = JSON.parse(localStorage.getItem('hallim_submissions') || '[]');
+      existing.unshift(record);
+      localStorage.setItem('hallim_submissions', JSON.stringify(existing));
+      localStorage.setItem('hallim_portfolio_submitted', 'true');
+
+      updateProgress();
+
+      // Celebrate with Confetti
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 120,
+          spread: 80,
+          origin: { y: 0.6 }
+        });
+      }
+
+      showToast('축하합니다! 포트폴리오가 제출되었으며 공식 이수증이 발급되었습니다.');
+    }
+
+    function recordCertificateAction(actionType) {
+      const major = document.getElementById('certMajorText').textContent;
+      const name = document.getElementById('certNameText').textContent;
+      const project = document.getElementById('certProjectTitle').textContent;
+      const accessCode = localStorage.getItem('hallim_access_code') || '미등록';
+      const timestamp = new Date().toLocaleString('ko-KR');
+
+      // Save download/print event log
+      const logs = JSON.parse(localStorage.getItem('hallim_cert_downloads') || '[]');
+      logs.unshift({
+        timestamp,
+        accessCode,
+        major,
+        studentInfo: name,
+        project,
+        actionType
+      });
+      localStorage.setItem('hallim_cert_downloads', JSON.stringify(logs));
+
+      // Update matching submission record if present
+      const submissions = JSON.parse(localStorage.getItem('hallim_submissions') || '[]');
+      const targetIdx = submissions.findIndex(s => s.studentInfo === name && s.major === major);
+      if (targetIdx !== -1) {
+        submissions[targetIdx].downloadCount = (submissions[targetIdx].downloadCount || 0) + 1;
+        submissions[targetIdx].lastDownloadType = `${actionType} (${submissions[targetIdx].downloadCount}회)`;
+        localStorage.setItem('hallim_submissions', JSON.stringify(submissions));
+      }
+    }
+
+    function printCertificateWithLog() {
+      recordCertificateAction('인쇄/PDF');
+      window.print();
+    }
+
+    // Generate High-Res JPG Certificate via HTML5 Canvas
+    function downloadCertificateImage() {
+      recordCertificateAction('JPG 저장');
+      const canvas = document.getElementById('certExportCanvas');
+      const ctx = canvas.getContext('2d');
+      const major = document.getElementById('certMajorText').textContent;
+      const name = document.getElementById('certNameText').textContent;
+      const project = document.getElementById('certProjectTitle').textContent;
+      const reflection = document.getElementById('certReflectionText').textContent;
+
+      // Background
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, 1240, 1754);
+
+      // Outer Navy Border & Inner Gold Line
+      ctx.strokeStyle = '#090E1A';
+      ctx.lineWidth = 36;
+      ctx.strokeRect(40, 40, 1160, 1674);
+
+      ctx.strokeStyle = '#FACC15';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(72, 72, 1096, 1610);
+
+      // Top Subtitle
+      ctx.fillStyle = '#64748B';
+      ctx.font = 'bold 24px Pretendard, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('HALLIM DESIGN HIGH SCHOOL · AI CONVERGENCE WORKSHOP', 620, 200);
+
+      // Main Title: 이 수 증
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '900 96px Pretendard, sans-serif';
+      ctx.fillText('이   수   증', 620, 340);
+
+      // Gold Divider
+      ctx.fillStyle = '#FACC15';
+      ctx.fillRect(540, 385, 160, 10);
+
+      // Student Info (Right-aligned block)
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 34px Pretendard, sans-serif';
+      ctx.fillText(`소 속 : 한림디자인고등학교 ${major}`, 1060, 520);
+      ctx.fillStyle = '#090E1A';
+      ctx.font = '900 42px Pretendard, sans-serif';
+      ctx.fillText(`성 명 : ${name}`, 1060, 585);
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 30px Pretendard, sans-serif';
+      ctx.fillText('과 정 : AI 리터러시 및 데이터 기반 바이브 코딩 실무 과정', 1060, 645);
+
+      // Body Paragraph
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#1E293B';
+      ctx.font = '500 34px Pretendard, sans-serif';
+      const lines = [
+        '위 학생은 한림디자인고등학교 전공 맞춤형 AI 융합교육 워크숍',
+        '(2026. 12. 15. ~ 2026. 12. 22.)에 성실히 참여하여',
+        '전공 기획·비주얼 시안·데이터 분석 및 바이브 코딩 프로토타입 과정을',
+        '우수하게 이수하였기에 이 증서를 수여합니다.'
+      ];
+      lines.forEach((line, i) => {
+        ctx.fillText(line, 620, 770 + (i * 58));
+      });
+
+      // Project & Reflection Box
+      ctx.fillStyle = '#F1F5F9';
+      ctx.fillRect(150, 1020, 940, 265);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(150, 1020, 940, 265);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = 'bold 22px Pretendard, sans-serif';
+      ctx.fillText('완성 전공 프로젝트명', 620, 1062);
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '800 30px Pretendard, sans-serif';
+      ctx.fillText(project, 620, 1106);
+
+      // Divider inside box
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(200, 1132);
+      ctx.lineTo(1040, 1132);
+      ctx.stroke();
+
+      // Reflection label & wrapped text
+      ctx.fillStyle = '#64748B';
+      ctx.font = 'bold 22px Pretendard, sans-serif';
+      ctx.fillText('교육 참여 소감', 620, 1170);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '500 24px Pretendard, sans-serif';
+      const wrapText = (text, maxWidth) => {
+        const words = text.split('');
+        const wrapped = [];
+        let current = '';
+        for (let ch of words) {
+          if (ctx.measureText(current + ch).width > maxWidth) {
+            wrapped.push(current);
+            current = ch;
+          } else {
+            current += ch;
+          }
+        }
+        if (current) wrapped.push(current);
+        return wrapped.slice(0, 2);
+      };
+      const refLines = wrapText(reflection, 840);
+      refLines.forEach((rLine, idx) => {
+        ctx.fillText(rLine, 620, 1212 + (idx * 36));
+      });
+
+      // Issue Date
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 36px Pretendard, sans-serif';
+      ctx.fillText('2026년 12월 22일', 620, 1390);
+
+      // Issuing Institutions
+      ctx.fillStyle = '#090E1A';
+      ctx.font = '900 44px Pretendard, sans-serif';
+      ctx.fillText('2M 인재개발원 · 한국AI크리에이터진흥원', 580, 1520);
+
+      // Official Red Stamp
+      ctx.strokeStyle = '#DC2626';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(1030, 1505, 52, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#DC2626';
+      ctx.font = '900 22px Pretendard, sans-serif';
+      ctx.fillText('한국AI', 1030, 1500);
+      ctx.fillText('진흥원인', 1030, 1528);
+
+      // Trigger JPG Download
+      const link = document.createElement('a');
+      link.download = `한림디자인고_AI융합교육_이수증_${name}.jpg`;
+      link.href = canvas.toDataURL('image/jpeg', 0.95);
+      link.click();
+      showToast('이수증 고해상도 JPG 이미지가 저장되었습니다.');
+    }
+
+    // ==================== 10. 강사 / 관리자 모드 ====================
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+      document.getElementById('adminPasswordInput').value = '';
+      document.getElementById('adminPasswordInput').focus();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function verifyAdminPassword() {
+      const pw = document.getElementById('adminPasswordInput').value;
+      if (pw === '2MAI9021') {
+        document.getElementById('adminAuthBox').classList.add('hidden');
+        document.getElementById('adminDashboardContent').classList.remove('hidden');
+        renderAdminDashboard();
+        showToast('강사/관리자 모드(2MAI9021) 인증에 성공했습니다.');
+      } else {
+        showToast('관리자 비밀번호가 일치하지 않습니다.', 'error');
+      }
+    }
+
+    function renderAdminDashboard() {
+      const submissions = JSON.parse(localStorage.getItem('hallim_submissions') || '[]');
+      const downloadLogs = JSON.parse(localStorage.getItem('hallim_cert_downloads') || '[]');
+
+      document.getElementById('adminTotalSubmissions').textContent = `${submissions.length}건`;
+      document.getElementById('adminTotalCertDownloads').textContent = `${downloadLogs.length}회`;
+
+      const evalPoints = Array.from(document.querySelectorAll('.eval-check')).reduce((acc, c) => c.checked ? acc + Number(c.dataset.points) : acc, 0);
+      document.getElementById('adminCurrentEvalScore').textContent = `${evalPoints} / 100점`;
+
+      const ethicsCount = Array.from(document.querySelectorAll('.ethics-check')).filter(c => c.checked).length;
+      document.getElementById('adminEthicsSummary').textContent = ethicsCount === 3 ? '3/3 점검완료' : `${ethicsCount}/3 진행중`;
+
+      // Render Major-wise Certificate Stats
+      const majorStatsContainer = document.getElementById('adminMajorStatsContainer');
+      const majorNames = ['뷰티과', '패션과', '조형과', '시각디자인과', '경영회계과'];
+      const maxCount = Math.max(1, ...majorNames.map(mName => submissions.filter(s => s.major === mName).length));
+
+      majorStatsContainer.innerHTML = majorNames.map(mName => {
+        const issuedCount = submissions.filter(s => s.major === mName).length;
+        const dlCount = downloadLogs.filter(d => d.major === mName).length;
+        const pct = Math.round((issuedCount / maxCount) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="font-bold text-slate-200">${mName}</span>
+              <span class="text-slate-400">발급 <strong class="text-sky-400">${issuedCount}건</strong> · 다운로드 <strong class="text-amber-400">${dlCount}회</strong></span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-sky-400 to-teal-400 rounded-full" style="width: ${issuedCount > 0 ? pct : 0}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Recent Certificate Download/Print Logs
+      const logsContainer = document.getElementById('adminCertDownloadLogs');
+      if (downloadLogs.length === 0) {
+        logsContainer.innerHTML = `<div class="p-4 text-center text-slate-500">아직 이수증 인쇄 또는 JPG 다운로드 이력이 없습니다.</div>`;
+      } else {
+        logsContainer.innerHTML = downloadLogs.map(log => `
+          <div class="flex items-center justify-between p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <div>
+              <span class="px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 font-bold text-[10px] mr-1">${log.actionType}</span>
+              <strong class="text-white">${log.studentInfo}</strong> <span class="text-slate-400">(${log.major})</span>
+            </div>
+            <span class="text-[10px] text-slate-500">${log.timestamp}</span>
+          </div>
+        `).join('');
+      }
+
+      // Render Submissions Table
+      const tbody = document.getElementById('adminSubmissionsTableBody');
+      if (submissions.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500">아직 제출 및 발급된 이수증 내역이 없습니다.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = submissions.map(s => `
+        <tr class="hover:bg-slate-900/80">
+          <td class="p-3 text-slate-400 whitespace-nowrap">${s.timestamp}</td>
+          <td class="p-3 font-mono text-teal-300 whitespace-nowrap">${s.accessCode || '-'}</td>
+          <td class="p-3 font-bold text-sky-300 whitespace-nowrap">${s.major}</td>
+          <td class="p-3 font-bold text-white whitespace-nowrap">${s.studentInfo}</td>
+          <td class="p-3 text-slate-200">${s.title}</td>
+          <td class="p-3 font-extrabold text-lime-400 whitespace-nowrap">${s.evalPoints}점</td>
+          <td class="p-3 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${s.downloadCount > 0 ? 'bg-amber-400/20 text-amber-300' : 'bg-slate-800 text-slate-400'}">
+              ${s.lastDownloadType || '미다운로드'}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function clearAdminLogs() {
+      localStorage.removeItem('hallim_submissions');
+      localStorage.removeItem('hallim_cert_downloads');
+      localStorage.removeItem('hallim_portfolio_submitted');
+      updateProgress();
+      renderAdminDashboard();
+      showToast('이수증 발급 및 다운로드 체험 이력이 초기화되었습니다.');
+    }
+
+    function exportAllSubmissionsCSV() {
+      const submissions = JSON.parse(localStorage.getItem('hallim_submissions') || '[]');
+      if (submissions.length === 0) {
+        showToast('내보낼 발급 데이터가 없습니다.', 'error');
+        return;
+      }
+      const headers = ['발급시각', '인증번호', '학과', '학반이름', '프로젝트제목', '시안메모', '데이터인사이트', '바이브코딩구현', '역량점수', '이수증다운로드현황', '참여소감'];
+      const rows = submissions.map(s => [
+        s.timestamp, s.accessCode || '', s.major, s.studentInfo, s.title, s.visualNote, s.dataSummary, s.appSummary, s.evalPoints, s.lastDownloadType || '미다운로드', s.reflection
+      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `한림디자인고_AI융합교육_이수증발급현황_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('이수증 발급 및 다운로드 전체 현황 CSV 파일이 저장되었습니다.');
+    }
+
+    // ==================== 11. 유틸리티: 클립보드 복사 & 토스트 메시지 ====================
+    function copyTextById(elementId, message) {
+      const el = document.getElementById(elementId);
+      el.select();
+      el.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      showToast(message);
+    }
+
+    function copyRawText(text, message) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(message);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-rose-950/95 border-rose-500 text-rose-200'
+        : 'bg-slate-900/95 border-teal-400 text-teal-200';
+      const iconClass = type === 'error' ? 'fa-circle-exclamation text-rose-400' : 'fa-circle-check text-teal-400';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-xs font-bold transition-all duration-300 transform translate-y-2 opacity-0 ${bgClass}`;
+      toast.innerHTML = `<i class="fa-solid ${iconClass} text-sm"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
