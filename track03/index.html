@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2MAI Track 3. | MAKE IT FASHION. — 패션 룩북 & AI 모델 피팅 실습실</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome 6 Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Pretendard, Montserrat & JetBrains Mono -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+            eng: ['Montserrat', 'sans-serif'],
+            mono: ['JetBrains Mono', 'D2Coding', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#060A13',
+              900: '#090E1A',
+              800: '#101829',
+              700: '#182238',
+            },
+            lime: {
+              acid: '#A3E635',
+              bright: '#B4F72E',
+            },
+            neon: {
+              blue: '#38BDF8',
+              cyan: '#0EA5E9',
+            },
+            gold: {
+              300: '#FCD34D',
+              400: '#FBBF24',
+              500: '#F59E0B',
+            },
+            coral: {
+              300: '#FDA4AF',
+              400: '#FB7185',
+              500: '#F43F5E',
+            },
+            rose: {
+              500: '#F43F5E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #060A13;
+      color: #F1F5F9;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(16, 24, 41, 0.88), rgba(9, 14, 26, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+
+    .hero-banner {
+      background: radial-gradient(circle at 82% 50%, rgba(244, 63, 94, 0.17) 0%, rgba(16, 24, 41, 0.90) 46%, rgba(9, 14, 26, 0.97) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .studio-window {
+      background: rgba(11, 17, 30, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(56, 189, 248, 0.08);
+    }
+
+    /* Metallic Gold Series Ribbon Label */
+    .gold-track-label {
+      background: linear-gradient(135deg, #FEF08A 0%, #FBBF24 42%, #D97706 100%);
+      color: #090E1A;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      border: 1px solid #FDE68A;
+    }
+
+    /* Orbital Motion Graphic */
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spin-reverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 14px rgba(180, 247, 46, 0.8), 0 0 28px rgba(180, 247, 46, 0.4); }
+      50% { box-shadow: 0 0 24px rgba(180, 247, 46, 1), 0 0 42px rgba(180, 247, 46, 0.65); }
+    }
+    .orbit-ring-1 { animation: spin-slow 24s linear infinite; }
+    .orbit-ring-2 { animation: spin-reverse 18s linear infinite; }
+    .orbit-dot-lime { animation: pulse-glow 2.6s ease-in-out infinite; }
+
+    /* Stepper Button States */
+    .step-tab {
+      transition: all 0.22s ease;
+    }
+    .step-tab.active {
+      background-color: #B4F72E;
+      color: #060A13;
+      border-color: #B4F72E;
+      box-shadow: 0 0 26px rgba(180, 247, 46, 0.35);
+      transform: translateY(-2px);
+    }
+    .step-tab.active .step-num,
+    .step-tab.active .step-sub {
+      color: #1E293B;
+    }
+    .step-tab:not(.active) {
+      background-color: #0F172A;
+      color: #E2E8F0;
+      border-color: rgba(148, 163, 184, 0.16);
+    }
+    .step-tab:not(.active):hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      background-color: #162036;
+    }
+
+    /* Command Button States (Centered & Enlarged) */
+    .cmd-card {
+      transition: all 0.18s ease;
+    }
+    .cmd-card.active {
+      background: linear-gradient(135deg, #E11D48 0%, #9333EA 100%);
+      border-color: #FDA4AF;
+      color: #FFFFFF;
+      box-shadow: 0 0 22px rgba(244, 63, 94, 0.42);
+    }
+    .cmd-card:not(.active) {
+      background-color: rgba(24, 34, 56, 0.76);
+      border-color: rgba(148, 163, 184, 0.2);
+      color: #E2E8F0;
+    }
+    .cmd-card:not(.active):hover {
+      border-color: #38BDF8;
+      background-color: rgba(30, 45, 72, 0.94);
+    }
+
+    /* Pill Toggle */
+    .pill-btn.active {
+      background-color: rgba(180, 247, 46, 0.16);
+      border-color: #B4F72E;
+      color: #B4F72E;
+      font-weight: 700;
+    }
+    .pill-btn:not(.active) {
+      background-color: rgba(15, 23, 42, 0.88);
+      border-color: rgba(148, 163, 184, 0.22);
+      color: #CBD5E1;
+    }
+    .pill-btn:not(.active):hover {
+      border-color: #38BDF8;
+      color: #FFFFFF;
+    }
+
+    /* Example Chip Enhancement */
+    .chip-fill {
+      transition: all 0.16s ease;
+    }
+    .chip-fill:hover {
+      border-color: #38BDF8;
+      color: #FFFFFF;
+      background-color: rgba(30, 45, 72, 0.95);
+    }
+
+    /* P.T.C.S.F. Badge Glow */
+    .ptcsf-badge-p { box-shadow: 0 0 14px rgba(180, 247, 46, 0.45); }
+    .ptcsf-badge-t { box-shadow: 0 0 14px rgba(56, 189, 248, 0.45); }
+    .ptcsf-badge-c { box-shadow: 0 0 14px rgba(251, 191, 36, 0.45); }
+    .ptcsf-badge-s { box-shadow: 0 0 14px rgba(167, 139, 250, 0.45); }
+    .ptcsf-badge-f { box-shadow: 0 0 14px rgba(52, 211, 153, 0.45); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #060A13; }
+    ::-webkit-scrollbar-thumb { background: #26344F; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38BDF8; }
+
+    /* Toast */
+    @keyframes slide-up {
+      from { transform: translate(-50%, 24px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-show {
+      animation: slide-up 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-lime-bright selection:text-navy-950">
+
+  <!-- =========================================================
+       AUTHENTICATION GATE OVERLAY
+  ========================================================== -->
+  <div id="auth-gate" class="fixed inset-0 z-50 bg-navy-950/95 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-9 shadow-2xl border border-neon-blue/30 relative overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-52 h-52 bg-rose-500/18 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-20 w-52 h-52 bg-lime-bright/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Gold Series Label (Top Right Corner) -->
+      <div class="gold-track-label absolute top-4 right-4 z-20 px-3.5 py-1 rounded-full font-eng font-black text-xs tracking-wide uppercase">
+        Track 3.
+      </div>
+
+      <div class="relative z-10 text-center pt-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-[11px] font-mono font-bold text-neon-blue mb-4">
+          <span class="w-2 h-2 rounded-full bg-lime-bright animate-pulse"></span>
+          TRACK 03 · FASHION LOOKBOOK LAB
+        </div>
+
+        <h1 class="font-eng font-black text-3xl sm:text-4xl tracking-tight leading-[1.3] text-white mb-3">
+          2MA<span class="text-lime-bright">I</span> STUDIO
+        </h1>
+
+        <!-- Emphasized Studio Topic Badge -->
+        <div class="inline-block px-4 py-2 rounded-2xl bg-rose-500/15 border border-rose-400/50 shadow-[0_0_20px_rgba(244,63,94,0.22)] mb-3">
+          <p class="text-sm sm:text-base font-extrabold leading-snug text-coral-300">
+            패션 룩북 & AI 모델 피팅 실습실
+          </p>
+        </div>
+
+        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+          부여받은 인증번호를 입력해 실습실에 입장하세요.<br>
+          <span class="text-slate-500">(개인정보는 별도로 수집하지 않습니다)</span>
+        </p>
+
+        <form id="auth-form" class="space-y-4 text-left">
+          <div>
+            <label for="auth-code-input" class="block text-xs sm:text-sm font-bold text-slate-200 mb-2">
+              <i class="fa-solid fa-key text-gold-400 mr-1.5"></i>부여받은 인증번호 입력
+            </label>
+            <input
+              type="text"
+              id="auth-code-input"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="부여받은 인증번호 입력"
+              class="w-full px-4 py-3.5 rounded-xl bg-navy-900 border border-slate-700 text-center font-mono text-base font-bold tracking-wider text-white uppercase focus:outline-none focus:ring-2 focus:ring-lime-bright focus:border-lime-bright placeholder-slate-500 transition-all"
+              required
+            >
+            <p class="text-[11px] text-slate-400 mt-2 text-center">
+              교육 신청 확정 후 개별 안내받으신 코드를 입력해 주세요.
+            </p>
+            <p id="auth-error-msg" class="hidden mt-2 text-xs text-rose-500 text-center font-semibold">
+              <i class="fa-solid fa-circle-exclamation mr-1"></i>올바른 인증번호가 아닙니다. 부여받은 인증번호를 다시 확인해 주세요.
+            </p>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl font-black text-sm text-navy-950 bg-lime-bright hover:bg-lime-acid shadow-lg shadow-lime-bright/25 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+            <i class="fa-solid fa-unlock-keyhole"></i>
+            <span>인증하고 실습실 입장하기</span>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-4 border-t border-slate-800/80 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2">
+          <span>2M 인재개발원 · 한국AI크리에이터진흥원</span>
+          <a href="tel:01024909610" class="text-neon-blue hover:underline font-mono">010-2490-9610</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN WORKSPACE CONTAINER
+  ========================================================== -->
+  <div id="main-app" class="hidden min-h-screen flex flex-col">
+
+    <!-- TOP HEADER & LEGEND BAR -->
+    <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-5">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono font-bold tracking-wider mb-2">
+            <span class="text-neon-blue">2M AI FASHION STUDIO</span>
+            <span class="text-slate-600">/</span>
+            <span class="text-lime-bright">TRACK 03 · P.T.C.S.F.</span>
+          </div>
+          <h1 class="font-eng font-black text-4xl sm:text-5xl tracking-tight leading-[1.22] text-white">
+            MAKE IT <span class="text-lime-bright">FASHION.</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed max-w-2xl">
+            모델 섭외와 스튜디오 렌탈 없이 <strong class="text-white">10대 패션 명령어</strong>와 <strong class="text-white">P.T.C.S.F. 공식</strong>으로 AI 모델 착용샷·룩북·고스트 마네킹 컷을 완성하는 6단계 실습실입니다.
+          </p>
+        </div>
+
+        <!-- Color Legend & Global Reset -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-3 px-3.5 py-2 rounded-xl bg-navy-800/90 border border-slate-800 text-[11px] font-semibold text-slate-300">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-lime-bright"></span>먼저 누르기</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-neon-blue"></span>보조·이동</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>저장·복사</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>삭제·초기화</span>
+          </div>
+          <button type="button" onclick="resetAllPractice()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/35 text-xs font-bold transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>전체 초기화</span>
+          </button>
+          <button type="button" onclick="logoutAuth()" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-400 hover:text-white border border-slate-700 text-xs font-semibold transition-all" title="인증번호 변경/로그아웃">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- HERO GLASS BANNER WITH GOLD TRACK LABEL & ORBITAL 2MAI GRAPHIC -->
+      <div class="hero-banner rounded-3xl mt-6 p-6 sm:p-10 relative overflow-hidden">
+        <!-- Gold Series Label (Top Right Empty Corner) -->
+        <div class="gold-track-label absolute top-5 right-5 z-20 px-4 py-1.5 rounded-full font-eng font-black text-xs sm:text-sm tracking-wide flex items-center gap-1.5">
+          <i class="fa-solid fa-award text-[12px]"></i>
+          <span>Track 3.</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 relative z-10 pt-4 sm:pt-0">
+            <!-- Emphasized Studio Topic Pill -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/15 border border-rose-400/50 shadow-[0_0_20px_rgba(244,63,94,0.22)] mb-4">
+              <i class="fa-solid fa-person-half-dress text-sm text-coral-300"></i>
+              <span class="text-sm sm:text-base font-extrabold tracking-tight text-coral-300">
+                패션 룩북 & AI 모델 피팅 실습실
+              </span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.35] sm:leading-[1.32] tracking-tight mb-5 break-keep">
+              스타일을 디렉팅하고,<br>
+              AI로 <span class="text-lime-bright">피팅하다.</span>
+            </h2>
+            <p class="text-xs sm:text-sm md:text-[15px] text-slate-300 leading-relaxed max-w-xl break-keep">
+              고가 촬영 장비나 모델 섭외가 없어도 괜찮습니다. <strong class="text-white">패션 전용 슬래시 명령어</strong>로 컷 종류를 고르고, <strong class="text-white">P.T.C.S.F.</strong>로 원단·포즈·조명을 설계해 매거진급 룩북을 단 3초 만에 완성해 보세요.
+            </p>
+          </div>
+
+          <!-- Animated Orbital 2MAI Emblem -->
+          <div class="lg:col-span-5 flex items-center justify-center py-2">
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center select-none">
+              <div class="orbit-ring-1 absolute inset-0 rounded-full border border-neon-blue/25">
+                <span class="absolute top-1/2 -left-1.5 w-2.5 h-2.5 rounded-full bg-neon-blue shadow-[0_0_12px_#38BDF8]"></span>
+              </div>
+              <div class="orbit-ring-2 absolute inset-5 rounded-full border border-neon-blue/35">
+                <span class="orbit-dot-lime absolute top-1/2 -right-2 w-4 h-4 rounded-full bg-lime-bright"></span>
+              </div>
+              <div class="absolute inset-11 rounded-full border border-dashed border-lime-bright/30"></div>
+              <div class="text-center relative z-10">
+                <div class="font-eng font-black text-4xl sm:text-5xl tracking-tight text-white leading-none">
+                  2MA<span class="text-lime-bright">I</span>
+                </div>
+                <div class="font-mono text-[11px] font-bold text-neon-blue tracking-widest mt-2">
+                  TRACK 03 · LOOKBOOK
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-STEP NAVIGATION BAR -->
+      <nav aria-label="6단계 실습 내비게이션" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mt-5">
+        <button type="button" onclick="goToStep(1)" data-step="1" class="step-tab active rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-80">STEP 01</span>
+          <span class="block text-sm sm:text-base font-black mt-0.5">피팅·명령어</span>
+          <span class="step-sub block text-[11px] opacity-80 mt-0.5">10대 패션 컷</span>
+        </button>
+        <button type="button" onclick="goToStep(2)" data-step="2" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 02</span>
+          <span class="block text-sm sm:text-base font-black mt-0.5">P.T.C.S.F. 주문</span>
+          <span class="step-sub block text-[11px] opacity-70 mt-0.5">의상·모델 설계</span>
+        </button>
+        <button type="button" onclick="goToStep(3)" data-step="3" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 03</span>
+          <span class="block text-sm sm:text-base font-black mt-0.5">화보 연출</span>
+          <span class="step-sub block text-[11px] opacity-70 mt-0.5">포즈·조명·색감</span>
+        </button>
+        <button type="button" onclick="goToStep(4)" data-step="4" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 04</span>
+          <span class="block text-sm sm:text-base font-black mt-0.5">프롬프트 생성</span>
+          <span class="step-sub block text-[11px] opacity-70 mt-0.5">3종 자동 복사</span>
+        </button>
+        <button type="button" onclick="goToStep(5)" data-step="5" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 05</span>
+          <span class="block text-sm sm:text-base font-black mt-0.5">만들고 고치기</span>
+          <span class="step-sub block text-[11px] opacity-70 mt-0.5">실전 FIX 튜닝</span>
+        </button>
+        <button type="button" onclick="goToStep(6)" data-step="6" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 06</span>
+          <span class="block text-sm sm:text-base font-black mt-0.5">완성·기록</span>
+          <span class="step-sub block text-[11px] opacity-70 mt-0.5">검수·아카이브</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         MAIN STEP WORKSPACE SECTIONS
+    ========================================================== -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+
+      <!-- =======================================================
+           STEP 01: 10대 특화 명령어 스튜디오
+      ======================================================== -->
+      <section id="step-1" class="step-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-neon-blue uppercase tracking-wider">STEP 01 / FASHION COMMAND GALLERY</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white leading-snug mt-1.5">10대 패션 룩북·피팅 명령어 고르기</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-1.5">
+              원하는 촬영 컷 명령어를 누르면 <strong class="text-slate-200">STEP 02~04에 의상·모델·화보 예시가 자동 세팅</strong>됩니다.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 border border-slate-700 text-xs">
+            <span class="text-slate-400">현재 선택:</span>
+            <span id="current-cmd-badge" class="font-bold text-lime-bright font-mono"></span>
+          </div>
+        </div>
+
+        <!-- macOS-Style Studio App Window -->
+        <div class="studio-window rounded-3xl p-5 sm:p-7">
+          <!-- Window Top Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-800">
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-gold-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              </div>
+              <span class="font-mono text-xs sm:text-sm font-bold text-slate-200 tracking-wide">2M_AI_TRACK03_FASHION_STUDIO.APP</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-400 hidden sm:inline">인증 상태:</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/45 text-gold-400 text-xs font-bold font-mono">
+                <i class="fa-solid fa-key text-[11px]"></i>
+                <span>인증코드 활성화 (<span id="header-auth-code">인증 완료</span>)</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Split Studio Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-start">
+            <!-- Left: 10 Commands Grid (Enlarged & Centered) -->
+            <div class="lg:col-span-6 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-2">
+                  <i class="fa-solid fa-wand-magic-sparkles text-neon-blue"></i>
+                  <span>목적별 패션 명령어 선택 (클릭 시 자동 조합)</span>
+                </h4>
+                <span class="text-[11px] font-mono text-slate-400">10 CORE COMMANDS</span>
+              </div>
+
+              <div id="command-grid" class="grid grid-cols-2 gap-3">
+                <!-- Populated by JS -->
+              </div>
+
+              <p class="text-[11px] text-slate-400 pt-1 leading-relaxed">
+                * 명령어를 선택한 뒤 아래 <strong class="text-lime-bright">STEP 02</strong>에서 나만의 주제·조건으로 자유롭게 변경해 보세요.
+              </p>
+            </div>
+
+            <!-- Right: Auto-Built Prompt Terminal & Directing Preview Card -->
+            <div class="lg:col-span-6 space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-code text-neon-blue"></i>
+                    <span>실습앱 자동 빌드 프롬프트 결과창</span>
+                  </span>
+                  <button type="button" onclick="copyTextById('step1-live-prompt', '명령어 프롬프트')" class="text-xs font-bold text-gold-400 hover:text-amber-300 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-400/10 border border-gold-400/30 transition-all">
+                    <i class="fa-regular fa-copy"></i> 복사하기
+                  </button>
+                </div>
+
+                <div id="step1-live-prompt" class="p-4 sm:p-5 rounded-2xl bg-navy-950 border border-slate-800 font-mono text-xs sm:text-sm text-emerald-400 leading-relaxed min-h-[155px] select-all break-words"></div>
+              </div>
+
+              <!-- Directing Status Card -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-navy-950/80 border border-slate-800 flex items-center gap-4">
+                <div id="preview-icon-box" class="w-16 h-20 rounded-2xl flex-shrink-0 flex items-center justify-center text-white text-2xl shadow-lg">
+                  <i class="fa-solid fa-person-half-dress"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[10px] font-bold bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded border border-gold-500/35">실시간 디렉팅</span>
+                    <span class="text-[11px] text-slate-400">3초 만에 완성</span>
+                  </div>
+                  <h5 id="preview-title" class="text-sm sm:text-base font-bold text-white truncate"></h5>
+                  <p id="preview-desc" class="text-xs text-slate-400 mt-1 leading-relaxed"></p>
+                </div>
+              </div>
+
+              <!-- Quick Action Row -->
+              <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button type="button" onclick="goToStep(2)" class="flex-1 py-3.5 px-5 rounded-xl font-black text-sm text-navy-950 bg-lime-bright hover:bg-lime-acid transition-all flex items-center justify-center gap-2 shadow-lg shadow-lime-bright/20">
+                  <span>STEP 02. P.T.C.S.F. 설계하기</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button type="button" onclick="goToStep(4)" class="py-3.5 px-4 rounded-xl font-bold text-xs text-neon-blue bg-neon-blue/10 hover:bg-neon-blue/20 border border-neon-blue/30 transition-all flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-bolt"></i>
+                  <span>바로 생성결과 보기</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 02: P.T.C.S.F. 주문서 (Color-Coded Headings & 6 Chips Each)
+      ======================================================== -->
+      <section id="step-2" class="step-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-neon-blue uppercase tracking-wider">STEP 02 / P.T.C.S.F. FITTING ORDER</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white leading-snug mt-1.5">P.T.C.S.F. 패션 피팅 주문서 작성</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-1.5">
+              각 항목 아래의 <strong class="text-slate-200">추천 예시 6종</strong>을 클릭하거나 직접 입력하면 프롬프트가 실시간으로 완성됩니다.
+            </p>
+          </div>
+          <button type="button" onclick="applyRandomPreset()" class="px-4 py-2.5 rounded-xl bg-neon-blue/15 hover:bg-neon-blue/25 text-neon-blue border border-neon-blue/35 text-xs font-bold transition-all flex items-center gap-1.5 self-start sm:self-auto">
+            <i class="fa-solid fa-shuffle"></i>
+            <span>추천 예시 자동 채우기</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- P: Persona (Acid Lime) -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3.5 border-l-4 border-l-lime-bright">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="input-persona" class="flex items-center gap-2.5 cursor-pointer">
+                <span class="ptcsf-badge-p w-8 h-8 rounded-lg bg-lime-bright text-navy-950 font-mono font-black flex items-center justify-center text-sm flex-shrink-0">P</span>
+                <span class="text-base sm:text-[17px] font-black text-lime-bright tracking-tight">Persona (패션 디렉터 역할)</span>
+              </label>
+              <span class="text-xs text-lime-bright/75 font-semibold">어떤 전문가가 스타일링할까요?</span>
+            </div>
+            <input type="text" id="input-persona" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-lime-bright/30 text-sm sm:text-[15px] text-white focus:outline-none focus:border-lime-bright" placeholder="예: 보그 코리아 수석 에디토리얼 포토그래퍼">
+            <div id="chips-persona" class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-target="input-persona"></div>
+          </div>
+
+          <!-- T: Task (Neon Blue) -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3.5 border-l-4 border-l-neon-blue">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="input-subject" class="flex items-center gap-2.5 cursor-pointer">
+                <span class="ptcsf-badge-t w-8 h-8 rounded-lg bg-neon-blue text-navy-950 font-mono font-black flex items-center justify-center text-sm flex-shrink-0">T</span>
+                <span class="text-base sm:text-[17px] font-black text-neon-blue tracking-tight">Task / Garment (핵심 의상·착장)</span>
+              </label>
+              <span class="text-xs text-sky-300/80 font-semibold">어떤 옷·소품을 입힐까요?</span>
+            </div>
+            <input type="text" id="input-subject" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-neon-blue/30 text-sm sm:text-[15px] text-white focus:outline-none focus:border-neon-blue" placeholder="예: 오버핏 아이보리 린넨 셔츠와 와이드 네이비 슬랙스">
+            <div id="chips-subject" class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-target="input-subject"></div>
+          </div>
+
+          <!-- C: Context (Gold) -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3.5 border-l-4 border-l-gold-400">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="input-context" class="flex items-center gap-2.5 cursor-pointer">
+                <span class="ptcsf-badge-c w-8 h-8 rounded-lg bg-gold-400 text-navy-950 font-mono font-black flex items-center justify-center text-sm flex-shrink-0">C</span>
+                <span class="text-base sm:text-[17px] font-black text-gold-400 tracking-tight">Context (모델·무대·시즌 무드)</span>
+              </label>
+              <span class="text-xs text-amber-200/80 font-semibold">누가 어디서 착용할까요?</span>
+            </div>
+            <input type="text" id="input-context" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-gold-400/30 text-sm sm:text-[15px] text-white focus:outline-none focus:border-gold-400" placeholder="예: 20대 한국인 모델, 햇살 드는 성수동 카페 테라스">
+            <div id="chips-context" class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-target="input-context"></div>
+          </div>
+
+          <!-- S & F: Style (Violet) & Format (Emerald) -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-5 border-l-4 border-l-violet-400">
+            <div class="space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="input-style-extra" class="flex items-center gap-2.5 cursor-pointer">
+                  <span class="ptcsf-badge-s w-8 h-8 rounded-lg bg-violet-400 text-navy-950 font-mono font-black flex items-center justify-center text-sm flex-shrink-0">S</span>
+                  <span class="text-base sm:text-[17px] font-black text-violet-300 tracking-tight">Style (원단 질감·화보 톤 보강)</span>
+                </label>
+                <span id="step2-cmd-tag" class="text-[11px] font-mono text-violet-200 bg-violet-500/20 border border-violet-400/30 px-2.5 py-0.5 rounded-full"></span>
+              </div>
+              <input type="text" id="input-style-extra" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-violet-400/30 text-sm sm:text-[15px] text-white focus:outline-none focus:border-violet-400" placeholder="예: 린넨 직조감, 자연스러운 주름, 상업용 룩북 퀄리티">
+              <div id="chips-style" class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-target="input-style-extra"></div>
+            </div>
+
+            <div class="pt-4 border-t border-emerald-500/25 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="ptcsf-badge-f w-8 h-8 rounded-lg bg-emerald-400 text-navy-950 font-mono font-black flex items-center justify-center text-sm flex-shrink-0">F</span>
+                  <span class="text-base sm:text-[17px] font-black text-emerald-300 tracking-tight">Format (화보·상세페이지 비율)</span>
+                </div>
+                <span class="text-xs text-emerald-200/80 font-semibold">활용 채널에 맞는 비율</span>
+              </div>
+              <div id="ratio-group" class="grid grid-cols-5 gap-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Navigation Footer -->
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(1)" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> 이전: 피팅·명령어
+          </button>
+          <button type="button" onclick="goToStep(3)" class="px-6 py-3 rounded-xl bg-lime-bright hover:bg-lime-acid text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg shadow-lime-bright/20">
+            다음: 화보 연출 <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 03: 전문 연출 세팅 (3개 그룹 + 4개 품질 보호)
+      ======================================================== -->
+      <section id="step-3" class="step-panel hidden space-y-6">
+        <div class="pt-2">
+          <span class="font-mono text-xs font-bold text-neon-blue uppercase tracking-wider">STEP 03 / EDITORIAL DIRECTING</span>
+          <h3 class="text-2xl sm:text-3xl font-black text-white leading-snug mt-1.5">모델 포즈 · 조명 · 화보 색감 세팅</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-1.5">
+            같은 의상도 포즈와 광원, 화보 톤에 따라 브랜드 가치가 달라집니다. 원하는 조합을 클릭하세요.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="glass-panel rounded-2xl p-5 space-y-3">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-person-walking text-gold-400"></i> 모델 포즈·앵글 (Pose)
+            </h4>
+            <div id="opt1-group" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 space-y-3">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-sun text-neon-blue"></i> 스튜디오 조명 (Lighting)
+            </h4>
+            <div id="opt2-group" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 space-y-3">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-palette text-lime-bright"></i> 화보 색감 톤 (Tone)
+            </h4>
+            <div id="opt3-group" class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Quality & Hallucination Prevention Constraints -->
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+              <span>AI 품질 보호 및 왜곡 방지 제약 (체크 시 자동 반영)</span>
+            </h4>
+            <span class="text-[11px] text-slate-400">흔한 AI 생성 오류를 사전에 차단합니다.</span>
+          </div>
+          <div id="neg-group" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(2)" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> 이전: P.T.C.S.F. 주문
+          </button>
+          <button type="button" onclick="goToStep(4)" class="px-6 py-3 rounded-xl bg-lime-bright hover:bg-lime-acid text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg shadow-lime-bright/20">
+            다음: 3종 프롬프트 생성 <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 04: 3종 프롬프트 자동 생성 & AI 툴 바로가기
+      ======================================================== -->
+      <section id="step-4" class="step-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-neon-blue uppercase tracking-wider">STEP 04 / AUTO PROMPT BUILDER</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white leading-snug mt-1.5">3종 맞춤 프롬프트 자동 완성</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-1.5">
+              복사 버튼을 누르면 실습 기록에 자동 저장됩니다. 원하는 AI 도구를 열어 바로 붙여넣기 하세요.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-neon-blue/15 hover:bg-neon-blue/25 text-neon-blue border border-neon-blue/40 text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-sparkles"></i> Gemini 열기
+            </a>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-robot"></i> ChatGPT 열기
+            </a>
+            <a href="https://labs.google/fx/tools/image-fx" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/40 text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-image"></i> ImageFX 열기
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Output 1: Korean P.T.C.S.F. -->
+          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4 border-t-4 border-t-lime-bright">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black text-lime-bright font-mono">TYPE 01 · KOREAN</span>
+                <span class="text-[11px] bg-lime-bright/10 text-lime-bright px-2 py-0.5 rounded">Gemini · ChatGPT 추천</span>
+              </div>
+              <h4 class="text-base font-bold text-white mb-3">한국어 통합 디렉팅 주문서</h4>
+              <pre id="out-korean" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-200 bg-navy-950 p-4 rounded-xl border border-slate-800 leading-relaxed min-h-[220px] select-all"></pre>
+            </div>
+            <button type="button" onclick="copyAndSavePrompt('out-korean', '한국어 통합 주문서')" class="w-full py-3 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+              <i class="fa-regular fa-copy"></i> 복사 + 실습 기록 저장
+            </button>
+          </div>
+
+          <!-- Output 2: Slash Command Standard -->
+          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4 border-t-4 border-t-neon-blue">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black text-neon-blue font-mono">TYPE 02 · COMMAND</span>
+                <span class="text-[11px] bg-neon-blue/10 text-neon-blue px-2 py-0.5 rounded">2MAI 표준 문법</span>
+              </div>
+              <h4 class="text-base font-bold text-white mb-3">슬래시 명령어 요약본</h4>
+              <pre id="out-command" class="whitespace-pre-wrap font-mono text-xs text-emerald-400 bg-navy-950 p-4 rounded-xl border border-slate-800 leading-relaxed min-h-[220px] select-all"></pre>
+            </div>
+            <button type="button" onclick="copyAndSavePrompt('out-command', '슬래시 명령어 요약본')" class="w-full py-3 rounded-xl bg-neon-blue/20 hover:bg-neon-blue/30 text-neon-blue border border-neon-blue/40 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+              <i class="fa-regular fa-copy"></i> 명령어 복사하기
+            </button>
+          </div>
+
+          <!-- Output 3: English Global Prompt -->
+          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4 border-t-4 border-t-violet-400">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black text-violet-300 font-mono">TYPE 03 · ENGLISH</span>
+                <span class="text-[11px] bg-violet-500/15 text-violet-300 px-2 py-0.5 rounded">Midjourney · 글로벌 툴</span>
+              </div>
+              <h4 class="text-base font-bold text-white mb-3">영문 글로벌 디렉팅 프롬프트</h4>
+              <pre id="out-english" class="whitespace-pre-wrap font-mono text-xs text-slate-200 bg-navy-950 p-4 rounded-xl border border-slate-800 leading-relaxed min-h-[220px] select-all"></pre>
+            </div>
+            <button type="button" onclick="copyAndSavePrompt('out-english', '영문 글로벌 프롬프트')" class="w-full py-3 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/40 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+              <i class="fa-regular fa-copy"></i> 영문 프롬프트 복사
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(3)" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> 이전: 화보 연출
+          </button>
+          <button type="button" onclick="goToStep(5)" class="px-6 py-3 rounded-xl bg-lime-bright hover:bg-lime-acid text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg shadow-lime-bright/20">
+            다음: 만들고 고치기(FIX) <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 05: 만들고 고치기 (실전 FIX 튜닝 랩)
+      ======================================================== -->
+      <section id="step-5" class="step-panel hidden space-y-6">
+        <div class="pt-2">
+          <span class="font-mono text-xs font-bold text-neon-blue uppercase tracking-wider">STEP 05 / ITERATIVE FIX TUNING</span>
+          <h3 class="text-2xl sm:text-3xl font-black text-white leading-snug mt-1.5">착용샷 완성도를 높이는 실전 수정(FIX) 카드</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-1.5">
+            AI 결과물은 <strong class="text-slate-200">1~2회 대화형 수정</strong>을 거칠 때 상업용·실무급 완성도에 도달합니다. 필요한 수정 카드를 조합해 보세요.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="fix-card-grid"></div>
+
+        <!-- Combined Fix Output -->
+        <div class="glass-panel rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-wrench text-lime-bright"></i>
+              <span>조합된 추가 수정(FIX) 요청문</span>
+            </h4>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="clearFixSelection()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30 text-xs font-bold">비우기</button>
+              <button type="button" onclick="copyTextById('fix-output-box', '수정(FIX) 요청문')" class="px-3.5 py-1.5 rounded-lg bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-black flex items-center gap-1.5">
+                <i class="fa-regular fa-copy"></i> 수정문 복사
+              </button>
+            </div>
+          </div>
+          <div id="fix-output-box" class="whitespace-pre-wrap p-4 rounded-xl bg-navy-950 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed min-h-[84px]">
+            위 수정 카드를 클릭하면 AI 채팅창에 바로 이어서 보낼 수 있는 수정 지시문이 여기에 조합됩니다.
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(4)" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> 이전: 프롬프트 생성
+          </button>
+          <button type="button" onclick="goToStep(6)" class="px-6 py-3 rounded-xl bg-lime-bright hover:bg-lime-acid text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg shadow-lime-bright/20">
+            다음: 완성·기록 확인 <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 06: 완성·기록 (셀프 검수 & 실습 아카이브)
+      ======================================================== -->
+      <section id="step-6" class="step-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-neon-blue uppercase tracking-wider">STEP 06 / COMPLETE & ARCHIVE</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white leading-snug mt-1.5">패션 화보 셀프 검수 & 내 실습 아카이브</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-1.5">
+              내가 생성한 프롬프트 기록을 한눈에 관리하고 텍스트 파일(.txt)로 내려받아 포트폴리오로 보관하세요.
+            </p>
+          </div>
+          <button type="button" onclick="downloadHistoryTxt()" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-black flex items-center gap-2 self-start sm:self-auto shadow-lg shadow-gold-400/20">
+            <i class="fa-solid fa-download"></i> 내 실습 기록 (.TXT) 다운로드
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Self-Check Checklist -->
+          <div class="lg:col-span-5 glass-panel rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-black text-white flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-lime-bright"></i> 작품 완성 셀프 검수 (5항목)
+              </h4>
+              <span id="check-score-badge" class="font-mono text-xs font-bold text-neon-blue bg-neon-blue/10 px-2.5 py-0.5 rounded-full">0 / 5</span>
+            </div>
+
+            <div id="qa-group" class="space-y-2.5 text-xs"></div>
+
+            <div id="qa-complete-banner" class="hidden p-3.5 rounded-xl bg-lime-bright/15 border border-lime-bright/50 text-lime-bright text-xs font-bold text-center">
+              🎉 훌륭합니다! __TRACK_SHORT__ 셀프 검수를 모두 통과했습니다!
+            </div>
+          </div>
+
+          <!-- Right: Saved Prompt Archive -->
+          <div class="lg:col-span-7 glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="text-sm font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-clock-rotate-left text-gold-400"></i>
+                  <span>내 실습 프롬프트 기록 (<span id="history-count" class="text-lime-bright">0</span>건)</span>
+                </h4>
+                <button type="button" onclick="clearHistory()" class="text-[11px] text-rose-400 hover:underline font-semibold">기록 전체 삭제</button>
+              </div>
+
+              <div id="history-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+              <span>* 실습 기록은 현재 사용 중인 브라우저에 안전하게 임시 저장됩니다.</span>
+              <button type="button" onclick="goToStep(1)" class="text-neon-blue hover:underline font-bold">새 작업 만들기 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =========================================================
+         COMMON 2MAI / KAICP FOOTER
+    ========================================================== -->
+    <footer class="border-t border-slate-800/80 bg-navy-950 py-8 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
+        <div>
+          <p class="text-white font-bold text-sm">2M 인재개발원 · 한국AI크리에이터진흥원 (KAICP)</p>
+          <p class="font-mono text-[11px] text-slate-500 mt-1">
+            Copyright &copy; 2026 2M Human Resources Development Institute (2M HRDI). All rights reserved.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-slate-800 text-slate-300 font-mono">
+            <i class="fa-solid fa-phone text-lime-bright mr-1.5"></i>교육 및 제작문의: 010-2490-9610
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-slate-800 text-neon-blue font-mono">
+            TRACK 03 · FASHION LOOKBOOK STUDIO
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-navy-800 border border-lime-bright/60 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-lime-bright"></i>
+    <span id="toast-msg">복사되었습니다!</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT ENGINE
+  ========================================================== -->
+  <script>
+    const CONFIG = {
+  "trackShort": "TRACK 03",
+  "studioTopic": "패션 룩북 & AI 모델 피팅 실습실",
+  "authRegex": "^2MAI27_C(00[1-9]|0[1-9]\\d|[1-9]\\d{2})$",
+  "storageAuthKey": "2mai_track03_auth_code",
+  "storageHistoryKey": "2mai_track03_history_v1",
+  "downloadPrefix": "2MAI_TRACK03_패션룩북_실습기록",
+  "cmdKeys": {
+    "subject": "의상/착장",
+    "context": "모델/무대",
+    "style": "화보스타일",
+    "opt1": "포즈",
+    "opt2": "조명",
+    "opt3": "색감"
+  },
+  "koKeys": {
+    "subject": "핵심 의상·착장",
+    "context": "모델·무대·시즌 무드",
+    "style": "화보 스타일·원단 디테일",
+    "directing": "피팅 연출"
+  },
+  "opt1Short": "모델·포즈",
+  "opt2Short": "조명·스튜디오",
+  "opt3Short": "화보 색감",
+  "enIntro": "Act as a high-fashion creative director and lookbook photographer. Create an editorial apparel photo featuring",
+  "enContextLabel": "Model & Scene Setting",
+  "opt1EnLabel": "Model Pose",
+  "opt2EnLabel": "Studio Lighting",
+  "opt3EnLabel": "Editorial Color Tone",
+  "fixLeadIn": "방금 생성한 패션 피팅/룩북 이미지를 바탕으로, 원본 의상의 디자인·색상은 유지하면서 아래 사항을 반영해 다시 연출해줘:",
+  "ratios": [
+    {
+      "ratio": "3:4",
+      "label": "룩북"
+    },
+    {
+      "ratio": "9:16",
+      "label": "릴스"
+    },
+    {
+      "ratio": "1:1",
+      "label": "스토어"
+    },
+    {
+      "ratio": "4:3",
+      "label": "화보"
+    },
+    {
+      "ratio": "16:9",
+      "label": "배너"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "/onmodel",
+      "label": "AI 가상 모델 착용샷",
+      "icon": "fa-person-half-dress",
+      "grad": "from-rose-500 via-pink-500 to-fuchsia-600",
+      "desc": "고비용 모델 섭외 없이 의류의 실제 핏·드레이프·착용감을 자연스러운 가상 모델에 입혀 구현합니다.",
+      "persona": "글로벌 패션 커머스 디렉터",
+      "subject": "오버핏 아이보리 린넨 셔츠와 와이드 네이비 슬랙스, 레더 토트백 착장",
+      "context": "20대 한국인 모델, 햇살이 드는 성수동 감성 카페 테라스를 자연스럽게 걷는 봄 시즌 무드",
+      "styleExtra": "실제 원단의 린넨 직조감과 자연스러운 주름, 상업용 쇼핑몰 대표 착용샷 퀄리티",
+      "enStyle": "realistic on-model e-commerce fashion photography, natural fabric drape and folds, crisp tailoring details"
+    },
+    {
+      "cmd": "/ghostmannequin",
+      "label": "고스트 마네킹 입체컷",
+      "icon": "fa-shirt",
+      "grad": "from-slate-500 via-indigo-500 to-sky-500",
+      "desc": "사람이나 마네킹이 보이지 않으면서도 옷의 입체 실루엣·안감·목라인을 깔끔하게 살려줍니다.",
+      "persona": "의류 카탈로그 테크니컬 포토그래퍼",
+      "subject": "테일러드 차콜 울 블레이저 자켓, 내부 안감과 단추 디테일이 보이는 정면 입체샷",
+      "context": "순백(#FFFFFF)에 가까운 미니멀 스튜디오 배경, 좌우 균일한 대칭 구도",
+      "styleExtra": "투명 마네킹 3D 볼륨 연출, 칼같은 봉제선과 울 소재 결, 그림자 최소화",
+      "enStyle": "clean invisible ghost mannequin product photography, symmetric 3D garment volume, pure studio backdrop, razor sharp stitching"
+    },
+    {
+      "cmd": "/fashioneditorial",
+      "label": "패션 매거진 화보컷",
+      "icon": "fa-gem",
+      "grad": "from-fuchsia-500 via-rose-500 to-amber-400",
+      "desc": "보그·엘르 같은 하이엔드 패션 잡지의 감각적인 앵글과 강렬한 분위기 화보를 제작합니다.",
+      "persona": "보그 코리아 수석 에디토리얼 포토그래퍼",
+      "subject": "롱 베이지 트렌치 코트에 실버 이어링을 매치한 시크한 룩",
+      "context": "미니멀 콘크리트 건축물 앞에서 바람에 코트 자락이 흩날리는 드라마틱한 순간",
+      "styleExtra": "하이패션 에디토리얼 구도, 과감한 여백 활용, 고급스러운 필름 질감",
+      "enStyle": "high-fashion Vogue magazine editorial shot, dramatic movement, architectural backdrop, luxury film aesthetic"
+    },
+    {
+      "cmd": "/lookbook",
+      "label": "시즌 브랜드 룩북",
+      "icon": "fa-book-open",
+      "grad": "from-amber-400 via-rose-500 to-violet-600",
+      "desc": "브랜드의 S/S·F/W 시즌 콘셉트에 맞춘 일관된 톤앤매너의 대표 룩북 시리즈를 구성합니다.",
+      "persona": "디자이너 브랜드 시즌 룩북 아트 디렉터",
+      "subject": "소프트 캐시미어 크림 니트와 플리츠 미디스커트, 앵클부츠 가을 코디",
+      "context": "따뜻한 우드 톤과 라탄 체어가 놓인 미니멀 북유럽풍 실내 스튜디오",
+      "styleExtra": "일관된 브랜드 웜 뉴트럴 톤, 부드러운 아웃포커싱, 매거진급 스타일링",
+      "enStyle": "cohesive seasonal brand lookbook photography, refined styling, Scandinavian minimalist interior, elevated neutral palette"
+    },
+    {
+      "cmd": "/outfitchange",
+      "label": "의상 스타일 체인지",
+      "icon": "fa-repeat",
+      "grad": "from-violet-500 via-purple-500 to-pink-500",
+      "desc": "동일한 모델의 얼굴·체형·포즈는 유지하면서 원하는 의상·컬러·계절 착장으로 자연스럽게 교체합니다.",
+      "persona": "AI 버추얼 스타일링 전문 디렉터",
+      "subject": "기존 모델 그대로 데님 자켓에서 다크 브라운 스웨이드 보머 자켓으로 의상 교체",
+      "context": "동일한 인물 표정·헤어·조명 방향 유지, 가을 저녁 도심 스트릿 배경",
+      "styleExtra": "경계선 티 없는 자연스러운 의상 합성, 목선·소매 피부 그림자 완벽 일치",
+      "enStyle": "seamless virtual try-on outfit replacement, identical model face and pose, perfectly matched collar shadows and garment lighting"
+    },
+    {
+      "cmd": "/flatlaywear",
+      "label": "코디 플랫레이 착장컷",
+      "icon": "fa-layer-group",
+      "grad": "from-emerald-400 via-teal-500 to-sky-500",
+      "desc": "바닥이나 침구 위에 상의·하의·신발·소품을 정갈하게 배치해 SNS 저장을 부르는 코디컷을 만듭니다.",
+      "persona": "SNS 패션 스타일리스트·비주얼 머천다이저",
+      "subject": "스트라이프 셔츠, 생지 데님 팬츠, 스웨이드 로퍼, 선글라스 데일리 코디 세트",
+      "context": "밝은 오프화이트 린넨 시트 위를 정면 수직으로 내려다본 깔끔한 탑뷰 구도",
+      "styleExtra": "황금 비율 여백 배치, 실제 착용할 듯 자연스러운 의상 접힘, 부드러운 자연광",
+      "enStyle": "curated fashion outfit flatlay photography, overhead top-down neatly arranged wardrobe items on linen surface"
+    },
+    {
+      "cmd": "/runwayshot",
+      "label": "런웨이 스트릿 스냅",
+      "icon": "fa-person-walking",
+      "grad": "from-cyan-400 via-blue-500 to-indigo-600",
+      "desc": "서울·파리 패션위크 앞 스트릿 스냅처럼 역동적인 워킹과 도시 배경을 생생하게 포착합니다.",
+      "persona": "파리 패션위크 스트릿 포토그래퍼",
+      "subject": "구조적인 블랙 테일러드 롱코트와 화이트 포인트 스니커즈 모던 스트릿룩",
+      "context": "유럽풍 석조 건축 거리 횡단보도를 힘차게 건너는 역동적인 파파라치 스냅",
+      "styleExtra": "망원 렌즈 압축 배경 보케, 자연스러운 모션감, 생동감 있는 스트릿 패션 화보",
+      "enStyle": "Paris fashion week street style snap, confident walking motion, telephoto bokeh background, authentic candid energy"
+    },
+    {
+      "cmd": "/fabricmacro",
+      "label": "원단·봉제 초근접 디테일",
+      "icon": "fa-magnifying-glass",
+      "grad": "from-orange-400 via-amber-500 to-yellow-500",
+      "desc": "캐시미어·실크·린넨·데님 등 의류 구매 결정을 이끄는 원단 조직과 부자재 퀄리티를 극대화합니다.",
+      "persona": "하이엔드 텍스타일 매크로 전문 작가",
+      "subject": "촘촘하게 짜인 고급 트위드 원단 조직과 무광 골드 버튼, 수작업 스티치 라인",
+      "context": "측면 사선 자연광이 원단 올 하나하나의 미세한 입체감과 윤기를 드러내는 장면",
+      "styleExtra": "100mm 매크로 초근접 샷, 극단적 얕은 심도, 만져질 듯 생생한 패브릭 질감",
+      "enStyle": "extreme macro textile close-up photography, intricate woven tweed fibers and matte gold button, tactile luxury texture"
+    },
+    {
+      "cmd": "/capsulelineup",
+      "label": "다중 코디·컬러 라인업",
+      "icon": "fa-swatchbook",
+      "grad": "from-indigo-400 via-violet-500 to-fuchsia-500",
+      "desc": "동일 디자인의 여러 컬러 옵션(베이지·블랙·네이비·올리브)을 나란히 배치해 상세페이지 설득력을 높입니다.",
+      "persona": "패션 이커머스 브랜드 캠페인 디렉터",
+      "subject": "같은 핏의 베이직 코튼 가디건 4컬러(크림·네이비·세이지그린·차콜) 나란한 착용 라인업",
+      "context": "깔끔한 라이트 그레이 스튜디오 배경 위, 동일한 키와 조명 비율로 정렬된 구도",
+      "styleExtra": "정확한 원단 컬러 발색, 모델 간 균형 잡힌 간격, 브랜드 카탈로그 메인 배너 퀄리티",
+      "enStyle": "aligned fashion colorway lineup editorial, four identical silhouettes in cohesive color palette, crisp studio uniformity"
+    },
+    {
+      "cmd": "/accessoryfit",
+      "label": "잡화·가방·주얼리 착용컷",
+      "icon": "fa-bag-shopping",
+      "grad": "from-pink-400 via-rose-500 to-red-500",
+      "desc": "핸드백, 스카프, 안경, 주얼리 등 패션 잡화를 손·어깨·얼굴 근처에 자연스럽게 클로즈업 연출합니다.",
+      "persona": "럭셔리 패션 액세서리 스타일 디렉터",
+      "subject": "클래식 버건디 미니 레더 숄더백을 어깨에 멘 세련된 크롭 클로즈업",
+      "context": "아이보리 니트 소매와 부드러운 피부 톤이 가방의 광택을 우아하게 살리는 구도",
+      "styleExtra": "가죽 모공·금속 버클 반사 디테일, 우아한 에디토리얼 크롭, 자연스러운 손 포즈",
+      "enStyle": "luxury fashion accessory close-up editorial, supple leather grain and brushed metal hardware, refined wrist and shoulder framing"
+    }
+  ],
+  "chips": {
+    "persona": [
+      "보그 코리아 수석 에디토리얼 포토그래퍼",
+      "글로벌 패션 커머스 디렉터",
+      "디자이너 브랜드 시즌 룩북 아트 디렉터",
+      "파리 패션위크 스트릿 포토그래퍼",
+      "AI 버추얼 스타일링 전문 디렉터",
+      "럭셔리 패션 액세서리 스타일 디렉터"
+    ],
+    "subject": [
+      "오버핏 아이보리 린넨 셔츠와 와이드 네이비 슬랙스",
+      "테일러드 차콜 울 블레이저 자켓, 정면 입체 핏",
+      "소프트 캐시미어 크림 니트와 플리츠 미디스커트",
+      "롱 베이지 트렌치 코트와 클래식 레더 숄더백",
+      "미니멀 블랙 데님 셋업과 화이트 포인트 스니커즈",
+      "세이지그린 트위드 자켓과 진주 버튼 디테일"
+    ],
+    "context": [
+      "20대 한국인 모델, 햇살 드는 성수동 카페 테라스",
+      "30대 비즈니스 모델, 미니멀 콘크리트 갤러리 앞",
+      "따뜻한 우드 톤 북유럽풍 실내 스튜디오",
+      "유럽풍 석조 건축 거리 횡단보도 스트릿",
+      "순백(#FFFFFF)에 가까운 대칭형 이커머스 스튜디오",
+      "노을이 은은히 비치는 한강 공원 산책로 배경"
+    ],
+    "style": [
+      "실제 린넨·울 원단 직조감과 자연스러운 구김 디테일",
+      "투명 고스트 마네킹 입체 볼륨, 칼같은 봉제선",
+      "과감한 여백과 시크한 하이패션 매거진 구도",
+      "경계선 티 없는 자연스러운 피부·옷깃 그림자 합성",
+      "100mm 매크로 렌즈로 포착한 버튼·스티치 질감",
+      "일관된 브랜드 뉴트럴 톤앤매너와 부드러운 필름 그레인"
+    ]
+  },
+  "opt1": [
+    {
+      "short": "자연스러운 워킹",
+      "val": "자연스럽게 걸어가는 역동적 워킹 포즈",
+      "en": "natural mid-stride walking pose"
+    },
+    {
+      "short": "시크 정면 핏",
+      "val": "정면으로 서서 의류 핏이 잘 보이는 시크 정면 포즈",
+      "en": "clean straight-on editorial pose showing garment fit"
+    },
+    {
+      "short": "카페 릴랙스 컷",
+      "val": "카페 테이블이나 벽에 가볍게 기댄 내추럴 포즈",
+      "en": "relaxed candid café leaning pose"
+    },
+    {
+      "short": "뒷모습 실루엣",
+      "val": "뒷모습과 숄더·허리 실루엣이 강조되는 3/4 앵글",
+      "en": "three-quarter back angle highlighting silhouette"
+    },
+    {
+      "short": "앉아 있는 무드",
+      "val": "의자나 계단에 자연스럽게 앉은 화보 포즈",
+      "en": "poised seated lookbook pose"
+    },
+    {
+      "short": "디테일 크롭샷",
+      "val": "의상 소재·소매·가방 중심의 반신 클로즈업 크롭",
+      "en": "refined waist-up cropped detail framing"
+    }
+  ],
+  "opt2": [
+    {
+      "short": "소프트 디퓨즈광",
+      "val": "부드러운 매거진 소프트 디퓨즈 스튜디오 조명",
+      "en": "soft diffused fashion studio lighting"
+    },
+    {
+      "short": "오후 골든아워",
+      "val": "따뜻하게 비추는 오후 골든아워 자연광",
+      "en": "warm late afternoon golden hour sunlight"
+    },
+    {
+      "short": "하이키 화이트",
+      "val": "맑고 깔끔한 하이키 화이트 이커머스 조명",
+      "en": "bright high-key clean e-commerce lighting"
+    },
+    {
+      "short": "윈도우 사이드광",
+      "val": "창가에서 옆으로 들어오는 입체 사이드 자연광",
+      "en": "directional soft window side lighting"
+    },
+    {
+      "short": "스트릿 플래시",
+      "val": "감각적인 스트릿 화보용 다이렉트 플래시",
+      "en": "subtle editorial on-camera street flash"
+    },
+    {
+      "short": "시네마 백라이트",
+      "val": "머리카락·어깨 윤곽을 살리는 은은한 역광 림",
+      "en": "delicate backlit rim light accentuating hair and fabric edges"
+    }
+  ],
+  "opt3": [
+    {
+      "short": "보그 뉴트럴톤",
+      "val": "세련된 보그 매거진 뉴트럴 베이지·그레이 톤",
+      "en": "refined Vogue neutral beige and slate grading"
+    },
+    {
+      "short": "따뜻한 어스톤",
+      "val": "포근한 브라운·크림·카멜 어스 팔레트",
+      "en": "warm earthy camel and cream palette"
+    },
+    {
+      "short": "쿨 화이트·모던",
+      "val": "깔끔하고 도시적인 쿨 화이트 모던 톤",
+      "en": "crisp modern cool-white tonal palette"
+    },
+    {
+      "short": "빈티지 35mm 필름",
+      "val": "은은한 입자가 감도는 35mm 아날로그 필름 색감",
+      "en": "subtle Kodak Portra 35mm editorial film tones"
+    },
+    {
+      "short": "미니멀 모노크롬",
+      "val": "명암 대비가 깊은 고급 모노크롬 흑백",
+      "en": "timeless high-contrast black and white editorial"
+    },
+    {
+      "short": "딥네이비&실버",
+      "val": "딥네이비·실버가 돋보이는 하이엔드 룩북 톤",
+      "en": "deep navy and metallic silver luxury campaign tone"
+    }
+  ],
+  "negRules": [
+    {
+      "label": "원본 의상 컬러·단추·패턴 변형 금지",
+      "ko": "원본 의상의 색상·단추 개수·패턴·실루엣 임의 변형 금지",
+      "en": "preserve exact garment color, buttons, pattern, and cut"
+    },
+    {
+      "label": "손가락·얼굴·체형 비율 왜곡 방지",
+      "ko": "모델 손가락 개수·얼굴·다리 비율 왜곡 방지",
+      "en": "anatomically accurate hands, face, and body proportions"
+    },
+    {
+      "label": "임의 로고·깨진 라벨·워터마크 제거",
+      "ko": "임의 브랜드 로고·깨진 영문 케어라벨·워터마크 제거",
+      "en": "no random logos, no garbled text labels, no watermarks"
+    },
+    {
+      "label": "플라스틱 피부·어색한 구김 배제",
+      "ko": "과도한 플라스틱 피부 광택·부자연스러운 원단 구김 배제",
+      "en": "no plastic skin texture, natural realistic fabric creases"
+    }
+  ],
+  "fixCards": [
+    {
+      "id": "f1",
+      "title": "실제 원단 텍스처 강조",
+      "icon": "fa-shirt",
+      "text": "의류가 합성처럼 매끈해 보이지 않도록 린넨·울·니트 고유의 직조감과 자연스러운 미세 주름을 2배 더 선명하게 표현해줘."
+    },
+    {
+      "id": "f2",
+      "title": "기장·핏·어깨선 정밀 보정",
+      "icon": "fa-ruler-combined",
+      "text": "모델의 체형에 맞춰 어깨선, 소매 기장, 바지 밑단 떨어짐(드레이프)을 실제 착용샷처럼 정확하게 다듬어줘."
+    },
+    {
+      "id": "f3",
+      "title": "모델 얼굴·손가락 보정",
+      "icon": "fa-face-smile",
+      "text": "모델의 눈빛과 표정을 자연스럽고 세련되게 다듬고, 양손 손가락 개수와 가방/주머니 잡는 포즈를 해부학적으로 정확하게 수정해줘."
+    },
+    {
+      "id": "f4",
+      "title": "동일 모델 다른 포즈",
+      "icon": "fa-user-check",
+      "text": "방금 나온 AI 모델의 얼굴·헤어·의상 컬러는 100% 동일하게 유지한 채, 측면 3/4 워킹 포즈로 새 컷을 생성해줘."
+    },
+    {
+      "id": "f5",
+      "title": "옷깃·목선 그림자 일치",
+      "icon": "fa-circle-half-stroke",
+      "text": "배경과 의상, 피부와 옷깃이 만나는 경계선에 실제 광원 방향에 맞는 부드러운 접촉 그림자를 추가해 합성 티를 없애줘."
+    },
+    {
+      "id": "f6",
+      "title": "배경 정돈·여백 확보",
+      "icon": "fa-crop-simple",
+      "text": "스마트스토어 상세페이지나 룩북 카피를 얹을 수 있도록 상단/측면에 깔끔한 여백을 확보하고 배경 잡음을 흐리게 정리해줘."
+    },
+    {
+      "id": "f7",
+      "title": "색상 정확도(발색) 고정",
+      "icon": "fa-droplet",
+      "text": "조명 때문에 의상 원래 색이 날아가지 않도록 정확한 발색과 명암 밸런스를 유지하면서 화보 톤만 은은하게 입혀줘."
+    },
+    {
+      "id": "f8",
+      "title": "코디 컬러 변형 시리즈",
+      "icon": "fa-palette",
+      "text": "동일한 모델과 구도는 유지하면서 메인 상의 컬러만 차콜 블랙, 세이지 그린, 웜 베이지 버전으로 각각 1장씩 확장해줘."
+    }
+  ],
+  "qaItems": [
+    "의상 본연의 컬러·단추·핏·원단 질감이 실제 판매 상품과 일치하는가?",
+    "모델의 손가락, 얼굴 대칭, 목선·소매 경계선에 어색한 왜곡이 없는가?",
+    "상세페이지·SNS·룩북 등 판매 채널에 맞는 화면 비율로 제작되었는가?",
+    "깨진 영문 택(Tag), 임의의 타 브랜드 로고·워터마크가 삽입되지 않았는가?",
+    "실존 인물·타 브랜드 디자인을 무단 도용하지 않은 윤리적 AI 화보인가?"
+  ]
+};
+    const AUTH_REGEX = new RegExp(CONFIG.authRegex, "i");
+    const STORAGE_AUTH_KEY = CONFIG.storageAuthKey;
+    const STORAGE_HISTORY_KEY = CONFIG.storageHistoryKey;
+
+    let state = {
+      step: 1,
+      selectedCmdIndex: 0,
+      ratio: CONFIG.ratios[0].ratio,
+      opt1: CONFIG.opt1[0].val,
+      opt1En: CONFIG.opt1[0].en,
+      opt2: CONFIG.opt2[0].val,
+      opt2En: CONFIG.opt2[0].en,
+      opt3: CONFIG.opt3[0].val,
+      opt3En: CONFIG.opt3[0].en,
+      selectedFixes: []
+    };
+
+    // =========================================================
+    // AUTHENTICATION LOGIC
+    // =========================================================
+    const authGate = document.getElementById("auth-gate");
+    const mainApp = document.getElementById("main-app");
+    const authForm = document.getElementById("auth-form");
+    const authInput = document.getElementById("auth-code-input");
+    const authError = document.getElementById("auth-error-msg");
+    const headerAuthCode = document.getElementById("header-auth-code");
+
+    function unlockApp(code) {
+      const normalized = code.toUpperCase().trim();
+      localStorage.setItem(STORAGE_AUTH_KEY, normalized);
+      headerAuthCode.textContent = normalized;
+      authGate.classList.add("hidden");
+      mainApp.classList.remove("hidden");
+    }
+
+    function checkSavedAuth() {
+      const saved = localStorage.getItem(STORAGE_AUTH_KEY);
+      if (saved && AUTH_REGEX.test(saved)) {
+        unlockApp(saved);
+      } else {
+        authGate.classList.remove("hidden");
+        mainApp.classList.add("hidden");
+        setTimeout(() => authInput.focus(), 100);
+      }
+    }
+
+    authForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = authInput.value.trim().toUpperCase();
+      if (AUTH_REGEX.test(val)) {
+        authError.classList.add("hidden");
+        unlockApp(val);
+        showToast(`${val} 인증 완료! ${CONFIG.trackShort} 실습실에 오신 것을 환영합니다.`);
+      } else {
+        authError.classList.remove("hidden");
+        authInput.focus();
+      }
+    });
+
+    function logoutAuth() {
+      localStorage.removeItem(STORAGE_AUTH_KEY);
+      authInput.value = "";
+      authError.classList.add("hidden");
+      headerAuthCode.textContent = "인증 완료";
+      authGate.classList.remove("hidden");
+      mainApp.classList.add("hidden");
+    }
+
+    // =========================================================
+    // STEPPER & NAVIGATION
+    // =========================================================
+    function goToStep(stepNum) {
+      state.step = stepNum;
+      document.querySelectorAll(".step-panel").forEach(p => p.classList.add("hidden"));
+      const targetPanel = document.getElementById(`step-${stepNum}`);
+      if (targetPanel) targetPanel.classList.remove("hidden");
+
+      document.querySelectorAll(".step-tab").forEach(tab => {
+        tab.classList.toggle("active", Number(tab.getAttribute("data-step")) === stepNum);
+      });
+
+      updateAllPrompts();
+      if (stepNum === 6) renderHistory();
+      window.scrollTo({ top: 180, behavior: "smooth" });
+    }
+
+    // =========================================================
+    // RENDER STEP 01 COMMANDS (CENTERED & ENLARGED)
+    // =========================================================
+    function renderCommandGrid() {
+      const grid = document.getElementById("command-grid");
+      grid.innerHTML = "";
+      CONFIG.commands.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cmd-card text-center py-4 px-3 rounded-2xl border flex flex-col items-center justify-center min-h-[84px] ${idx === state.selectedCmdIndex ? "active" : ""}`;
+        btn.innerHTML = `
+          <span class="block text-[13px] sm:text-sm font-bold opacity-95 font-sans leading-snug">${item.label}</span>
+          <span class="block font-mono text-sm sm:text-[16px] font-bold mt-1.5 tracking-tight break-all">${item.cmd}</span>
+        `;
+        btn.addEventListener("click", () => selectCommand(idx, true));
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectCommand(idx, populateFields = false) {
+      state.selectedCmdIndex = idx;
+      const item = CONFIG.commands[idx];
+
+      document.querySelectorAll(".cmd-card").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+
+      document.getElementById("current-cmd-badge").textContent = `${item.label} (${item.cmd})`;
+      document.getElementById("step2-cmd-tag").textContent = `${item.cmd} 연동됨`;
+      document.getElementById("preview-title").textContent = item.label;
+      document.getElementById("preview-desc").textContent = item.desc;
+
+      const iconBox = document.getElementById("preview-icon-box");
+      iconBox.className = `w-16 h-20 rounded-2xl bg-gradient-to-tr ${item.grad} flex-shrink-0 flex items-center justify-center text-white text-2xl shadow-lg`;
+      iconBox.innerHTML = `<i class="fa-solid ${item.icon}"></i>`;
+
+      if (populateFields) {
+        document.getElementById("input-persona").value = item.persona;
+        document.getElementById("input-subject").value = item.subject;
+        document.getElementById("input-context").value = item.context;
+        document.getElementById("input-style-extra").value = item.styleExtra;
+      }
+
+      updateAllPrompts();
+    }
+
+    // =========================================================
+    // RENDER STEP 02 CHIPS (EXACTLY 6 PER FIELD, ENLARGED)
+    // =========================================================
+    function renderChips(containerId, items, targetInputId) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = "";
+      items.forEach(text => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-fill text-left px-3 py-2.5 rounded-xl bg-navy-800/90 text-xs sm:text-[13.5px] font-medium text-slate-200 border border-slate-700 leading-snug";
+        btn.textContent = text;
+        btn.addEventListener("click", () => {
+          const inputEl = document.getElementById(targetInputId);
+          if (inputEl) {
+            inputEl.value = text;
+            updateAllPrompts();
+            showToast("추천 예시가 입력되었습니다.");
+          }
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderOptionButtons(containerId, options, keyVal, keyEn) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = "";
+      options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pill-btn p-3 rounded-xl border text-xs sm:text-[13px] text-center leading-snug ${i === 0 ? "active" : ""}`;
+        btn.textContent = opt.short;
+        btn.title = opt.val;
+        btn.addEventListener("click", () => {
+          box.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[keyVal] = opt.val;
+          state[keyEn] = opt.en;
+          updateAllPrompts();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    // =========================================================
+    // PROMPT BUILDER ENGINE
+    // =========================================================
+    function getNegativeConstraints() {
+      const ko = [];
+      const en = [];
+      document.querySelectorAll(".neg-check:checked").forEach(cb => {
+        ko.push(cb.value);
+        en.push(cb.getAttribute("data-en"));
+      });
+      return { ko, en };
+    }
+
+    function updateAllPrompts() {
+      const item = CONFIG.commands[state.selectedCmdIndex];
+      const persona = document.getElementById("input-persona").value.trim() || item.persona;
+      const subject = document.getElementById("input-subject").value.trim() || item.subject;
+      const context = document.getElementById("input-context").value.trim() || item.context;
+      const styleExtra = document.getElementById("input-style-extra").value.trim() || item.styleExtra;
+      const neg = getNegativeConstraints();
+
+      const cmdPrompt = `${item.cmd} [${CONFIG.cmdKeys.subject}] ${subject} --${CONFIG.cmdKeys.context} '${context}' --${CONFIG.cmdKeys.style} '${item.label}, ${styleExtra}' --${CONFIG.cmdKeys.opt1} '${state.opt1}' --${CONFIG.cmdKeys.opt2} '${state.opt2}' --${CONFIG.cmdKeys.opt3} '${state.opt3}' --비율 ${state.ratio}`;
+
+      const koPrompt = [
+        `[역할] 당신은 전문 '${persona}'입니다.`,
+        `[${CONFIG.koKeys.subject}] '${subject}'`,
+        `[${CONFIG.koKeys.context}] ${context}`,
+        `[${CONFIG.koKeys.style}] ${item.label}(${item.cmd}) 콘셉트 기반, ${styleExtra}`,
+        `[${CONFIG.koKeys.directing}] ${CONFIG.opt1Short}: ${state.opt1} / ${CONFIG.opt2Short}: ${state.opt2} / ${CONFIG.opt3Short}: ${state.opt3}`,
+        `[화면 비율] ${state.ratio} 비율 구도`,
+        neg.ko.length ? `[품질 보호 제약] ${neg.ko.join(", ")}` : ""
+      ].filter(Boolean).join("\n");
+
+      const enPrompt = `${CONFIG.enIntro} (${subject}) — ${CONFIG.enContextLabel}: (${context}). Visual Concept: ${item.enStyle}. ${CONFIG.opt1EnLabel}: ${state.opt1En}. ${CONFIG.opt2EnLabel}: ${state.opt2En}. ${CONFIG.opt3EnLabel}: ${state.opt3En}.${neg.en.length ? " Strict quality rules: " + neg.en.join(", ") + "." : ""} --ar ${state.ratio} --v 6.1`;
+
+      document.getElementById("step1-live-prompt").textContent = cmdPrompt;
+      document.getElementById("out-korean").textContent = koPrompt;
+      document.getElementById("out-command").textContent = cmdPrompt;
+      document.getElementById("out-english").textContent = enPrompt;
+    }
+
+    // =========================================================
+    // INIT INTERACTIVE CONTROLS
+    // =========================================================
+    function initControls() {
+      // Live text inputs
+      ["input-persona", "input-subject", "input-context", "input-style-extra"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateAllPrompts);
+      });
+
+      // Render 6 example chips for P, T, C, S
+      renderChips("chips-persona", CONFIG.chips.persona, "input-persona");
+      renderChips("chips-subject", CONFIG.chips.subject, "input-subject");
+      renderChips("chips-context", CONFIG.chips.context, "input-context");
+      renderChips("chips-style", CONFIG.chips.style, "input-style-extra");
+
+      // Render Ratio buttons
+      const ratioBox = document.getElementById("ratio-group");
+      ratioBox.innerHTML = "";
+      CONFIG.ratios.forEach((r, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pill-btn py-2.5 rounded-xl border text-xs font-mono ${i === 0 ? "active" : ""}`;
+        btn.innerHTML = `${r.ratio}<span class="block text-[10px] font-sans opacity-80 mt-0.5">${r.label}</span>`;
+        btn.addEventListener("click", () => {
+          ratioBox.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.ratio = r.ratio;
+          updateAllPrompts();
+        });
+        ratioBox.appendChild(btn);
+      });
+
+      // Render Step 03 Options
+      renderOptionButtons("opt1-group", CONFIG.opt1, "opt1", "opt1En");
+      renderOptionButtons("opt2-group", CONFIG.opt2, "opt2", "opt2En");
+      renderOptionButtons("opt3-group", CONFIG.opt3, "opt3", "opt3En");
+
+      // Render Quality Checkboxes
+      const negBox = document.getElementById("neg-group");
+      negBox.innerHTML = "";
+      CONFIG.negRules.forEach(rule => {
+        const lbl = document.createElement("label");
+        lbl.className = "flex items-center gap-2.5 p-3 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer hover:border-slate-600";
+        lbl.innerHTML = `
+          <input type="checkbox" class="neg-check accent-lime-bright w-4 h-4 flex-shrink-0" value="${rule.ko}" data-en="${rule.en}" checked>
+          <span class="text-slate-200 leading-snug">${rule.label}</span>
+        `;
+        lbl.querySelector("input").addEventListener("change", updateAllPrompts);
+        negBox.appendChild(lbl);
+      });
+
+      // Render FIX cards
+      const fixGrid = document.getElementById("fix-card-grid");
+      fixGrid.innerHTML = "";
+      CONFIG.fixCards.forEach(card => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.fixId = card.id;
+        btn.className = "fix-card text-left p-4 rounded-2xl bg-navy-900 border border-slate-800 hover:border-neon-blue transition-all space-y-2";
+        btn.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-navy-800 text-neon-blue flex items-center justify-center text-sm">
+              <i class="fa-solid ${card.icon}"></i>
+            </span>
+            <span class="fix-check-badge text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">선택</span>
+          </div>
+          <h5 class="text-sm font-bold text-white">${card.title}</h5>
+          <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed">${card.text}</p>
+        `;
+        btn.addEventListener("click", () => toggleFixCard(card.id, btn));
+        fixGrid.appendChild(btn);
+      });
+
+      // Render QA Checklist
+      const qaBox = document.getElementById("qa-group");
+      qaBox.innerHTML = "";
+      CONFIG.qaItems.forEach(q => {
+        const lbl = document.createElement("label");
+        lbl.className = "flex items-start gap-2.5 p-3 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer hover:border-slate-600";
+        lbl.innerHTML = `
+          <input type="checkbox" class="qa-check accent-lime-bright w-4 h-4 mt-0.5 flex-shrink-0">
+          <span class="text-slate-200 leading-relaxed">${q}</span>
+        `;
+        lbl.querySelector("input").addEventListener("change", updateQaScore);
+        qaBox.appendChild(lbl);
+      });
+    }
+
+    function toggleFixCard(id, btnEl) {
+      const exists = state.selectedFixes.includes(id);
+      if (exists) {
+        state.selectedFixes = state.selectedFixes.filter(x => x !== id);
+        btnEl.classList.remove("border-lime-bright", "bg-lime-bright/10");
+        btnEl.classList.add("border-slate-800", "bg-navy-900");
+        const badge = btnEl.querySelector(".fix-check-badge");
+        badge.textContent = "선택";
+        badge.className = "fix-check-badge text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400";
+      } else {
+        state.selectedFixes.push(id);
+        btnEl.classList.add("border-lime-bright", "bg-lime-bright/10");
+        btnEl.classList.remove("border-slate-800", "bg-navy-900");
+        const badge = btnEl.querySelector(".fix-check-badge");
+        badge.textContent = "적용됨";
+        badge.className = "fix-check-badge text-[10px] font-mono px-2 py-0.5 rounded bg-lime-bright text-navy-950 font-bold";
+      }
+      renderFixOutput();
+    }
+
+    function renderFixOutput() {
+      const box = document.getElementById("fix-output-box");
+      if (state.selectedFixes.length === 0) {
+        box.textContent = "위 수정 카드를 클릭하면 AI 채팅창에 바로 이어서 보낼 수 있는 수정 지시문이 여기에 조합됩니다.";
+        return;
+      }
+      const lines = state.selectedFixes.map((id, i) => {
+        const found = CONFIG.fixCards.find(c => c.id === id);
+        return `${i + 1}. ${found.text}`;
+      });
+      box.textContent = `${CONFIG.fixLeadIn}\n` + lines.join("\n");
+    }
+
+    function clearFixSelection() {
+      state.selectedFixes = [];
+      document.querySelectorAll(".fix-card").forEach(btn => {
+        btn.classList.remove("border-lime-bright", "bg-lime-bright/10");
+        btn.classList.add("border-slate-800", "bg-navy-900");
+        const badge = btn.querySelector(".fix-check-badge");
+        badge.textContent = "선택";
+        badge.className = "fix-check-badge text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400";
+      });
+      renderFixOutput();
+    }
+
+    function applyRandomPreset() {
+      const randomIdx = Math.floor(Math.random() * CONFIG.commands.length);
+      selectCommand(randomIdx, true);
+      showToast(`'${CONFIG.commands[randomIdx].label}' 추천 예시가 채워졌습니다.`);
+    }
+
+    function updateQaScore() {
+      const checkedCount = document.querySelectorAll(".qa-check:checked").length;
+      document.getElementById("check-score-badge").textContent = `${checkedCount} / 5`;
+      const banner = document.getElementById("qa-complete-banner");
+      if (checkedCount === 5) {
+        banner.classList.remove("hidden");
+        showToast("🎉 셀프 검수 5/5 완료! 완성도가 뛰어납니다!");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    // =========================================================
+    // COPY & ARCHIVE HISTORY
+    // =========================================================
+    function copyRawText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyTextById(elId, label) {
+      const text = document.getElementById(elId).textContent.trim();
+      copyRawText(text);
+      showToast(`${label}가 클립보드에 복사되었습니다.`);
+    }
+
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function copyAndSavePrompt(elId, typeLabel) {
+      const text = document.getElementById(elId).textContent.trim();
+      copyRawText(text);
+
+      const item = CONFIG.commands[state.selectedCmdIndex];
+      const now = new Date();
+      const timeStr = now.toISOString().slice(0, 10) + " " + now.toTimeString().slice(0, 5);
+      const record = {
+        id: Date.now(),
+        time: timeStr,
+        cmd: item.cmd,
+        styleLabel: item.label,
+        type: typeLabel,
+        ratio: state.ratio,
+        prompt: text
+      };
+
+      const list = getHistory();
+      list.unshift(record);
+      localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(list.slice(0, 30)));
+      renderHistory();
+      showToast(`${typeLabel} 복사 완료! (STEP 06 실습 기록에 저장됨)`);
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      document.getElementById("history-count").textContent = list.length;
+      const container = document.getElementById("history-list");
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 rounded-xl bg-navy-950/60 border border-dashed border-slate-800 text-center text-xs text-slate-500">
+            아직 저장된 실습 프롬프트가 없습니다.<br>
+            STEP 04에서 프롬프트를 복사하면 자동으로 기록됩니다.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = "";
+      list.forEach(rec => {
+        const div = document.createElement("div");
+        div.className = "p-3.5 rounded-xl bg-navy-950/90 border border-slate-800 space-y-2";
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-mono font-bold text-lime-bright bg-lime-bright/10 px-2 py-0.5 rounded">${rec.cmd}</span>
+              <span class="text-slate-300 font-semibold">${rec.type}</span>
+              <span class="text-slate-500 font-mono">${rec.ratio}</span>
+            </div>
+            <span class="text-slate-500 font-mono">${rec.time}</span>
+          </div>
+          <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">${rec.prompt.replace(/</g, "&lt;")}</p>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" class="hist-copy px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-gold-400 text-[11px] font-bold">다시 복사</button>
+            <button type="button" class="hist-del px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-[11px] font-bold">삭제</button>
+          </div>
+        `;
+        div.querySelector(".hist-copy").addEventListener("click", () => {
+          copyRawText(rec.prompt);
+          showToast("저장된 프롬프트를 다시 복사했습니다.");
+        });
+        div.querySelector(".hist-del").addEventListener("click", () => {
+          const updated = getHistory().filter(x => x.id !== rec.id);
+          localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(updated));
+          renderHistory();
+        });
+        container.appendChild(div);
+      });
+    }
+
+    function clearHistory() {
+      localStorage.removeItem(STORAGE_HISTORY_KEY);
+      renderHistory();
+      showToast("실습 기록이 초기화되었습니다.");
+    }
+
+    function downloadHistoryTxt() {
+      const list = getHistory();
+      const authCode = localStorage.getItem(STORAGE_AUTH_KEY) || "GUEST";
+      if (list.length === 0) {
+        showToast("먼저 STEP 04에서 프롬프트를 복사·저장해 주세요.");
+        return;
+      }
+      let content = `=====================================================\n`;
+      content += `2M 인재개발원 · 한국AI크리에이터진흥원 (KAICP)\n`;
+      content += `${CONFIG.trackShort}: ${CONFIG.studioTopic}\n`;
+      content += `인증번호: ${authCode} | 출력일: ${new Date().toLocaleString("ko-KR")}\n`;
+      content += `=====================================================\n\n`;
+
+      list.forEach((rec, i) => {
+        content += `[#${list.length - i}] ${rec.time} | ${rec.cmd} (${rec.styleLabel}) | ${rec.type} | 비율 ${rec.ratio}\n`;
+        content += `${rec.prompt}\n`;
+        content += `-----------------------------------------------------\n\n`;
+      });
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${CONFIG.downloadPrefix}_${authCode}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("실습 기록 파일(.TXT) 다운로드가 시작되었습니다.");
+    }
+
+    function resetAllPractice() {
+      selectCommand(0, true);
+      state.ratio = CONFIG.ratios[0].ratio;
+      state.opt1 = CONFIG.opt1[0].val;
+      state.opt1En = CONFIG.opt1[0].en;
+      state.opt2 = CONFIG.opt2[0].val;
+      state.opt2En = CONFIG.opt2[0].en;
+      state.opt3 = CONFIG.opt3[0].val;
+      state.opt3En = CONFIG.opt3[0].en;
+      document.querySelectorAll("#ratio-group .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll("#opt1-group .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll("#opt2-group .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll("#opt3-group .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll(".neg-check").forEach(cb => cb.checked = true);
+      document.querySelectorAll(".qa-check").forEach(cb => cb.checked = false);
+      updateQaScore();
+      clearFixSelection();
+      updateAllPrompts();
+      goToStep(1);
+      showToast("모든 실습 항목이 초기 상태로 리셋되었습니다.");
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden", "toast-show");
+      void toast.offsetWidth;
+      toast.classList.add("toast-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2600);
+    }
+
+    // Initialize Application
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCommandGrid();
+      initControls();
+      selectCommand(0, true);
+      renderHistory();
+      checkSavedAuth();
+    });
+  </script>
+</body>
+</html>

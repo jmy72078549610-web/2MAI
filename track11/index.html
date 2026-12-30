@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2MAI Track 11. | MAKE IT VIRAL. — AI 영상·숏폼 프로덕션 실습실</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome 6 Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Pretendard, Montserrat & JetBrains Mono -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+            eng: ['Montserrat', 'sans-serif'],
+            mono: ['JetBrains Mono', 'D2Coding', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#060A13',
+              900: '#090E1A',
+              800: '#101829',
+              700: '#182238',
+            },
+            lime: {
+              300: '#BEF264',
+              400: '#A3E635',
+              500: '#84CC16',
+              acid: '#A3E635',
+              bright: '#B4F72E',
+            },
+            neon: {
+              blue: '#38BDF8',
+              cyan: '#0EA5E9',
+            },
+            gold: {
+              300: '#FCD34D',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            coral: {
+              300: '#FDA4AF',
+              400: '#FB7185',
+              500: '#F43F5E',
+            },
+            rose: {
+              300: '#FDA4AF',
+              400: '#FB7185',
+              500: '#F43F5E',
+              600: '#E11D48',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #060A13;
+      color: #F1F5F9;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(16, 24, 41, 0.88), rgba(9, 14, 26, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+
+    .hero-banner {
+      background: radial-gradient(circle at 82% 50%, rgba(244, 63, 94, 0.22) 0%, rgba(16, 24, 41, 0.90) 46%, rgba(9, 14, 26, 0.97) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .studio-window {
+      background: rgba(11, 17, 30, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(56, 189, 248, 0.08);
+    }
+
+    /* Metallic Gold Series Ribbon Label */
+    .gold-track-label {
+      background: linear-gradient(135deg, #FEF08A 0%, #FBBF24 42%, #D97706 100%);
+      color: #090E1A;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      border: 1px solid #FDE68A;
+    }
+
+    /* Orbital Motion Graphic */
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spin-reverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 14px rgba(180, 247, 46, 0.8), 0 0 28px rgba(180, 247, 46, 0.4); }
+      50% { box-shadow: 0 0 24px rgba(180, 247, 46, 1), 0 0 42px rgba(180, 247, 46, 0.65); }
+    }
+    .orbit-ring-1 { animation: spin-slow 24s linear infinite; }
+    .orbit-ring-2 { animation: spin-reverse 18s linear infinite; }
+    .orbit-dot-lime { animation: pulse-glow 2.6s ease-in-out infinite; }
+
+    /* Stepper Button States */
+    .step-tab {
+      transition: all 0.22s ease;
+    }
+    .step-tab.active {
+      background-color: #B4F72E;
+      color: #060A13;
+      border-color: #B4F72E;
+      box-shadow: 0 0 26px rgba(180, 247, 46, 0.35);
+      transform: translateY(-2px);
+    }
+    .step-tab.active .step-num,
+    .step-tab.active .step-sub {
+      color: #1E293B;
+    }
+    .step-tab:not(.active) {
+      background-color: #0F172A;
+      color: #E2E8F0;
+      border-color: rgba(148, 163, 184, 0.16);
+    }
+    .step-tab:not(.active):hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      background-color: #162036;
+    }
+
+    /* Command Button States (Centered & Enlarged) */
+    .cmd-card {
+      transition: all 0.18s ease;
+    }
+    .cmd-card.active {
+      background: linear-gradient(135deg, #E11D48 0%, #D97706 100%);
+      border-color: #FDA4AF;
+      color: #FFFFFF;
+      box-shadow: 0 0 22px rgba(244, 63, 94, 0.46);
+    }
+    .cmd-card:not(.active) {
+      background-color: rgba(24, 34, 56, 0.76);
+      border-color: rgba(148, 163, 184, 0.2);
+      color: #E2E8F0;
+    }
+    .cmd-card:not(.active):hover {
+      border-color: #38BDF8;
+      background-color: rgba(30, 45, 72, 0.94);
+    }
+
+    /* Pill Toggle */
+    .pill-btn.active {
+      background-color: rgba(180, 247, 46, 0.16);
+      border-color: #B4F72E;
+      color: #B4F72E;
+      font-weight: 700;
+    }
+    .pill-btn:not(.active) {
+      background-color: rgba(15, 23, 42, 0.88);
+      border-color: rgba(148, 163, 184, 0.22);
+      color: #CBD5E1;
+    }
+    .pill-btn:not(.active):hover {
+      border-color: #38BDF8;
+      color: #FFFFFF;
+    }
+
+    /* Example Chip Enhancement */
+    .chip-fill {
+      transition: all 0.16s ease;
+    }
+    .chip-fill:hover {
+      border-color: #38BDF8;
+      color: #FFFFFF;
+      background-color: rgba(30, 45, 72, 0.95);
+    }
+
+    /* P.T.C.S.F. Badge Glow */
+    .ptcsf-badge-p { box-shadow: 0 0 14px rgba(180, 247, 46, 0.45); }
+    .ptcsf-badge-t { box-shadow: 0 0 14px rgba(56, 189, 248, 0.45); }
+    .ptcsf-badge-c { box-shadow: 0 0 14px rgba(251, 191, 36, 0.45); }
+    .ptcsf-badge-s { box-shadow: 0 0 14px rgba(167, 139, 250, 0.45); }
+    .ptcsf-badge-f { box-shadow: 0 0 14px rgba(52, 211, 153, 0.45); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #060A13; }
+    ::-webkit-scrollbar-thumb { background: #26344F; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38BDF8; }
+
+    /* Toast */
+    @keyframes slide-up {
+      from { transform: translate(-50%, 24px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-show {
+      animation: slide-up 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-lime-bright selection:text-navy-950">
+
+  <!-- =========================================================
+       AUTHENTICATION GATE OVERLAY
+  ========================================================== -->
+  <div id="auth-gate" class="fixed inset-0 z-50 bg-navy-950/95 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-9 shadow-2xl border border-neon-blue/30 relative overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-52 h-52 bg-rose-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-20 w-52 h-52 bg-lime-bright/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Gold Series Label (Top Right Corner) -->
+      <div class="gold-track-label absolute top-4 right-4 z-20 px-3.5 py-1 rounded-full font-eng font-black text-xs tracking-wide uppercase">
+        Track 11.
+      </div>
+
+      <div class="relative z-10 text-center pt-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-[11px] font-mono font-bold text-neon-blue mb-4">
+          <span class="w-2 h-2 rounded-full bg-lime-bright animate-pulse"></span>
+          TRACK 11 · SHORTS & VIDEO PRODUCTION
+        </div>
+
+        <h1 class="font-eng font-black text-3xl sm:text-4xl tracking-tight leading-[1.3] text-white mb-3">
+          2MA<span class="text-lime-bright">I</span> STUDIO
+        </h1>
+
+        <!-- Emphasized Studio Topic Badge -->
+        <div class="inline-block px-4 py-2 rounded-2xl bg-rose-500/15 border border-rose-400/55 shadow-[0_0_20px_rgba(244,63,94,0.28)] mb-3">
+          <p class="text-sm sm:text-base font-extrabold leading-snug text-coral-300">
+            AI 영상·숏폼(쇼츠/릴스/틱톡) 프로덕션 실습실
+          </p>
+        </div>
+
+        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+          부여받은 인증번호를 입력해 실습실에 입장하세요.<br>
+          <span class="text-slate-500">(개인정보는 별도로 수집하지 않습니다)</span>
+        </p>
+
+        <form id="auth-form" class="space-y-4 text-left">
+          <div>
+            <label for="auth-code-input" class="block text-xs sm:text-sm font-bold text-slate-200 mb-2">
+              <i class="fa-solid fa-key text-gold-400 mr-1.5"></i>부여받은 인증번호 입력
+            </label>
+            <input
+              type="text"
+              id="auth-code-input"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="부여받은 인증번호 입력"
+              class="w-full px-4 py-3.5 rounded-xl bg-navy-900 border border-slate-700 text-center font-mono text-base font-bold tracking-wider text-white uppercase focus:outline-none focus:ring-2 focus:ring-lime-bright focus:border-lime-bright placeholder-slate-500 transition-all"
+              required
+            >
+            <p class="text-[11px] text-slate-400 mt-2 text-center">
+              교육 신청 확정 후 개별 안내받으신 코드를 입력해 주세요.
+            </p>
+            <p id="auth-error-msg" class="hidden mt-2 text-xs text-rose-400 text-center font-semibold">
+              <i class="fa-solid fa-circle-exclamation mr-1"></i>올바른 인증번호가 아닙니다. 부여받은 인증번호를 다시 확인해 주세요.
+            </p>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl font-black text-sm text-navy-950 bg-lime-bright hover:bg-lime-acid shadow-lg shadow-lime-bright/25 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+            <i class="fa-solid fa-unlock-keyhole"></i>
+            <span>인증하고 실습실 입장하기</span>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-4 border-t border-slate-800/80 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2">
+          <span>2M 인재개발원 · 한국AI크리에이터진흥원</span>
+          <a href="tel:01024909610" class="text-neon-blue hover:underline font-mono">010-2490-9610</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN WORKSPACE CONTAINER
+  ========================================================== -->
+  <div id="main-app" class="hidden min-h-screen flex flex-col">
+
+    <!-- TOP HEADER & LEGEND BAR -->
+    <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-5">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono font-bold tracking-wider mb-2">
+            <span class="text-neon-blue">2M AI VIDEO STUDIO</span>
+            <span class="text-slate-600">/</span>
+            <span class="text-lime-bright">TRACK 11 · H.D.M.C. + P.T.C.S.F.</span>
+          </div>
+          <h1 class="font-eng font-black text-4xl sm:text-5xl tracking-tight leading-[1.24] text-white">
+            MAKE IT <span class="text-lime-bright">VIRAL.</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-3.5 leading-relaxed max-w-2xl">
+            촬영·편집 공포증 없이 <strong class="text-white">10대 숏폼 명령어</strong>와 <strong class="text-white">P.T.C.S.F. · H.D.M.C. 공식</strong>으로 후킹 대본·타임코드 콘티·썸네일을 원스톱 기획하는 6단계 실습실입니다.
+          </p>
+        </div>
+
+        <!-- Color Legend & Global Reset -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-3 px-3.5 py-2 rounded-xl bg-navy-800/90 border border-slate-800 text-[11px] font-semibold text-slate-300">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-lime-bright"></span>먼저 누르기</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-neon-blue"></span>보조·이동</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>저장·복사</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>삭제·초기화</span>
+          </div>
+          <button type="button" onclick="resetAllPractice()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/35 text-xs font-bold transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>전체 초기화</span>
+          </button>
+          <button type="button" onclick="logoutAuth()" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-400 hover:text-white border border-slate-700 text-xs font-semibold transition-all" title="인증번호 변경/로그아웃">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- HERO GLASS BANNER WITH GOLD TRACK LABEL & ORBITAL 2MAI GRAPHIC -->
+      <div class="hero-banner rounded-3xl mt-6 p-6 sm:p-10 relative overflow-hidden">
+        <!-- Gold Series Label (Top Right Empty Corner) -->
+        <div class="gold-track-label absolute top-5 right-5 z-20 px-4 py-1.5 rounded-full font-eng font-black text-xs sm:text-sm tracking-wide flex items-center gap-1.5">
+          <i class="fa-solid fa-award text-[12px]"></i>
+          <span>Track 11.</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 relative z-10 pt-5 sm:pt-0">
+            <!-- Emphasized Studio Topic Pill -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/15 border border-rose-400/55 shadow-[0_0_20px_rgba(244,63,94,0.28)] mb-5">
+              <i class="fa-solid fa-clapperboard text-sm text-coral-300"></i>
+              <span class="text-sm sm:text-base font-extrabold tracking-tight text-coral-300">
+                AI 영상·숏폼(쇼츠/릴스/틱톡) 프로덕션 실습실
+              </span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.38] sm:leading-[1.34] tracking-tight mb-5 break-keep">
+              3초로 사로잡고,<br>
+              AI로 <span class="text-lime-bright">연출하다.</span>
+            </h2>
+            <p class="text-xs sm:text-sm md:text-[15px] text-slate-300 leading-relaxed max-w-xl break-keep">
+              복잡한 영상 툴 앞에서 멈추지 마세요. <strong class="text-white">숏폼 전용 슬래시 명령어</strong>로 형식을 고르고, <strong class="text-white">P.T.C.S.F.</strong>로 후킹·컷 전환·오디오를 설계해 끝까지 보게 만드는 영상을 완성해 보세요.
+            </p>
+          </div>
+
+          <!-- Animated Orbital 2MAI Emblem -->
+          <div class="lg:col-span-5 flex items-center justify-center py-2">
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center select-none">
+              <div class="orbit-ring-1 absolute inset-0 rounded-full border border-neon-blue/25">
+                <span class="absolute top-1/2 -left-1.5 w-2.5 h-2.5 rounded-full bg-neon-blue shadow-[0_0_12px_#38BDF8]"></span>
+              </div>
+              <div class="orbit-ring-2 absolute inset-5 rounded-full border border-neon-blue/35">
+                <span class="orbit-dot-lime absolute top-1/2 -right-2 w-4 h-4 rounded-full bg-lime-bright"></span>
+              </div>
+              <div class="absolute inset-11 rounded-full border border-dashed border-lime-bright/30"></div>
+              <div class="text-center relative z-10">
+                <div class="font-eng font-black text-4xl sm:text-5xl tracking-tight text-white leading-none">
+                  2MA<span class="text-lime-bright">I</span>
+                </div>
+                <div class="font-mono text-[11px] font-bold text-neon-blue tracking-widest mt-2">
+                  TRACK 11 · SHORTS PD
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-STEP NAVIGATION BAR -->
+      <nav aria-label="6단계 실습 내비게이션" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mt-5">
+        <button type="button" onclick="goToStep(1)" data-step="1" class="step-tab active rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-80">STEP 01</span>
+          <span class="block text-sm sm:text-base font-black mt-0.5">영상·명령어</span>
+          <span class="step-sub block text-[11px] opacity-80 mt-0.5">10대 숏폼 툴</span>
+        </button>
+        <button type="button" onclick="goToStep(2)" data-step="2" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 02</span>
+          <span class="block text-sm sm:text-base font-black mt-0.5">P.T.C.S.F. 주문</span>
+          <span class="step-sub block text-[11px] opacity-70 mt-0.5">주제·타깃 설계</span>
+        </button>
+        <button type="button" onclick="goToStep(3)" data-step="3" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 03</span>
+          <span class="block text-sm sm:text-base font-black mt-0.5">후킹·연출</span>
+          <span class="step-sub block text-[11px] opacity-70 mt-0.5">구조·템포·음향</span>
+        </button>
+        <button type="button" onclick="goToStep(4)" data-step="4" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 04</span>
+          <span class="block text-sm sm:text-base font-black mt-0.5">프롬프트 생성</span>
+          <span class="step-sub block text-[11px] opacity-70 mt-0.5">3종 자동 복사</span>
+        </button>
+        <button type="button" onclick="goToStep(5)" data-step="5" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 05</span>
+          <span class="block text-sm sm:text-base font-black mt-0.5">만들고 고치기</span>
+          <span class="step-sub block text-[11px] opacity-70 mt-0.5">실전 FIX 튜닝</span>
+        </button>
+        <button type="button" onclick="goToStep(6)" data-step="6" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 06</span>
+          <span class="block text-sm sm:text-base font-black mt-0.5">완성·기록</span>
+          <span class="step-sub block text-[11px] opacity-70 mt-0.5">검수·아카이브</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         MAIN STEP WORKSPACE SECTIONS
+    ========================================================== -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+
+      <!-- =======================================================
+           STEP 01: 10대 특화 명령어 스튜디오
+      ======================================================== -->
+      <section id="step-1" class="step-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-neon-blue uppercase tracking-wider">STEP 01 / SHORT-FORM COMMAND GALLERY</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white leading-[1.35] mt-1.5">10대 AI 영상·숏폼 프로덕션 명령어 고르기</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-1.5">
+              원하는 영상 명령어를 누르면 <strong class="text-slate-200">STEP 02~04에 후킹·타임코드 콘티·제작 예시가 자동 세팅</strong>됩니다.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 border border-slate-700 text-xs">
+            <span class="text-slate-400">현재 선택:</span>
+            <span id="current-cmd-badge" class="font-bold text-lime-bright font-mono"></span>
+          </div>
+        </div>
+
+        <!-- macOS-Style Studio App Window -->
+        <div class="studio-window rounded-3xl p-5 sm:p-7">
+          <!-- Window Top Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-800">
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-gold-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              </div>
+              <span class="font-mono text-xs sm:text-sm font-bold text-slate-200 tracking-wide">2M_AI_TRACK11_SHORTS_VIDEO_STUDIO.APP</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-400 hidden sm:inline">인증 상태:</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/45 text-gold-400 text-xs font-bold font-mono">
+                <i class="fa-solid fa-key text-[11px]"></i>
+                <span>인증코드 활성화 (<span id="header-auth-code">인증 완료</span>)</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Split Studio Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-start">
+            <!-- Left: 10 Commands Grid (Enlarged & Centered) -->
+            <div class="lg:col-span-6 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-2">
+                  <i class="fa-solid fa-wand-magic-sparkles text-neon-blue"></i>
+                  <span>목적별 영상 명령어 선택 (클릭 시 자동 조합)</span>
+                </h4>
+                <span class="text-[11px] font-mono text-slate-400">10 CORE COMMANDS</span>
+              </div>
+
+              <div id="command-grid" class="grid grid-cols-2 gap-3">
+                <!-- Populated by JS -->
+              </div>
+
+              <p class="text-[11px] text-slate-400 pt-1 leading-relaxed">
+                * 명령어를 선택한 뒤 아래 <strong class="text-lime-bright">STEP 02</strong>에서 나만의 주제·조건으로 자유롭게 변경해 보세요.
+              </p>
+            </div>
+
+            <!-- Right: Auto-Built Prompt Terminal & Directing Preview Card -->
+            <div class="lg:col-span-6 space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-code text-neon-blue"></i>
+                    <span>실습앱 자동 빌드 프롬프트 결과창</span>
+                  </span>
+                  <button type="button" onclick="copyTextById('step1-live-prompt', '명령어 프롬프트')" class="text-xs font-bold text-gold-400 hover:text-amber-300 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-400/10 border border-gold-400/30 transition-all">
+                    <i class="fa-regular fa-copy"></i> 복사하기
+                  </button>
+                </div>
+
+                <div id="step1-live-prompt" class="p-4 sm:p-5 rounded-2xl bg-navy-950 border border-slate-800 font-mono text-xs sm:text-sm text-emerald-400 leading-relaxed min-h-[155px] select-all break-words"></div>
+              </div>
+
+              <!-- Directing Status Card -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-navy-950/80 border border-slate-800 flex items-center gap-4">
+                <div id="preview-icon-box" class="w-16 h-20 rounded-2xl flex-shrink-0 flex items-center justify-center text-white text-2xl shadow-lg">
+                  <i class="fa-solid fa-clapperboard"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[10px] font-bold bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded border border-gold-500/35">실시간 디렉팅</span>
+                    <span class="text-[11px] text-slate-400">3초 만에 완성</span>
+                  </div>
+                  <h5 id="preview-title" class="text-sm sm:text-base font-bold text-white truncate"></h5>
+                  <p id="preview-desc" class="text-xs text-slate-400 mt-1 leading-relaxed"></p>
+                </div>
+              </div>
+
+              <!-- Quick Action Row -->
+              <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button type="button" onclick="goToStep(2)" class="flex-1 py-3.5 px-5 rounded-xl font-black text-sm text-navy-950 bg-lime-bright hover:bg-lime-acid transition-all flex items-center justify-center gap-2 shadow-lg shadow-lime-bright/20">
+                  <span>STEP 02. P.T.C.S.F. 설계하기</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button type="button" onclick="goToStep(4)" class="py-3.5 px-4 rounded-xl font-bold text-xs text-neon-blue bg-neon-blue/10 hover:bg-neon-blue/20 border border-neon-blue/30 transition-all flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-bolt"></i>
+                  <span>바로 생성결과 보기</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 02: P.T.C.S.F. 주문서 (Color-Coded Headings & 6 Chips Each)
+      ======================================================== -->
+      <section id="step-2" class="step-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-neon-blue uppercase tracking-wider">STEP 02 / P.T.C.S.F. VIDEO ORDER</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white leading-[1.35] mt-1.5">P.T.C.S.F. 숏폼·영상 기획 주문서 작성</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-1.5">
+              각 항목 아래의 <strong class="text-slate-200">추천 예시 6종</strong>을 클릭하거나 직접 입력하면 프롬프트가 실시간으로 완성됩니다.
+            </p>
+          </div>
+          <button type="button" onclick="applyRandomPreset()" class="px-4 py-2.5 rounded-xl bg-neon-blue/15 hover:bg-neon-blue/25 text-neon-blue border border-neon-blue/35 text-xs font-bold transition-all flex items-center gap-1.5 self-start sm:self-auto">
+            <i class="fa-solid fa-shuffle"></i>
+            <span>추천 예시 자동 채우기</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- P: Persona (Acid Lime) -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3.5 border-l-4 border-l-lime-bright">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="input-persona" class="flex items-center gap-2.5 cursor-pointer">
+                <span class="ptcsf-badge-p w-8 h-8 rounded-lg bg-lime-bright text-navy-950 font-mono font-black flex items-center justify-center text-sm flex-shrink-0">P</span>
+                <span class="text-base sm:text-[17px] font-black text-lime-bright tracking-tight">Persona (영상 PD·작가 역할)</span>
+              </label>
+              <span class="text-xs text-lime-bright/75 font-semibold">어떤 디렉터가 기획할까요?</span>
+            </div>
+            <input type="text" id="input-persona" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-lime-bright/30 text-sm sm:text-[15px] text-white focus:outline-none focus:border-lime-bright" placeholder="예: 구독자 100만 유튜브 쇼츠 총괄 PD">
+            <div id="chips-persona" class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-target="input-persona"></div>
+          </div>
+
+          <!-- T: Task (Neon Blue) -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3.5 border-l-4 border-l-neon-blue">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="input-subject" class="flex items-center gap-2.5 cursor-pointer">
+                <span class="ptcsf-badge-t w-8 h-8 rounded-lg bg-neon-blue text-navy-950 font-mono font-black flex items-center justify-center text-sm flex-shrink-0">T</span>
+                <span class="text-base sm:text-[17px] font-black text-neon-blue tracking-tight">Task / Video (핵심 영상 주제)</span>
+              </label>
+              <span class="text-xs text-sky-300/80 font-semibold">어떤 메시지·장면을 담을까요?</span>
+            </div>
+            <input type="text" id="input-subject" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-neon-blue/30 text-sm sm:text-[15px] text-white focus:outline-none focus:border-neon-blue" placeholder="예: 직장인 AI 업무 자동화 핵심 팁 3가지 45초 쇼츠">
+            <div id="chips-subject" class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-target="input-subject"></div>
+          </div>
+
+          <!-- C: Context (Gold) -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3.5 border-l-4 border-l-gold-400">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="input-context" class="flex items-center gap-2.5 cursor-pointer">
+                <span class="ptcsf-badge-c w-8 h-8 rounded-lg bg-gold-400 text-navy-950 font-mono font-black flex items-center justify-center text-sm flex-shrink-0">C</span>
+                <span class="text-base sm:text-[17px] font-black text-gold-400 tracking-tight">Context (시청 타깃·업로드 채널)</span>
+              </label>
+              <span class="text-xs text-amber-200/80 font-semibold">누가 어느 플랫폼에서 볼까요?</span>
+            </div>
+            <input type="text" id="input-context" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-gold-400/30 text-sm sm:text-[15px] text-white focus:outline-none focus:border-gold-400" placeholder="예: 유튜브 쇼츠, 2040 직장인 타깃, 저장 유도 목적">
+            <div id="chips-context" class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-target="input-context"></div>
+          </div>
+
+          <!-- S & F: Style (Violet) & Format (Emerald) -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-5 border-l-4 border-l-violet-400">
+            <div class="space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="input-style-extra" class="flex items-center gap-2.5 cursor-pointer">
+                  <span class="ptcsf-badge-s w-8 h-8 rounded-lg bg-violet-400 text-navy-950 font-mono font-black flex items-center justify-center text-sm flex-shrink-0">S</span>
+                  <span class="text-base sm:text-[17px] font-black text-violet-300 tracking-tight">Style (컷 리듬·자막·안전영역)</span>
+                </label>
+                <span id="step2-cmd-tag" class="text-[11px] font-mono text-violet-200 bg-violet-500/20 border border-violet-400/30 px-2.5 py-0.5 rounded-full"></span>
+              </div>
+              <input type="text" id="input-style-extra" class="w-full px-4 py-3.5 rounded-xl bg-navy-950 border border-violet-400/30 text-sm sm:text-[15px] text-white focus:outline-none focus:border-violet-400" placeholder="예: H.D.M.C. 4단 구조, 2~3초 전환, 자막 14자 이내">
+              <div id="chips-style" class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-target="input-style-extra"></div>
+            </div>
+
+            <div class="pt-4 border-t border-emerald-500/25 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="ptcsf-badge-f w-8 h-8 rounded-lg bg-emerald-400 text-navy-950 font-mono font-black flex items-center justify-center text-sm flex-shrink-0">F</span>
+                  <span class="text-base sm:text-[17px] font-black text-emerald-300 tracking-tight">Format (화면 비율 선택)</span>
+                </div>
+                <span class="text-xs text-emerald-200/80 font-semibold">업로드 채널 규격</span>
+              </div>
+              <div id="ratio-group" class="grid grid-cols-5 gap-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Navigation Footer -->
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(1)" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> 이전: 영상·명령어
+          </button>
+          <button type="button" onclick="goToStep(3)" class="px-6 py-3 rounded-xl bg-lime-bright hover:bg-lime-acid text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg shadow-lime-bright/20">
+            다음: 후킹·연출 <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 03: 전문 연출 세팅 (3개 그룹 + 4개 품질 보호)
+      ======================================================== -->
+      <section id="step-3" class="step-panel hidden space-y-6">
+        <div class="pt-2">
+          <span class="font-mono text-xs font-bold text-neon-blue uppercase tracking-wider">STEP 03 / HOOK, PACING & AUDIO DESIGN</span>
+          <h3 class="text-2xl sm:text-3xl font-black text-white leading-[1.35] mt-1.5">전개 구조 · 비주얼 템포 · 오디오 톤 세팅</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-1.5">
+            시청 지속률은 첫 3초 구조와 리듬감에서 결정됩니다. 원하는 연출 조합을 선택하세요.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="glass-panel rounded-2xl p-5 space-y-3">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-bolt text-gold-400"></i> 전개·후킹 구조 (Beat)
+            </h4>
+            <div id="opt1-group" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 space-y-3">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-film text-neon-blue"></i> 비주얼·편집 템포 (Pacing)
+            </h4>
+            <div id="opt2-group" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 space-y-3">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-microphone-lines text-lime-bright"></i> 보이스·오디오 톤 (Audio)
+            </h4>
+            <div id="opt3-group" class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Quality & Hallucination Prevention Constraints -->
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+              <span>AI 품질 보호 및 오류 방지 제약 (체크 시 자동 반영)</span>
+            </h4>
+            <span class="text-[11px] text-slate-400">흔한 AI 생성·환각 오류를 사전에 차단합니다.</span>
+          </div>
+          <div id="neg-group" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(2)" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> 이전: P.T.C.S.F. 주문
+          </button>
+          <button type="button" onclick="goToStep(4)" class="px-6 py-3 rounded-xl bg-lime-bright hover:bg-lime-acid text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg shadow-lime-bright/20">
+            다음: 3종 프롬프트 생성 <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 04: 3종 프롬프트 자동 생성 & AI 툴 바로가기
+      ======================================================== -->
+      <section id="step-4" class="step-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-neon-blue uppercase tracking-wider">STEP 04 / AUTO PROMPT BUILDER</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white leading-[1.35] mt-1.5">3종 맞춤 프롬프트 자동 완성</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-1.5">
+              복사 버튼을 누르면 실습 기록에 자동 저장됩니다. 원하는 AI 도구를 열어 바로 붙여넣기 하세요.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-neon-blue/15 hover:bg-neon-blue/25 text-neon-blue border border-neon-blue/40 text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-star"></i> Gemini 열기
+            </a>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-robot"></i> ChatGPT 열기
+            </a>
+            <a href="https://labs.google/fx/tools/image-fx" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/40 text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-image"></i> ImageFX 열기
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Output 1: Korean P.T.C.S.F. -->
+          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4 border-t-4 border-t-lime-bright">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black text-lime-bright font-mono">TYPE 01 · KOREAN</span>
+                <span class="text-[11px] bg-lime-bright/10 text-lime-bright px-2 py-0.5 rounded">Gemini · ChatGPT 추천</span>
+              </div>
+              <h4 class="text-base font-bold text-white mb-3">한국어 통합 숏폼 기획 주문서</h4>
+              <pre id="out-korean" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-200 bg-navy-950 p-4 rounded-xl border border-slate-800 leading-relaxed min-h-[220px] select-all"></pre>
+            </div>
+            <button type="button" onclick="copyAndSavePrompt('out-korean', '한국어 통합 숏폼 기획 주문서')" class="w-full py-3 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+              <i class="fa-regular fa-copy"></i> 복사 + 실습 기록 저장
+            </button>
+          </div>
+
+          <!-- Output 2: Slash Command Standard -->
+          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4 border-t-4 border-t-neon-blue">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black text-neon-blue font-mono">TYPE 02 · COMMAND</span>
+                <span class="text-[11px] bg-neon-blue/10 text-neon-blue px-2 py-0.5 rounded">2MAI 표준 문법</span>
+              </div>
+              <h4 class="text-base font-bold text-white mb-3">슬래시 명령어 요약본</h4>
+              <pre id="out-command" class="whitespace-pre-wrap font-mono text-xs text-emerald-400 bg-navy-950 p-4 rounded-xl border border-slate-800 leading-relaxed min-h-[220px] select-all"></pre>
+            </div>
+            <button type="button" onclick="copyAndSavePrompt('out-command', '슬래시 명령어 요약본')" class="w-full py-3 rounded-xl bg-neon-blue/20 hover:bg-neon-blue/30 text-neon-blue border border-neon-blue/40 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+              <i class="fa-regular fa-copy"></i> 명령어 복사하기
+            </button>
+          </div>
+
+          <!-- Output 3: Global / Structured Prompt -->
+          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4 border-t-4 border-t-violet-400">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black text-violet-300 font-mono">TYPE 03 · STORYBOARD</span>
+                <span class="text-[11px] bg-violet-500/15 text-violet-300 px-2 py-0.5 rounded">콘티표 + AI 키프레임</span>
+              </div>
+              <h4 class="text-base font-bold text-white mb-3">타임코드 콘티·영문 클립 프롬프트</h4>
+              <pre id="out-english" class="whitespace-pre-wrap font-mono text-xs text-slate-200 bg-navy-950 p-4 rounded-xl border border-slate-800 leading-relaxed min-h-[220px] select-all"></pre>
+            </div>
+            <button type="button" onclick="copyAndSavePrompt('out-english', '타임코드 콘티·영문 클립 프롬프트')" class="w-full py-3 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/40 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+              <i class="fa-regular fa-copy"></i> 콘티 프롬프트 복사
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(3)" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> 이전: 후킹·연출
+          </button>
+          <button type="button" onclick="goToStep(5)" class="px-6 py-3 rounded-xl bg-lime-bright hover:bg-lime-acid text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg shadow-lime-bright/20">
+            다음: 만들고 고치기(FIX) <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 05: 만들고 고치기 (실전 FIX 튜닝 랩)
+      ======================================================== -->
+      <section id="step-5" class="step-panel hidden space-y-6">
+        <div class="pt-2">
+          <span class="font-mono text-xs font-bold text-neon-blue uppercase tracking-wider">STEP 05 / ITERATIVE FIX TUNING</span>
+          <h3 class="text-2xl sm:text-3xl font-black text-white leading-[1.35] mt-1.5">조회수·리텐션을 끌어올리는 실전 수정(FIX) 카드</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-1.5">
+            AI 결과물은 <strong class="text-slate-200">1~2회 대화형 수정</strong>을 거칠 때 상업용·실무급 완성도에 도달합니다. 필요한 수정 카드를 조합해 보세요.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="fix-card-grid"></div>
+
+        <!-- Combined Fix Output -->
+        <div class="glass-panel rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-wrench text-lime-bright"></i>
+              <span>조합된 추가 수정(FIX) 요청문</span>
+            </h4>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="clearFixSelection()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30 text-xs font-bold">비우기</button>
+              <button type="button" onclick="copyTextById('fix-output-box', '수정(FIX) 요청문')" class="px-3.5 py-1.5 rounded-lg bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-black flex items-center gap-1.5">
+                <i class="fa-regular fa-copy"></i> 수정문 복사
+              </button>
+            </div>
+          </div>
+          <div id="fix-output-box" class="whitespace-pre-wrap p-4 rounded-xl bg-navy-950 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed min-h-[84px]">
+            위 수정 카드를 클릭하면 AI 채팅창에 바로 이어서 보낼 수 있는 수정 지시문이 여기에 조합됩니다.
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(4)" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> 이전: 프롬프트 생성
+          </button>
+          <button type="button" onclick="goToStep(6)" class="px-6 py-3 rounded-xl bg-lime-bright hover:bg-lime-acid text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg shadow-lime-bright/20">
+            다음: 완성·기록 확인 <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 06: 완성·기록 (셀프 검수 & 실습 아카이브)
+      ======================================================== -->
+      <section id="step-6" class="step-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-neon-blue uppercase tracking-wider">STEP 06 / COMPLETE & ARCHIVE</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white leading-[1.35] mt-1.5">숏폼·영상 셀프 검수 & 내 실습 아카이브</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-1.5">
+              내가 생성한 프롬프트 기록을 한눈에 관리하고 텍스트 파일(.txt)로 내려받아 포트폴리오로 보관하세요.
+            </p>
+          </div>
+          <button type="button" onclick="downloadHistoryTxt()" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-black flex items-center gap-2 self-start sm:self-auto shadow-lg shadow-gold-400/20">
+            <i class="fa-solid fa-download"></i> 내 실습 기록 (.TXT) 다운로드
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Self-Check Checklist -->
+          <div class="lg:col-span-5 glass-panel rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-black text-white flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-lime-bright"></i> 작품 완성 셀프 검수 (5항목)
+              </h4>
+              <span id="check-score-badge" class="font-mono text-xs font-bold text-neon-blue bg-neon-blue/10 px-2.5 py-0.5 rounded-full">0 / 5</span>
+            </div>
+
+            <div id="qa-group" class="space-y-2.5 text-xs"></div>
+
+            <div id="qa-complete-banner" class="hidden p-3.5 rounded-xl bg-lime-bright/15 border border-lime-bright/50 text-lime-bright text-xs font-bold text-center">
+              🎉 훌륭합니다! TRACK 11 셀프 검수를 모두 통과했습니다!
+            </div>
+          </div>
+
+          <!-- Right: Saved Prompt Archive -->
+          <div class="lg:col-span-7 glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="text-sm font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-clock-rotate-left text-gold-400"></i>
+                  <span>내 실습 프롬프트 기록 (<span id="history-count" class="text-lime-bright">0</span>건)</span>
+                </h4>
+                <button type="button" onclick="clearHistory()" class="text-[11px] text-rose-400 hover:underline font-semibold">기록 전체 삭제</button>
+              </div>
+
+              <div id="history-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+              <span>* 실습 기록은 현재 사용 중인 브라우저에 안전하게 임시 저장됩니다.</span>
+              <button type="button" onclick="goToStep(1)" class="text-neon-blue hover:underline font-bold">새 작업 만들기 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =========================================================
+         COMMON 2MAI / KAICP FOOTER
+    ========================================================== -->
+    <footer class="border-t border-slate-800/80 bg-navy-950 py-8 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
+        <div>
+          <p class="text-white font-bold text-sm">2M 인재개발원 · 한국AI크리에이터진흥원 (KAICP)</p>
+          <p class="font-mono text-[11px] text-slate-500 mt-1">
+            Copyright &copy; 2026 2M Human Resources Development Institute (2M HRDI). All rights reserved.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-slate-800 text-slate-300 font-mono">
+            <i class="fa-solid fa-phone text-lime-bright mr-1.5"></i>교육 및 제작문의: 010-2490-9610
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-slate-800 text-neon-blue font-mono">
+            TRACK 11 · AI VIDEO STUDIO
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-navy-800 border border-lime-bright/60 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-lime-bright"></i>
+    <span id="toast-msg">복사되었습니다!</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT ENGINE
+  ========================================================== -->
+  <script>
+    const CONFIG = {
+  "trackShort": "TRACK 11",
+  "formatMode": "video",
+  "formatKoLabel": "영상 화면 비율",
+  "studioTopic": "AI 영상·숏폼(쇼츠/릴스/틱톡) 프로덕션 실습실",
+  "authRegex": "^2MAI27_K(00[1-9]|0[1-9]\\d|[1-9]\\d{2})$",
+  "storageAuthKey": "2mai_track11_auth_code",
+  "storageHistoryKey": "2mai_track11_history_v1",
+  "downloadPrefix": "2MAI_TRACK11_AI영상숏폼_실습기록",
+  "cmdKeys": {
+    "subject": "영상주제",
+    "context": "타깃/채널",
+    "style": "연출스타일",
+    "opt1": "스토리구조",
+    "opt2": "비주얼/템포",
+    "opt3": "오디오톤"
+  },
+  "koKeys": {
+    "subject": "영상 주제·핵심 메시지",
+    "context": "시청 타깃·업로드 채널",
+    "style": "컷 연출·자막·세이프존",
+    "directing": "숏폼 프로덕션 설계"
+  },
+  "opt1Short": "전개 구조",
+  "opt2Short": "비주얼·템포",
+  "opt3Short": "오디오·보이스",
+  "enIntro": "Act as a top short-form video director, scriptwriter, and AI visual storyboard supervisor. Plan a high-retention Korean video production package for",
+  "enContextLabel": "Target Viewers & Platform",
+  "enStyleLabel": "Video Format & Visual Direction",
+  "opt1EnLabel": "Narrative Beat Structure",
+  "opt2EnLabel": "Visual Style & Pacing",
+  "opt3EnLabel": "Voiceover & Audio Mood",
+  "fixLeadIn": "방금 작성해 준 영상·숏폼 대본/콘티를 바탕으로 시청 지속률과 실제 촬영·AI 생성 편의성을 높이도록 수정해줘:",
+  "ratios": [
+    {
+      "ratio": "9:16",
+      "label": "쇼츠·릴스·틱톡"
+    },
+    {
+      "ratio": "16:9",
+      "label": "유튜브 가로"
+    },
+    {
+      "ratio": "1:1",
+      "label": "정방형 피드"
+    },
+    {
+      "ratio": "4:5",
+      "label": "인스타 4:5"
+    },
+    {
+      "ratio": "3:4",
+      "label": "세로 카드영상"
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "/shorts",
+      "label": "유튜브 쇼츠 원스톱 기획",
+      "icon": "fa-clapperboard",
+      "grad": "from-rose-500 via-pink-600 to-amber-500",
+      "desc": "첫 3초 후킹, 타임코드별 장면 콘티, 내레이션, 자막, 효과음, 고정 댓글 CTA까지 30~60초 쇼츠를 한 번에 설계합니다.",
+      "persona": "구독자 100만 유튜브 쇼츠 총괄 PD",
+      "subject": "바쁜 직장인의 퇴근 후 30분을 바꾸는 'AI 업무 자동화 핵심 팁 3가지' 45초 쇼츠",
+      "context": "유튜브 쇼츠, 2040 직장인 타깃, 첫 3초 스크롤 정지·저장 유도 목적",
+      "styleExtra": "상단 15%·하단 25% UI 안전영역 확보, 2~3초 빠른 장면 전환, 자막 한 줄 14자 이내",
+      "enStyle": "45-second YouTube Shorts package with punchy 3-second hook, fast 2-3s scene changes, Korean voiceover, captions, and SFX cues"
+    },
+    {
+      "cmd": "/reels",
+      "label": "인스타그램 릴스 감성·홍보",
+      "icon": "fa-film",
+      "grad": "from-fuchsia-500 via-rose-500 to-orange-400",
+      "desc": "브랜드·매장·클래스의 감성과 저장/공유 욕구를 동시에 자극하는 15~30초 릴스 시나리오와 컷을 설계합니다.",
+      "persona": "인스타그램 릴스 바이럴 크리에이티브 디렉터",
+      "subject": "주말 나들이 가족을 부르는 '원데이 베이킹 & AI 레시피북 체험' 15초 릴스",
+      "context": "인스타그램 릴스, 주말 체험을 찾는 학부모·커플 타깃, 저장·프로필 링크 클릭 유도",
+      "styleExtra": "따뜻한 시네마틱 3D·실사 무드, BGM 비트에 맞춘 컷 전환, 엔딩 깔끔한 예약 안내 여백",
+      "enStyle": "15-second Instagram Reels promo storyboard, warm inviting aesthetics, beat-synced transitions, save-worthy ending card"
+    },
+    {
+      "cmd": "/hook",
+      "label": "첫 3초 이탈 방지 후킹",
+      "icon": "fa-bolt",
+      "grad": "from-amber-400 via-rose-500 to-red-600",
+      "desc": "질문형·반전형·손실회피형·숫자형 등 초반 3초에 시선을 붙잡는 오프닝 카피와 시각 트리거 10종을 도출합니다.",
+      "persona": "숏폼 리텐션·카피 후킹 전문 작가",
+      "subject": "비전공자 AI 실습 클래스·소상공인 홍보 영상용 첫 3초 후킹 대사 & 화면 액션 10종",
+      "context": "유튜브 쇼츠·릴스·틱톡 공통, 지루한 인사말 없이 첫 프레임부터 궁금증 폭발",
+      "styleExtra": "유형별 표([유형] / [3초 대사] / [화면 자막] / [첫 컷 시각 트리거]), 12자 이내 임팩트",
+      "enStyle": "10 scroll-stopping 3-second opening hooks categorized by curiosity, contrast, question, and visual pattern-interrupt"
+    },
+    {
+      "cmd": "/storyboard",
+      "label": "타임코드 콘티·스토리보드",
+      "icon": "fa-table-columns",
+      "grad": "from-rose-600 via-violet-600 to-sky-500",
+      "desc": "초 단위 타임코드별로 화면 구도, 카메라 무빙, AI 이미지/영상 생성 프롬프트, 대사, 자막, BGM을 표로 완성합니다.",
+      "persona": "상업 CF·AI 숏폼 스토리보드 수석 감독",
+      "subject": "지역 관광지·축제 홍보를 위한 '사계절이 살아 숨 쉬는 3D 미니어처' 30초 콘티표",
+      "context": "지자체·기관 성과영상 및 공식 SNS 숏폼 제작(실제 영상 생성 툴 바로 입력용)",
+      "styleExtra": "컷 번호·시간(초)·화면 연출·영문 키프레임 프롬프트·카메라 워크·자막·SFX 7열 표",
+      "enStyle": "detailed 7-column timecoded storyboard table pairing Korean voiceover/captions with English AI image/video generation prompts"
+    },
+    {
+      "cmd": "/caption",
+      "label": "자막·업로드 설명·해시태그",
+      "icon": "fa-closed-captioning",
+      "grad": "from-pink-500 via-rose-500 to-indigo-500",
+      "desc": "모바일에서 한눈에 읽히는 구간별 강조 자막, 업로드 본문(캡션), 고정 댓글 질문, SEO 해시태그를 묶어냅니다.",
+      "persona": "SNS 숏폼 편집·채널 SEO 운영 매니저",
+      "subject": "업로드 직전 바로 붙여넣는 '영상 강조 자막·본문 설명·고정 댓글·해시태그' 패키지",
+      "context": "유튜브 쇼츠·인스타 릴스·틱톡 동시 배포, 댓글 참여율과 검색 노출 극대화",
+      "styleExtra": "자막 색상 강조 키워드([노랑/라임]), 줄바꿈 최적화, 본문 3줄 요약+해시태그 8개",
+      "enStyle": "complete publishing metadata pack with punchy short captions, highlighted keywords, pinned comment prompt, and SEO hashtags"
+    },
+    {
+      "cmd": "/thumbnailai",
+      "label": "고클릭 썸네일·커버 기획",
+      "icon": "fa-image",
+      "grad": "from-orange-500 via-rose-500 to-purple-600",
+      "desc": "릴스 그리드·쇼츠 홈에서 클릭을 유도하는 대비 구도, 2~3어절 썸네일 문구, AI 커버 배경 프롬프트를 설계합니다.",
+      "persona": "100만 조회수 썸네일·커버 아트 디렉터",
+      "subject": "AI 실무·정보성 숏폼 채널의 '정방형 그리드 통일감 + 고클릭' 커버 썸네일 3안",
+      "context": "모바일 작은 화면에서 0.5초 만에 주제가 읽히는 강렬한 시각 대비 커버 제작",
+      "styleExtra": "문구 3안(각 10자 이내) + 글자 없는 AI 커버 배경 영문 프롬프트 + 텍스트 위치 가이드",
+      "enStyle": "3 high-CTR video cover thumbnail concepts combining crisp 2-word overlay titles with text-free AI background prompts"
+    },
+    {
+      "cmd": "/tiktok",
+      "label": "틱톡·트렌드 챌린지 대본",
+      "icon": "fa-music",
+      "grad": "from-cyan-400 via-rose-500 to-fuchsia-600",
+      "desc": "빠른 호흡과 재치 있는 반전, 시청자 참여(댓글·듀엣)를 끌어내는 경쾌한 15~25초 틱톡 시나리오를 만듭니다.",
+      "persona": "젠지(Gen-Z) 숏폼 트렌드·틱톡 크리에이터",
+      "subject": "초보 강사가 AI로 5분 만에 수업 자료를 만드는 유쾌한 '반전 리액션' 20초 틱톡",
+      "context": "틱톡·유튜브 쇼츠 겸용, 딱딱한 광고 느낌을 뺀 친근하고 유머러스한 POV 형식",
+      "styleExtra": "1인칭 POV 자막, 빠른 컷 리듬(1.5~2초), 공감 웃음 포인트와 댓글 참여 유도 엔딩",
+      "enStyle": "snappy 20-second POV TikTok script with rapid 1.5-second pacing, relatable humor twist, and comment-bait finale"
+    },
+    {
+      "cmd": "/narration",
+      "label": "내레이션·AI 보이스 대본",
+      "icon": "fa-microphone-lines",
+      "grad": "from-indigo-500 via-purple-500 to-rose-500",
+      "desc": "TTS(AI 성우)나 직접 녹음에 바로 읽을 수 있도록 쉼표·강조·호흡(0.5초 쉼)·감정 지시문을 넣은 대본을 다듬습니다.",
+      "persona": "다큐멘터리·오디오북 보이스 디렉터",
+      "subject": "교육 성과공유회·브랜드 소개를 위한 '따뜻한 울림의 60초 내레이션' 낭독 대본",
+      "context": "성과 아카이빙 영상·홍보 영상·오디오 릴스 더빙(직접 녹음 및 AI 음성 툴 공용)",
+      "styleExtra": "초당 4~5음절 읽기 속도 준수, [쉬고], [강조], [미소 띤 톤] 지시어 표기",
+      "enStyle": "natural spoken-word Korean voiceover script paced for TTS or human narration with pause markers and emotional cues"
+    },
+    {
+      "cmd": "/aivideo",
+      "label": "AI 영상 클립 생성 프롬프트",
+      "icon": "fa-wand-magic-sparkles",
+      "grad": "from-violet-500 via-rose-500 to-amber-500",
+      "desc": "Veo·Kling 등 최신 AI 영상 모델에 넣기 좋은 카메라 워크(패닝·줌·돌리)·피사체 움직임·조명 영문 프롬프트를 조립합니다.",
+      "persona": "생성형 AI 시네마토그래피 프롬프트 엔지니어",
+      "subject": "5~8초 단위로 끊어 생성할 '영화 같은 단일 씬 AI 영상 클립' 프롬프트 5연작",
+      "context": "실사 촬영 없이 고퀄리티 컷을 이어 붙여 숏폼·티저 영상을 제작하는 워크플로",
+      "styleExtra": "클립당 [주체 동작 + 카메라 무빙 + 환경 움직임 + 조명/렌즈 + 연속성 유지 키워드]",
+      "enStyle": "5 sequential 5-8s AI video generation prompts detailing subject motion, camera dolly/pan movement, ambient motion, and visual continuity"
+    },
+    {
+      "cmd": "/seriesplan",
+      "label": "4주 숏폼 콘텐츠 캘린더",
+      "icon": "fa-calendar-days",
+      "grad": "from-emerald-500 via-sky-500 to-rose-500",
+      "desc": "주 3회×4주(12편) 동안 소재 고갈 없이 꾸준히 올릴 수 있도록 주제 기둥·후킹 제목·CTA가 정리된 편성표를 짭니다.",
+      "persona": "숏폼 브랜드 채널 성장 전략 디렉터",
+      "subject": "1인 강사·소상공인 채널을 키우는 '4주 12편 숏폼 업로드 편성 캘린더'",
+      "context": "교육 홍보·매장 방문·브랜드 신뢰도를 균형 있게 쌓는 월간 콘텐츠 운영 계획",
+      "styleExtra": "정보 50% · 공감/스토리 30% · 홍보/전환 20% 황금 비율, 12편 제목·포맷·목표 표",
+      "enStyle": "4-week 12-episode short-form content calendar balancing 50% value tips, 30% relatable stories, and 20% conversion promos"
+    }
+  ],
+  "chips": {
+    "persona": [
+      "구독자 100만 유튜브 쇼츠 총괄 PD",
+      "인스타그램 릴스 바이럴 크리에이티브 디렉터",
+      "숏폼 리텐션·카피 후킹 전문 작가",
+      "상업 CF·AI 숏폼 스토리보드 수석 감독",
+      "생성형 AI 시네마토그래피 프롬프트 엔지니어",
+      "숏폼 브랜드 채널 성장 전략 디렉터"
+    ],
+    "subject": [
+      "직장인 퇴근 후 'AI 업무 자동화 팁 3가지' 45초 쇼츠",
+      "주말 가족 체험 '원데이 클래스' 15초 릴스 홍보",
+      "비전공자 AI 실습용 첫 3초 후킹 카피 10종",
+      "우리 동네 명소 '3D 미니어처 사계절' 30초 콘티",
+      "교육 성과공유회 '따뜻한 울림의 60초 내레이션'",
+      "1인 강사·소상공인 '4주 12편 숏폼 편성표'"
+    ],
+    "context": [
+      "유튜브 쇼츠 (2040 직장인 정보 탐색 타깃)",
+      "인스타그램 릴스 (저장·공유·프로필 방문 유도)",
+      "틱톡·숏폼 (가벼운 유머·1인칭 POV 공감형)",
+      "소상공인 매장·원데이클래스 지역 홍보 영상",
+      "기관·학교·평생학습 성과 아카이빙 영상",
+      "촬영 없이 AI 이미지·영상 클립으로 제작하는 환경"
+    ],
+    "style": [
+      "H.D.M.C.(후킹-전개-전환-행동유도) 4단 구조",
+      "상단 15%·하단 25% UI 가림 안전영역(Safe Zone) 유지",
+      "2~3초마다 시선 전환, 자막 한 줄 14자 이내 설계",
+      "컷별 영문 AI 키프레임 프롬프트·카메라 무빙 병기",
+      "직접 녹음·TTS 겸용 쉼표·강조·호흡 지시문 표기",
+      "미입력 날짜·가격·장소·통계는 빈칸([ ]) 처리"
+    ]
+  },
+  "opt1": [
+    {
+      "short": "H.D.M.C. 4단",
+      "val": "H.D.M.C. (Hook 3초-Develop-Move-Call)",
+      "en": "H.D.M.C. beat flow (Hook-Develop-Move-Call)"
+    },
+    {
+      "short": "A.I.D.A. 전환",
+      "val": "A.I.D.A. (주목-관심-욕구-행동유도)",
+      "en": "A.I.D.A. conversion arc"
+    },
+    {
+      "short": "Before / After",
+      "val": "도입 전 답답함 vs 도입 후 반전 비교",
+      "en": "Before and After contrast transformation"
+    },
+    {
+      "short": "핵심 TOP 3",
+      "val": "숫자 카운트다운 핵심 팁 TOP 3 압축",
+      "en": "fast countdown top 3 tips listicle"
+    },
+    {
+      "short": "질문→반전 해답",
+      "val": "상식을 깨는 질문으로 시작해 반전 해답 제시",
+      "en": "curiosity question leading to counterintuitive payoff"
+    },
+    {
+      "short": "1인칭 공감 서사",
+      "val": "경험담·실패담에서 깨달음을 나누는 스토리형",
+      "en": "first-person relatable micro-storytelling"
+    }
+  ],
+  "opt2": [
+    {
+      "short": "빠른 컷 2~3초",
+      "val": "2~3초 빠른 컷 전환과 역동적 모션 자막",
+      "en": "snappy 2-3 second cuts with kinetic captions"
+    },
+    {
+      "short": "3D 미니어처",
+      "val": "따뜻한 3D 미니어처 디오라마 AI 비주얼",
+      "en": "warm photorealistic 3D miniature diorama visuals"
+    },
+    {
+      "short": "지브리·픽사 애니",
+      "val": "친근하고 감성적인 3D·지브리풍 애니메이션 컷",
+      "en": "warm Pixar/anime inspired animated visual clips"
+    },
+    {
+      "short": "시네마 실사 감성",
+      "val": "깊이 있는 색보정과 슬로우 무빙 시네마 톤",
+      "en": "cinematic photoreal slow-motion storytelling"
+    },
+    {
+      "short": "토킹헤드+B롤",
+      "val": "화자 정면 컷 + 이해를 돕는 AI B-roll 교차",
+      "en": "talking head intercut with illustrative AI B-roll"
+    },
+    {
+      "short": "차분한 에세이",
+      "val": "4~5초 여유 있는 호흡과 서정적 여백 편집",
+      "en": "calm 4-5 second poetic essay pacing"
+    }
+  ],
+  "opt3": [
+    {
+      "short": "에너지 크리에이터",
+      "val": "밝고 속도감 있는 경쾌한 크리에이터 보이스",
+      "en": "upbeat energetic creator voiceover"
+    },
+    {
+      "short": "따뜻한 공감 톤",
+      "val": "다정하고 신뢰감 있게 다가가는 공감 내레이션",
+      "en": "warm empathetic reassuring narration"
+    },
+    {
+      "short": "전문가 핵심 전달",
+      "val": "또렷하고 명쾌한 신뢰감의 브리핑 톤",
+      "en": "crisp authoritative yet friendly expert delivery"
+    },
+    {
+      "short": "위트·유머 리액션",
+      "val": "가볍게 웃음을 유발하는 위트 있는 대화체",
+      "en": "playful witty conversational tone"
+    },
+    {
+      "short": "무음 자막·BGM",
+      "val": "성우 없이 BGM 비트와 큰 자막만으로 전달",
+      "en": "voice-free rhythmic BGM with bold kinetic captions"
+    },
+    {
+      "short": "다큐·감동 오디오",
+      "val": "피아노·앰비언스 덕킹이 어우러진 다큐 톤",
+      "en": "emotional documentary narration with audio ducking"
+    }
+  ],
+  "negRules": [
+    {
+      "label": "도입 3초 늘어지는 인사말 금지",
+      "ko": "'안녕하세요 오늘은~' 같은 지루한 인사말 배제, 첫 1초부터 핵심 훅 시작",
+      "en": "no slow greetings; start immediately with high-retention hook"
+    },
+    {
+      "label": "상단 15%·하단 25% UI 가림 방지",
+      "ko": "모바일 앱 아이콘·설명란에 가려지는 상단 15%·하단 25% 핵심 요소 배치 금지",
+      "en": "keep top 15% and bottom 25% platform UI safe zones clear"
+    },
+    {
+      "label": "가짜 수치·날짜·가격·QR 창작 금지",
+      "ko": "미입력된 일시·참가비·수익률·통계·QR코드 임의 창작 금지([ ] 빈칸 유지)",
+      "en": "never fabricate prices, dates, stats, or QR codes; leave blank brackets"
+    },
+    {
+      "label": "깨진 자막·워터마크·저작권 침해 배제",
+      "ko": "AI 영상 내 깨진 한글 텍스트, 워터마크, 무단 음원/초상권 침해 배제",
+      "en": "no garbled in-video text, no watermarks, royalty-free audio cues only"
+    }
+  ],
+  "fixCards": [
+    {
+      "id": "vd1",
+      "title": "첫 3초 더 세게(후킹 강화)",
+      "icon": "fa-bolt",
+      "text": "오프닝 3초가 조금 평범해. 시청자가 스크롤을 즉시 멈추도록 질문형·반전형·손실회피형 3가지 버전으로 첫 문장과 첫 장면을 다시 써줘."
+    },
+    {
+      "id": "vd2",
+      "title": "길이를 15초/30초로 압축",
+      "icon": "fa-scissors",
+      "text": "군더더기 설명을 과감히 덜어내고 핵심 메시지와 여운만 살려 딱 15초(또는 30초) 분량으로 타임코드와 대사를 압축해줘."
+    },
+    {
+      "id": "vd3",
+      "title": "AI 영상 모델용 영문 프롬프트 추가",
+      "icon": "fa-video",
+      "text": "각 장면마다 Veo·Kling 같은 AI 영상 툴에 바로 붙여넣을 수 있게 [주체 동작+카메라 무빙+조명] 영문 프롬프트를 1줄씩 추가해줘."
+    },
+    {
+      "id": "vd4",
+      "title": "9:16 세이프존·자막 길이 교정",
+      "icon": "fa-mobile-screen",
+      "text": "쇼츠·릴스 하단 설명창에 자막이 가려지지 않도록 배치 위치를 지정하고, 모든 화면 자막을 한 줄 12~14자 이내로 짧게 끊어줘."
+    },
+    {
+      "id": "vd5",
+      "title": "BGM 덕킹·효과음 디테일 추가",
+      "icon": "fa-volume-high",
+      "text": "장면 전환의 맛을 살리는 효과음(Whoosh, Pop, Ding 등)과 내레이션 시 BGM 볼륨을 낮추는 오디오 덕킹 가이드를 타임코드별로 넣어줘."
+    },
+    {
+      "id": "vd6",
+      "title": "저장·공유 부르는 엔딩 CTA",
+      "icon": "fa-bookmark",
+      "text": "노골적인 광고 멘트 대신 '나중에 다시 보게 저장하세요'처럼 자연스럽게 저장·댓글·프로필 클릭을 부르는 엔딩 1문장으로 바꿔줘."
+    },
+    {
+      "id": "vd7",
+      "title": "캐릭터·장소 톤앤매너 고정",
+      "icon": "fa-user-check",
+      "text": "컷이 바뀔 때마다 주인공 얼굴이나 배경 화풍이 달라지지 않도록 모든 컷의 영문 프롬프트에 공통 스타일·외형 고정 문구를 넣어줘."
+    },
+    {
+      "id": "vd8",
+      "title": "업로드 본문·해시태그·고정댓글",
+      "icon": "fa-hashtag",
+      "text": "이 영상 업로드 직전 바로 복사해 쓸 수 있는 호기심 제목 3안, 설명란 본문 3줄, 참여 유도 고정 댓글 1개, 해시태그 8개를 작성해줘."
+    }
+  ],
+  "qaItems": [
+    "첫 3초 안에 지루한 인사 없이 시청자가 멈출 후킹 요소가 들어갔는가?",
+    "모바일 9:16 화면 상단 15%·하단 25% UI 영역에 핵심 자막이 가려지지 않는가?",
+    "AI 영상 클립 프롬프트의 화풍·캐릭터 일관성과 글자 없음 조건이 지켜졌는가?",
+    "대본·자막에 확인되지 않은 수치, 가짜 날짜·가격·과장 표현이 없는가?",
+    "업로드 음원 저작권, 초상권 및 최종 행동유도(CTA) 안내가 명확한가?"
+  ]
+};
+    const AUTH_REGEX = new RegExp(CONFIG.authRegex, "i");
+    const STORAGE_AUTH_KEY = CONFIG.storageAuthKey;
+    const STORAGE_HISTORY_KEY = CONFIG.storageHistoryKey;
+
+    let state = {
+      step: 1,
+      selectedCmdIndex: 0,
+      ratio: CONFIG.ratios[0].ratio,
+      opt1: CONFIG.opt1[0].val,
+      opt1En: CONFIG.opt1[0].en,
+      opt2: CONFIG.opt2[0].val,
+      opt2En: CONFIG.opt2[0].en,
+      opt3: CONFIG.opt3[0].val,
+      opt3En: CONFIG.opt3[0].en,
+      selectedFixes: []
+    };
+
+    // =========================================================
+    // AUTHENTICATION LOGIC
+    // =========================================================
+    const authGate = document.getElementById("auth-gate");
+    const mainApp = document.getElementById("main-app");
+    const authForm = document.getElementById("auth-form");
+    const authInput = document.getElementById("auth-code-input");
+    const authError = document.getElementById("auth-error-msg");
+    const headerAuthCode = document.getElementById("header-auth-code");
+
+    function unlockApp(code) {
+      const normalized = code.toUpperCase().trim();
+      localStorage.setItem(STORAGE_AUTH_KEY, normalized);
+      headerAuthCode.textContent = normalized;
+      authGate.classList.add("hidden");
+      mainApp.classList.remove("hidden");
+    }
+
+    function checkSavedAuth() {
+      const saved = localStorage.getItem(STORAGE_AUTH_KEY);
+      if (saved && AUTH_REGEX.test(saved)) {
+        unlockApp(saved);
+      } else {
+        authGate.classList.remove("hidden");
+        mainApp.classList.add("hidden");
+        setTimeout(() => authInput.focus(), 100);
+      }
+    }
+
+    authForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = authInput.value.trim().toUpperCase();
+      if (AUTH_REGEX.test(val)) {
+        authError.classList.add("hidden");
+        unlockApp(val);
+        showToast(`${val} 인증 완료! ${CONFIG.trackShort} 실습실에 오신 것을 환영합니다.`);
+      } else {
+        authError.classList.remove("hidden");
+        authInput.focus();
+      }
+    });
+
+    function logoutAuth() {
+      localStorage.removeItem(STORAGE_AUTH_KEY);
+      authInput.value = "";
+      authError.classList.add("hidden");
+      headerAuthCode.textContent = "인증 완료";
+      authGate.classList.remove("hidden");
+      mainApp.classList.add("hidden");
+    }
+
+    // =========================================================
+    // STEPPER & NAVIGATION
+    // =========================================================
+    function goToStep(stepNum) {
+      state.step = stepNum;
+      document.querySelectorAll(".step-panel").forEach(p => p.classList.add("hidden"));
+      const targetPanel = document.getElementById(`step-${stepNum}`);
+      if (targetPanel) targetPanel.classList.remove("hidden");
+
+      document.querySelectorAll(".step-tab").forEach(tab => {
+        tab.classList.toggle("active", Number(tab.getAttribute("data-step")) === stepNum);
+      });
+
+      updateAllPrompts();
+      if (stepNum === 6) renderHistory();
+      window.scrollTo({ top: 180, behavior: "smooth" });
+    }
+
+    // =========================================================
+    // RENDER STEP 01 COMMANDS (CENTERED & ENLARGED)
+    // =========================================================
+    function renderCommandGrid() {
+      const grid = document.getElementById("command-grid");
+      grid.innerHTML = "";
+      CONFIG.commands.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cmd-card text-center py-4 px-3 rounded-2xl border flex flex-col items-center justify-center min-h-[84px] ${idx === state.selectedCmdIndex ? "active" : ""}`;
+        btn.innerHTML = `
+          <span class="block text-[13px] sm:text-sm font-bold opacity-95 font-sans leading-snug">${item.label}</span>
+          <span class="block font-mono text-sm sm:text-[16px] font-bold mt-1.5 tracking-tight break-all">${item.cmd}</span>
+        `;
+        btn.addEventListener("click", () => selectCommand(idx, true));
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectCommand(idx, populateFields = false) {
+      state.selectedCmdIndex = idx;
+      const item = CONFIG.commands[idx];
+
+      document.querySelectorAll(".cmd-card").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+
+      document.getElementById("current-cmd-badge").textContent = `${item.label} (${item.cmd})`;
+      document.getElementById("step2-cmd-tag").textContent = `${item.cmd} 연동됨`;
+      document.getElementById("preview-title").textContent = item.label;
+      document.getElementById("preview-desc").textContent = item.desc;
+
+      const iconBox = document.getElementById("preview-icon-box");
+      iconBox.className = `w-16 h-20 rounded-2xl bg-gradient-to-tr ${item.grad} flex-shrink-0 flex items-center justify-center text-white text-2xl shadow-lg`;
+      iconBox.innerHTML = `<i class="fa-solid ${item.icon}"></i>`;
+
+      if (populateFields) {
+        document.getElementById("input-persona").value = item.persona;
+        document.getElementById("input-subject").value = item.subject;
+        document.getElementById("input-context").value = item.context;
+        document.getElementById("input-style-extra").value = item.styleExtra;
+      }
+
+      updateAllPrompts();
+    }
+
+    // =========================================================
+    // RENDER STEP 02 CHIPS (EXACTLY 6 PER FIELD, ENLARGED)
+    // =========================================================
+    function renderChips(containerId, items, targetInputId) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = "";
+      items.forEach(text => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-fill text-left px-3 py-2.5 rounded-xl bg-navy-800/90 text-xs sm:text-[13.5px] font-medium text-slate-200 border border-slate-700 leading-snug";
+        btn.textContent = text;
+        btn.addEventListener("click", () => {
+          const inputEl = document.getElementById(targetInputId);
+          if (inputEl) {
+            inputEl.value = text;
+            updateAllPrompts();
+            showToast("추천 예시가 입력되었습니다.");
+          }
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function renderOptionButtons(containerId, options, keyVal, keyEn) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = "";
+      options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pill-btn p-3 rounded-xl border text-xs sm:text-[13px] text-center leading-snug ${i === 0 ? "active" : ""}`;
+        btn.textContent = opt.short;
+        btn.title = opt.val;
+        btn.addEventListener("click", () => {
+          box.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[keyVal] = opt.val;
+          state[keyEn] = opt.en;
+          updateAllPrompts();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    // =========================================================
+    // PROMPT BUILDER ENGINE
+    // =========================================================
+    function getNegativeConstraints() {
+      const ko = [];
+      const en = [];
+      document.querySelectorAll(".neg-check:checked").forEach(cb => {
+        ko.push(cb.value);
+        en.push(cb.getAttribute("data-en"));
+      });
+      return { ko, en };
+    }
+
+    function updateAllPrompts() {
+      const item = CONFIG.commands[state.selectedCmdIndex];
+      const persona = document.getElementById("input-persona").value.trim() || item.persona;
+      const subject = document.getElementById("input-subject").value.trim() || item.subject;
+      const context = document.getElementById("input-context").value.trim() || item.context;
+      const styleExtra = document.getElementById("input-style-extra").value.trim() || item.styleExtra;
+      const neg = getNegativeConstraints();
+      const mode = CONFIG.formatMode || "document";
+
+      const ratioCmd = mode === "video" ? `--비율 ${state.ratio}` : `--규격 '${state.ratio}'`;
+      const cmdPrompt = `${item.cmd} [${CONFIG.cmdKeys.subject}] ${subject} --${CONFIG.cmdKeys.context} '${context}' --${CONFIG.cmdKeys.style} '${item.label}, ${styleExtra}' --${CONFIG.cmdKeys.opt1} '${state.opt1}' --${CONFIG.cmdKeys.opt2} '${state.opt2}' --${CONFIG.cmdKeys.opt3} '${state.opt3}' ${ratioCmd}`;
+
+      const formatKoLine = `[${CONFIG.formatKoLabel || "출력·문서 규격"}] ${state.ratio}`;
+      const koPrompt = [
+        `[역할] 당신은 전문 '${persona}'입니다.`,
+        `[${CONFIG.koKeys.subject}] '${subject}'`,
+        `[${CONFIG.koKeys.context}] ${context}`,
+        `[${CONFIG.koKeys.style}] ${item.label}(${item.cmd}) 콘셉트 기반, ${styleExtra}`,
+        `[${CONFIG.koKeys.directing}] ${CONFIG.opt1Short}: ${state.opt1} / ${CONFIG.opt2Short}: ${state.opt2} / ${CONFIG.opt3Short}: ${state.opt3}`,
+        formatKoLine,
+        neg.ko.length ? `[품질 보호 제약] ${neg.ko.join(", ")}` : ""
+      ].filter(Boolean).join("\n");
+
+      let out3Suffix = "";
+      if (mode === "video") {
+        out3Suffix = ` Aspect & Format: ${state.ratio} vertical/wide short-form production. Provide (1) timestamped beat table (time, visual prompt, Korean voiceover, on-screen caption, SFX/BGM cue), (2) keep top 15% and bottom 25% safe zones clear of critical subjects, and (3) include AI keyframe prompts in English with zero text overlay. Respond in Korean except visual keyframe prompts.`;
+      } else if (mode === "writing") {
+        out3Suffix = ` Output Format: ${state.ratio}. Deliver structured Korean copy with H1/H2/H3 hierarchy, scannable 2-line paragraphs, bold emphasis keywords, and empty brackets [ ] for any unstated dates, prices, phone numbers, or statistics.`;
+      } else if (mode === "business") {
+        out3Suffix = ` Output Format: ${state.ratio}. Deliver executive-ready Korean structured markdown tables (summary, assumptions clearly labeled, risks & alternatives, concrete next steps) with zero fabricated market statistics or unverified revenue claims.`;
+      } else {
+        out3Suffix = ` Output Format: ${state.ratio}. Structure cleanly in Korean.`;
+      }
+
+      const enPrompt = `${CONFIG.enIntro} (${subject}) — ${CONFIG.enContextLabel}: (${context}). ${CONFIG.enStyleLabel || "Style & Spec"}: ${item.enStyle}. ${CONFIG.opt1EnLabel}: ${state.opt1En}. ${CONFIG.opt2EnLabel}: ${state.opt2En}. ${CONFIG.opt3EnLabel}: ${state.opt3En}.${neg.en.length ? " Strict quality rules: " + neg.en.join(", ") + "." : ""}${out3Suffix}`;
+
+      document.getElementById("step1-live-prompt").textContent = cmdPrompt;
+      document.getElementById("out-korean").textContent = koPrompt;
+      document.getElementById("out-command").textContent = cmdPrompt;
+      document.getElementById("out-english").textContent = enPrompt;
+    }
+
+    // =========================================================
+    // INIT INTERACTIVE CONTROLS
+    // =========================================================
+    function initControls() {
+      ["input-persona", "input-subject", "input-context", "input-style-extra"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateAllPrompts);
+      });
+
+      renderChips("chips-persona", CONFIG.chips.persona, "input-persona");
+      renderChips("chips-subject", CONFIG.chips.subject, "input-subject");
+      renderChips("chips-context", CONFIG.chips.context, "input-context");
+      renderChips("chips-style", CONFIG.chips.style, "input-style-extra");
+
+      const ratioBox = document.getElementById("ratio-group");
+      ratioBox.innerHTML = "";
+      CONFIG.ratios.forEach((r, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pill-btn py-2.5 px-1 rounded-xl border text-xs font-mono leading-tight ${i === 0 ? "active" : ""}`;
+        btn.innerHTML = `${r.ratio}<span class="block text-[10px] font-sans opacity-80 mt-0.5">${r.label}</span>`;
+        btn.addEventListener("click", () => {
+          ratioBox.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.ratio = r.ratio;
+          updateAllPrompts();
+        });
+        ratioBox.appendChild(btn);
+      });
+
+      renderOptionButtons("opt1-group", CONFIG.opt1, "opt1", "opt1En");
+      renderOptionButtons("opt2-group", CONFIG.opt2, "opt2", "opt2En");
+      renderOptionButtons("opt3-group", CONFIG.opt3, "opt3", "opt3En");
+
+      const negBox = document.getElementById("neg-group");
+      negBox.innerHTML = "";
+      CONFIG.negRules.forEach(rule => {
+        const lbl = document.createElement("label");
+        lbl.className = "flex items-center gap-2.5 p-3 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer hover:border-slate-600";
+        lbl.innerHTML = `
+          <input type="checkbox" class="neg-check accent-lime-bright w-4 h-4 flex-shrink-0" value="${rule.ko}" data-en="${rule.en}" checked>
+          <span class="text-slate-200 leading-snug">${rule.label}</span>
+        `;
+        lbl.querySelector("input").addEventListener("change", updateAllPrompts);
+        negBox.appendChild(lbl);
+      });
+
+      const fixGrid = document.getElementById("fix-card-grid");
+      fixGrid.innerHTML = "";
+      CONFIG.fixCards.forEach(card => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.fixId = card.id;
+        btn.className = "fix-card text-left p-4 rounded-2xl bg-navy-900 border border-slate-800 hover:border-neon-blue transition-all space-y-2";
+        btn.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-navy-800 text-neon-blue flex items-center justify-center text-sm">
+              <i class="fa-solid ${card.icon}"></i>
+            </span>
+            <span class="fix-check-badge text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">선택</span>
+          </div>
+          <h5 class="text-sm font-bold text-white">${card.title}</h5>
+          <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed">${card.text}</p>
+        `;
+        btn.addEventListener("click", () => toggleFixCard(card.id, btn));
+        fixGrid.appendChild(btn);
+      });
+
+      const qaBox = document.getElementById("qa-group");
+      qaBox.innerHTML = "";
+      CONFIG.qaItems.forEach(q => {
+        const lbl = document.createElement("label");
+        lbl.className = "flex items-start gap-2.5 p-3 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer hover:border-slate-600";
+        lbl.innerHTML = `
+          <input type="checkbox" class="qa-check accent-lime-bright w-4 h-4 mt-0.5 flex-shrink-0">
+          <span class="text-slate-200 leading-relaxed">${q}</span>
+        `;
+        lbl.querySelector("input").addEventListener("change", updateQaScore);
+        qaBox.appendChild(lbl);
+      });
+    }
+
+    function toggleFixCard(id, btnEl) {
+      const exists = state.selectedFixes.includes(id);
+      if (exists) {
+        state.selectedFixes = state.selectedFixes.filter(x => x !== id);
+        btnEl.classList.remove("border-lime-bright", "bg-lime-bright/10");
+        btnEl.classList.add("border-slate-800", "bg-navy-900");
+        const badge = btnEl.querySelector(".fix-check-badge");
+        badge.textContent = "선택";
+        badge.className = "fix-check-badge text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400";
+      } else {
+        state.selectedFixes.push(id);
+        btnEl.classList.add("border-lime-bright", "bg-lime-bright/10");
+        btnEl.classList.remove("border-slate-800", "bg-navy-900");
+        const badge = btnEl.querySelector(".fix-check-badge");
+        badge.textContent = "적용됨";
+        badge.className = "fix-check-badge text-[10px] font-mono px-2 py-0.5 rounded bg-lime-bright text-navy-950 font-bold";
+      }
+      renderFixOutput();
+    }
+
+    function renderFixOutput() {
+      const box = document.getElementById("fix-output-box");
+      if (state.selectedFixes.length === 0) {
+        box.textContent = "위 수정 카드를 클릭하면 AI 채팅창에 바로 이어서 보낼 수 있는 수정 지시문이 여기에 조합됩니다.";
+        return;
+      }
+      const lines = state.selectedFixes.map((id, i) => {
+        const found = CONFIG.fixCards.find(c => c.id === id);
+        return `${i + 1}. ${found.text}`;
+      });
+      box.textContent = `${CONFIG.fixLeadIn}\n` + lines.join("\n");
+    }
+
+    function clearFixSelection() {
+      state.selectedFixes = [];
+      document.querySelectorAll(".fix-card").forEach(btn => {
+        btn.classList.remove("border-lime-bright", "bg-lime-bright/10");
+        btn.classList.add("border-slate-800", "bg-navy-900");
+        const badge = btn.querySelector(".fix-check-badge");
+        badge.textContent = "선택";
+        badge.className = "fix-check-badge text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400";
+      });
+      renderFixOutput();
+    }
+
+    function applyRandomPreset() {
+      const randomIdx = Math.floor(Math.random() * CONFIG.commands.length);
+      selectCommand(randomIdx, true);
+      showToast(`'${CONFIG.commands[randomIdx].label}' 추천 예시가 채워졌습니다.`);
+    }
+
+    function updateQaScore() {
+      const checkedCount = document.querySelectorAll(".qa-check:checked").length;
+      document.getElementById("check-score-badge").textContent = `${checkedCount} / 5`;
+      const banner = document.getElementById("qa-complete-banner");
+      if (checkedCount === 5) {
+        banner.classList.remove("hidden");
+        showToast("🎉 셀프 검수 5/5 완료! 완성도가 뛰어납니다!");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    // =========================================================
+    // COPY & ARCHIVE HISTORY
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function copyRawText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyTextById(elId, label) {
+      const text = document.getElementById(elId).textContent.trim();
+      copyRawText(text);
+      showToast(`${label}가 클립보드에 복사되었습니다.`);
+    }
+
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function copyAndSavePrompt(elId, typeLabel) {
+      const text = document.getElementById(elId).textContent.trim();
+      copyRawText(text);
+
+      const item = CONFIG.commands[state.selectedCmdIndex];
+      const now = new Date();
+      const timeStr = now.toISOString().slice(0, 10) + " " + now.toTimeString().slice(0, 5);
+      const record = {
+        id: Date.now(),
+        time: timeStr,
+        cmd: item.cmd,
+        styleLabel: item.label,
+        type: typeLabel,
+        ratio: state.ratio,
+        prompt: text
+      };
+
+      const list = getHistory();
+      list.unshift(record);
+      localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(list.slice(0, 30)));
+      renderHistory();
+      showToast(`${typeLabel} 복사 완료! (STEP 06 실습 기록에 저장됨)`);
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      document.getElementById("history-count").textContent = list.length;
+      const container = document.getElementById("history-list");
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 rounded-xl bg-navy-950/60 border border-dashed border-slate-800 text-center text-xs text-slate-500">
+            아직 저장된 실습 프롬프트가 없습니다.<br>
+            STEP 04에서 프롬프트를 복사하면 자동으로 기록됩니다.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = "";
+      list.forEach(rec => {
+        const div = document.createElement("div");
+        div.className = "p-3.5 rounded-xl bg-navy-950/90 border border-slate-800 space-y-2";
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-mono font-bold text-lime-bright bg-lime-bright/10 px-2 py-0.5 rounded">${escapeHtml(rec.cmd)}</span>
+              <span class="text-slate-300 font-semibold">${escapeHtml(rec.type)}</span>
+              <span class="text-slate-500 font-mono">${escapeHtml(rec.ratio)}</span>
+            </div>
+            <span class="text-slate-500 font-mono">${escapeHtml(rec.time)}</span>
+          </div>
+          <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">${escapeHtml(rec.prompt)}</p>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" class="hist-copy px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-gold-400 text-[11px] font-bold">다시 복사</button>
+            <button type="button" class="hist-del px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-[11px] font-bold">삭제</button>
+          </div>
+        `;
+        div.querySelector(".hist-copy").addEventListener("click", () => {
+          copyRawText(rec.prompt);
+          showToast("저장된 프롬프트를 다시 복사했습니다.");
+        });
+        div.querySelector(".hist-del").addEventListener("click", () => {
+          const updated = getHistory().filter(x => x.id !== rec.id);
+          localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(updated));
+          renderHistory();
+        });
+        container.appendChild(div);
+      });
+    }
+
+    function clearHistory() {
+      localStorage.removeItem(STORAGE_HISTORY_KEY);
+      renderHistory();
+      showToast("실습 기록이 초기화되었습니다.");
+    }
+
+    function downloadHistoryTxt() {
+      const list = getHistory();
+      const authCode = localStorage.getItem(STORAGE_AUTH_KEY) || "GUEST";
+      if (list.length === 0) {
+        showToast("먼저 STEP 04에서 프롬프트를 복사·저장해 주세요.");
+        return;
+      }
+      let content = `=====================================================\n`;
+      content += `2M 인재개발원 · 한국AI크리에이터진흥원 (KAICP)\n`;
+      content += `${CONFIG.trackShort}: ${CONFIG.studioTopic}\n`;
+      content += `인증번호: ${authCode} | 출력일: ${new Date().toLocaleString("ko-KR")}\n`;
+      content += `=====================================================\n\n`;
+
+      list.forEach((rec, i) => {
+        content += `[#${list.length - i}] ${rec.time} | ${rec.cmd} (${rec.styleLabel}) | ${rec.type} | 규격 ${rec.ratio}\n`;
+        content += `${rec.prompt}\n`;
+        content += `-----------------------------------------------------\n\n`;
+      });
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${CONFIG.downloadPrefix}_${authCode}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("실습 기록 파일(.TXT) 다운로드가 시작되었습니다.");
+    }
+
+    function resetAllPractice() {
+      selectCommand(0, true);
+      state.ratio = CONFIG.ratios[0].ratio;
+      state.opt1 = CONFIG.opt1[0].val;
+      state.opt1En = CONFIG.opt1[0].en;
+      state.opt2 = CONFIG.opt2[0].val;
+      state.opt2En = CONFIG.opt2[0].en;
+      state.opt3 = CONFIG.opt3[0].val;
+      state.opt3En = CONFIG.opt3[0].en;
+      document.querySelectorAll("#ratio-group .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll("#opt1-group .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll("#opt2-group .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll("#opt3-group .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll(".neg-check").forEach(cb => cb.checked = true);
+      document.querySelectorAll(".qa-check").forEach(cb => cb.checked = false);
+      updateQaScore();
+      clearFixSelection();
+      updateAllPrompts();
+      goToStep(1);
+      showToast("모든 실습 항목이 초기 상태로 리셋되었습니다.");
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden", "toast-show");
+      void toast.offsetWidth;
+      toast.classList.add("toast-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2600);
+    }
+
+    // Initialize Application
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCommandGrid();
+      initControls();
+      selectCommand(0, true);
+      renderHistory();
+      checkSavedAuth();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2MAI TRACK 02 | MAKE IT LUXURY. — 커머스 제품 사진 & 명품 연출 실습실</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome 6 Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Pretendard, Montserrat & JetBrains Mono Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Theme Extension (2MAI Series Design Tokens) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+            eng: ['Montserrat', 'sans-serif'],
+            mono: ['JetBrains Mono', 'D2Coding', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#060A13',
+              900: '#090E1A',
+              800: '#101829',
+              700: '#182238',
+            },
+            lime: {
+              acid: '#A3E635',
+              bright: '#B4F72E',
+            },
+            neon: {
+              blue: '#38BDF8',
+              cyan: '#0EA5E9',
+            },
+            gold: {
+              300: '#FCD34D',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            rose: {
+              500: '#F43F5E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Global Base Styling */
+    body {
+      background-color: #060A13;
+      color: #F1F5F9;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Panel with subtle warm gold/blue edge */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(16, 24, 41, 0.86), rgba(9, 14, 26, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.16);
+    }
+
+    /* Hero Banner Glow tuned for Track 02 Commerce & Luxury */
+    .hero-banner {
+      background: radial-gradient(circle at 82% 50%, rgba(251, 191, 36, 0.15) 0%, rgba(16, 24, 41, 0.88) 46%, rgba(9, 14, 26, 0.97) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+    }
+
+    /* macOS Style Studio Window */
+    .studio-window {
+      background: rgba(11, 17, 30, 0.95);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 32px rgba(251, 191, 36, 0.08);
+    }
+
+    /* Orbital Motion Graphic */
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spin-reverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulse-glow-lime {
+      0%, 100% { box-shadow: 0 0 14px rgba(180, 247, 46, 0.8), 0 0 28px rgba(180, 247, 46, 0.4); }
+      50% { box-shadow: 0 0 24px rgba(180, 247, 46, 1), 0 0 42px rgba(180, 247, 46, 0.65); }
+    }
+    .orbit-ring-1 {
+      animation: spin-slow 24s linear infinite;
+    }
+    .orbit-ring-2 {
+      animation: spin-reverse 18s linear infinite;
+    }
+    .orbit-dot-lime {
+      animation: pulse-glow-lime 2.6s ease-in-out infinite;
+    }
+
+    /* 6-Step Navigation Tab States */
+    .step-tab {
+      transition: all 0.22s ease;
+    }
+    .step-tab.active {
+      background-color: #B4F72E;
+      color: #060A13;
+      border-color: #B4F72E;
+      box-shadow: 0 0 26px rgba(180, 247, 46, 0.35);
+      transform: translateY(-2px);
+    }
+    .step-tab.active .step-num,
+    .step-tab.active .step-sub {
+      color: #1E293B;
+    }
+    .step-tab:not(.active) {
+      background-color: #0F172A;
+      color: #E2E8F0;
+      border-color: rgba(148, 163, 184, 0.16);
+    }
+    .step-tab:not(.active):hover {
+      border-color: rgba(251, 191, 36, 0.5);
+      background-color: #162036;
+    }
+
+    /* Command Selector Card States */
+    .cmd-card {
+      transition: all 0.18s ease;
+    }
+    .cmd-card.active {
+      background: linear-gradient(135deg, #D97706 0%, #B45309 60%, #7C3AED 100%);
+      border-color: #FCD34D;
+      color: #FFFFFF;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.4);
+    }
+    .cmd-card:not(.active) {
+      background-color: rgba(24, 34, 56, 0.72);
+      border-color: rgba(148, 163, 184, 0.18);
+      color: #CBD5E1;
+    }
+    .cmd-card:not(.active):hover {
+      border-color: #FBBF24;
+      background-color: rgba(30, 45, 72, 0.9);
+    }
+
+    /* Pill Toggle States */
+    .pill-btn.active {
+      background-color: rgba(180, 247, 46, 0.16);
+      border-color: #B4F72E;
+      color: #B4F72E;
+      font-weight: 700;
+    }
+    .pill-btn:not(.active) {
+      background-color: rgba(15, 23, 42, 0.85);
+      border-color: rgba(148, 163, 184, 0.22);
+      color: #CBD5E1;
+    }
+    .pill-btn:not(.active):hover {
+      border-color: #FBBF24;
+      color: #FFFFFF;
+    }
+
+    /* Example Chip Fill Button */
+    .chip-fill {
+      transition: all 0.16s ease;
+    }
+    .chip-fill:hover {
+      border-color: #FBBF24;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* Metallic Gold Series Corner Label (Track 1. ~ Track 15.) */
+    .gold-label-tag {
+      background: linear-gradient(135deg, #FEF08A 0%, #FBBF24 40%, #D97706 78%, #FDE047 100%);
+      color: #090E1A;
+      border-top: 1px solid rgba(254, 249, 195, 0.9);
+      border-bottom: 1px solid rgba(180, 83, 9, 0.65);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #060A13; }
+    ::-webkit-scrollbar-thumb { background: #26344F; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FBBF24; }
+
+    /* Toast Animation */
+    @keyframes slide-up {
+      from { transform: translate(-50%, 24px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-show {
+      animation: slide-up 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-lime-bright selection:text-navy-950">
+
+  <!-- =========================================================
+       AUTHENTICATION GATE OVERLAY
+  ========================================================== -->
+  <div id="auth-gate" class="fixed inset-0 z-50 bg-navy-950/95 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-panel rounded-3xl px-7 pt-10 pb-8 sm:px-9 sm:pt-11 sm:pb-9 shadow-2xl border border-gold-400/35 relative overflow-hidden">
+      <!-- Metallic Gold Series Corner Label -->
+      <div class="gold-label-tag absolute top-5 -right-9 w-36 py-1.5 text-center font-eng font-black text-xs tracking-wide rotate-45 z-20 select-none pointer-events-none">
+        Track 2.
+      </div>
+
+      <!-- Background Ambient Glow -->
+      <div class="absolute -top-20 -right-20 w-52 h-52 bg-gold-400/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-20 w-52 h-52 bg-lime-bright/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-800 border border-gold-400/35 text-[11px] font-mono font-bold text-gold-400 mb-4">
+          <span class="w-2 h-2 rounded-full bg-lime-bright animate-pulse"></span>
+          COMMERCE PRODUCT LAB
+        </div>
+
+        <h1 class="font-eng font-black text-3xl sm:text-4xl tracking-tight leading-snug text-white mb-3">
+          2MA<span class="text-lime-bright">I</span> STUDIO
+        </h1>
+
+        <!-- Highlighted Subject Title -->
+        <div class="mb-3.5">
+          <p class="inline-block px-4 py-2 rounded-xl bg-gold-400/10 border border-gold-400/45 text-base sm:text-lg font-black tracking-tight text-gold-300 leading-snug shadow-[0_0_22px_rgba(251,191,36,0.14)]">
+            커머스 제품 사진 & 명품 연출 실습실
+          </p>
+        </div>
+
+        <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed mb-6">
+          부여받으신 과정별 교육 인증번호를 입력해 입장하세요.<br>
+          <span class="text-slate-500">(개인정보는 별도로 수집하지 않습니다)</span>
+        </p>
+
+        <form id="auth-form" class="space-y-4 text-left">
+          <div>
+            <label for="auth-code-input" class="block text-xs font-bold text-slate-300 mb-1.5">
+              <i class="fa-solid fa-key text-gold-400 mr-1"></i> 부여받은 인증번호 입력
+            </label>
+            <input
+              type="text"
+              id="auth-code-input"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="부여받은 인증번호 입력"
+              class="w-full px-4 py-3.5 rounded-xl bg-navy-900 border border-slate-700 text-center font-mono text-base font-bold tracking-wider text-white uppercase focus:outline-none focus:ring-2 focus:ring-lime-bright focus:border-lime-bright placeholder:font-sans placeholder:font-medium placeholder:tracking-normal placeholder-slate-400 transition-all"
+              required
+            >
+            <p class="text-xs text-slate-400 mt-2.5 text-center">
+              ※ 교육 신청 후 부여받은 개인 인증번호를 입력해 주세요.
+            </p>
+            <p id="auth-error-msg" class="hidden mt-2 text-xs text-rose-500 text-center font-semibold">
+              <i class="fa-solid fa-circle-exclamation mr-1"></i> 올바른 인증번호가 아닙니다. 부여받은 번호를 다시 확인해 주세요.
+            </p>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl font-black text-sm text-navy-950 bg-lime-bright hover:bg-lime-acid shadow-lg shadow-lime-bright/25 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+            <i class="fa-solid fa-unlock-keyhole"></i>
+            <span>인증하고 실습실 입장하기</span>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-4 border-t border-slate-800/80 text-[11px] text-slate-500 flex items-center justify-between">
+          <span>2M 인재개발원 · 한국AI크리에이터진흥원</span>
+          <a href="tel:01024909610" class="text-gold-400 hover:underline font-mono">010-2490-9610</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN WORKSPACE CONTAINER
+  ========================================================== -->
+  <div id="main-app" class="hidden min-h-screen flex flex-col">
+
+    <!-- TOP HEADER & LEGEND BAR -->
+    <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-5">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-mono font-bold tracking-wider mb-2">
+            <span class="text-gold-400">2M AI COMMERCE STUDIO</span>
+            <span class="text-slate-600">/</span>
+            <span class="text-lime-bright">TRACK 02 · P.T.C.S.F.</span>
+          </div>
+          <h1 class="font-eng font-black text-4xl sm:text-5xl tracking-tight text-white leading-[1.18]">
+            MAKE IT <span class="text-lime-bright">LUXURY.</span>
+          </h1>
+          <p class="text-sm text-slate-300 mt-3 leading-relaxed max-w-2xl">
+            전문 스튜디오 렌탈 없이 <strong class="text-white">10대 커머스 명령어</strong>와 <strong class="text-white">P.T.C.S.F. 공식</strong>으로 AI에게 촬영을 지시하고, 명품 브랜드급 상품 화보를 완성하는 6단계 실습실입니다.
+          </p>
+        </div>
+
+        <!-- Color Legend & Global Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-3 px-3.5 py-2 rounded-xl bg-navy-800/90 border border-slate-800 text-xs font-semibold text-slate-300">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-lime-bright"></span>먼저 누르기</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-neon-blue"></span>보조·이동</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>저장·복사</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>삭제·초기화</span>
+          </div>
+          <button type="button" onclick="resetAllPractice()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/35 text-xs font-bold transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>전체 초기화</span>
+          </button>
+          <button type="button" onclick="logoutAuth()" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-400 hover:text-white border border-slate-700 text-xs font-semibold transition-all" title="인증번호 변경/로그아웃">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- HERO GLASS BANNER WITH ORBITAL 2MAI GRAPHIC -->
+      <div class="hero-banner rounded-3xl mt-6 p-6 sm:p-10 relative overflow-hidden">
+        <!-- Metallic Gold Series Corner Label -->
+        <div class="gold-label-tag absolute top-5 -right-9 sm:top-6 sm:-right-10 w-36 sm:w-40 py-1.5 text-center font-eng font-black text-xs sm:text-[13px] tracking-wide rotate-45 z-20 select-none pointer-events-none">
+          Track 2.
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 relative z-10">
+            <span class="inline-block font-mono text-xs font-bold tracking-widest text-neon-blue uppercase mb-3">
+              2MAI · LUXURY PRODUCT PHOTOGRAPHY PRACTICE
+            </span>
+            <!-- Emphasized Studio Topic Badge (Distinct Gold Color & Size) -->
+            <div class="mb-4">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-gold-400/10 border border-gold-400/45 text-sm sm:text-base font-extrabold text-gold-300 shadow-[0_0_20px_rgba(251,191,36,0.12)]">
+                <i class="fa-solid fa-gem text-xs"></i>
+                <span>커머스 제품 사진 & 명품 연출 실습실</span>
+              </span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.4] sm:leading-[1.36] tracking-tight mb-5 break-keep">
+              제품의 격을 높이고,<br>
+              AI로 <span class="text-lime-bright">연출하다.</span>
+            </h2>
+            <p class="text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-xl break-keep">
+              고가의 촬영 대관이나 조명 세팅이 없어도 괜찮습니다. <strong class="text-white">목적별 커머스 명령어</strong>로 콘셉트를 고르고,
+              <strong class="text-white">P.T.C.S.F.</strong>로 받침대·질감·빛을 설계해 클릭을 부르는 상품 대표컷을 완성해 보세요.
+            </p>
+          </div>
+
+          <!-- Animated Orbital 2MAI Emblem -->
+          <div class="lg:col-span-5 flex items-center justify-center py-2">
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center select-none">
+              <!-- Outer Orbit -->
+              <div class="orbit-ring-1 absolute inset-0 rounded-full border border-gold-400/30">
+                <span class="absolute top-1/2 -left-1.5 w-2.5 h-2.5 rounded-full bg-gold-400 shadow-[0_0_12px_#FBBF24]"></span>
+              </div>
+              <!-- Middle Orbit -->
+              <div class="orbit-ring-2 absolute inset-5 rounded-full border border-neon-blue/35">
+                <span class="orbit-dot-lime absolute top-1/2 -right-2 w-4 h-4 rounded-full bg-lime-bright"></span>
+              </div>
+              <!-- Inner Dashed Ring -->
+              <div class="absolute inset-11 rounded-full border border-dashed border-gold-400/35"></div>
+              <!-- Core Text -->
+              <div class="text-center relative z-10">
+                <div class="font-eng font-black text-4xl sm:text-5xl tracking-tight text-white leading-none">
+                  2MA<span class="text-lime-bright">I</span>
+                </div>
+                <div class="font-mono text-[11px] font-bold text-gold-400 tracking-widest mt-2">
+                  TRACK 02 · COMMERCE
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-STEP NAVIGATION BAR -->
+      <nav aria-label="6단계 실습 내비게이션" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mt-5">
+        <button type="button" onclick="goToStep(1)" data-step="1" class="step-tab active rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-80">STEP 01</span>
+          <span class="block text-sm sm:text-base font-black mt-1 leading-snug">촬영·명령어</span>
+          <span class="step-sub block text-xs opacity-80 mt-0.5">10대 커머스 컷</span>
+        </button>
+        <button type="button" onclick="goToStep(2)" data-step="2" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 02</span>
+          <span class="block text-sm sm:text-base font-black mt-1 leading-snug">P.T.C.S.F. 주문</span>
+          <span class="step-sub block text-xs opacity-70 mt-0.5">상품 연출서</span>
+        </button>
+        <button type="button" onclick="goToStep(3)" data-step="3" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 03</span>
+          <span class="block text-sm sm:text-base font-black mt-1 leading-snug">스튜디오 세팅</span>
+          <span class="step-sub block text-xs opacity-70 mt-0.5">조명·무대·화각</span>
+        </button>
+        <button type="button" onclick="goToStep(4)" data-step="4" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 04</span>
+          <span class="block text-sm sm:text-base font-black mt-1 leading-snug">프롬프트 생성</span>
+          <span class="step-sub block text-xs opacity-70 mt-0.5">3종 자동 복사</span>
+        </button>
+        <button type="button" onclick="goToStep(5)" data-step="5" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 05</span>
+          <span class="block text-sm sm:text-base font-black mt-1 leading-snug">만들고 고치기</span>
+          <span class="step-sub block text-xs opacity-70 mt-0.5">실전 FIX 튜닝</span>
+        </button>
+        <button type="button" onclick="goToStep(6)" data-step="6" class="step-tab rounded-2xl border p-3.5 text-center">
+          <span class="step-num block font-mono text-[11px] font-bold opacity-70">STEP 06</span>
+          <span class="block text-sm sm:text-base font-black mt-1 leading-snug">완성·기록</span>
+          <span class="step-sub block text-xs opacity-70 mt-0.5">검수·아카이브</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         MAIN STEP WORKSPACE SECTIONS
+    ========================================================== -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+
+      <!-- =======================================================
+           STEP 01: 10대 커머스 제품촬영 명령어 스튜디오
+      ======================================================== -->
+      <section id="step-1" class="step-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-gold-400 uppercase tracking-wider">STEP 01 / COMMERCE SHOT GALLERY</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white mt-1.5 leading-[1.35]">10대 커머스 촬영 명령어 고르기</h3>
+            <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+              원하는 촬영 콘셉트 명령어를 누르면 <strong class="text-slate-200">STEP 02~04에 상품 연출 예시가 자동 세팅</strong>됩니다.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 border border-slate-700 text-xs">
+            <span class="text-slate-400">현재 선택:</span>
+            <span id="current-cmd-badge" class="font-bold text-lime-bright font-mono">스튜디오 대표 상품컷 (/productshot)</span>
+          </div>
+        </div>
+
+        <!-- macOS-Style Studio App Window -->
+        <div class="studio-window rounded-3xl p-5 sm:p-7">
+          <!-- Window Top Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-800">
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-gold-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              </div>
+              <span class="font-mono text-xs sm:text-sm font-bold text-slate-200 tracking-wide">2M_AI_TRACK02_COMMERCE_STUDIO.APP</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-400 hidden sm:inline">인증코드 상태:</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/45 text-gold-400 text-xs font-bold font-mono">
+                <i class="fa-solid fa-key text-[11px]"></i>
+                <span>인증코드 활성화 (<span id="header-auth-code">인증완료</span>)</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Split Studio Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-start">
+            <!-- Left: 10 Commands Grid -->
+            <div class="lg:col-span-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                  <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i>
+                  <span>목적별 촬영 명령어 선택 (클릭 시 자동 조합)</span>
+                </h4>
+                <span class="text-[11px] font-mono text-slate-400">10 CORE COMMANDS</span>
+              </div>
+
+              <div id="command-grid" class="grid grid-cols-2 gap-2.5">
+                <!-- Populated by JavaScript -->
+              </div>
+
+              <p class="text-xs text-slate-400 pt-1">
+                * 명령어를 선택한 뒤 <strong class="text-lime-bright">STEP 02</strong>에서 실제 판매할 상품명과 브랜드 무드로 자유롭게 변경하세요.
+              </p>
+            </div>
+
+            <!-- Right: Auto-Built Prompt Terminal & Concept Preview Card -->
+            <div class="lg:col-span-6 space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-code text-neon-blue"></i>
+                    <span>실습앱 자동 빌드 프롬프트 결과창</span>
+                  </span>
+                  <button type="button" onclick="copyTextById('step1-live-prompt', '명령어 프롬프트')" class="text-xs font-bold text-gold-400 hover:text-amber-300 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gold-400/10 border border-gold-400/30 transition-all">
+                    <i class="fa-regular fa-copy"></i> 복사하기
+                  </button>
+                </div>
+
+                <div id="step1-live-prompt" class="p-4 sm:p-5 rounded-2xl bg-navy-950 border border-slate-800 font-mono text-xs sm:text-sm text-emerald-400 leading-relaxed min-h-[135px] select-all break-words">
+                  <!-- Auto-populated -->
+                </div>
+              </div>
+
+              <!-- Concept Info Card -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-navy-950/80 border border-slate-800 flex items-center gap-4">
+                <div id="preview-icon-box" class="w-16 h-20 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-500 to-orange-600 flex-shrink-0 flex items-center justify-center text-white text-2xl shadow-lg">
+                  <i class="fa-solid fa-camera"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-[11px] font-bold bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded border border-gold-500/35">실시간 연출</span>
+                    <span class="text-xs text-slate-400">스튜디오 비용 0원</span>
+                  </div>
+                  <h5 id="preview-title" class="text-base font-bold text-white truncate leading-snug">스튜디오 대표 상품컷</h5>
+                  <p id="preview-desc" class="text-xs sm:text-[13px] text-slate-400 mt-1 leading-relaxed">
+                    스마트스토어·쿠팡 썸네일과 브랜드 몰 첫 화면에 바로 쓸 수 있는 깔끔하고 고급스러운 대표컷입니다.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Quick Navigation Buttons -->
+              <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button type="button" onclick="goToStep(2)" class="flex-1 py-3.5 px-5 rounded-xl font-black text-sm text-navy-950 bg-lime-bright hover:bg-lime-acid transition-all flex items-center justify-center gap-2 shadow-lg shadow-lime-bright/20">
+                  <span>STEP 02. P.T.C.S.F. 상품 주문서 작성</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button type="button" onclick="goToStep(4)" class="py-3.5 px-4 rounded-xl font-bold text-xs text-neon-blue bg-neon-blue/10 hover:bg-neon-blue/20 border border-neon-blue/30 transition-all flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-bolt"></i>
+                  <span>바로 생성결과 보기</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 02: P.T.C.S.F. 상품 연출 주문서 (항목별 6개 예시 칩 & 확대 폰트)
+      ======================================================== -->
+      <section id="step-2" class="step-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-gold-400 uppercase tracking-wider">STEP 02 / P.T.C.S.F. PRODUCT ORDER</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white mt-1.5 leading-[1.35]">P.T.C.S.F. 상품 연출 주문서 작성</h3>
+            <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+              아래 6가지 추천 예시 칩을 클릭하거나 판매할 상품 정보를 직접 입력하세요. 입력 즉시 프롬프트가 완성됩니다.
+            </p>
+          </div>
+          <button type="button" onclick="applyRandomPreset()" class="px-4 py-2.5 rounded-xl bg-gold-400/15 hover:bg-gold-400/25 text-gold-300 border border-gold-400/40 text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 self-start sm:self-auto">
+            <i class="fa-solid fa-shuffle"></i>
+            <span>추천 예시 자동 채우기</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- P: Persona (6 Examples) -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3.5 border-l-4 border-l-lime-bright">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="input-persona" class="flex items-center gap-2.5 leading-snug">
+                <span class="w-8 h-8 rounded-lg bg-lime-bright text-navy-950 font-mono font-black flex items-center justify-center text-sm shadow-[0_0_14px_rgba(180,247,46,0.4)] shrink-0">P</span>
+                <span class="text-base sm:text-lg font-black text-lime-bright tracking-tight">Persona <span class="text-sm sm:text-[15px] font-bold text-lime-bright/85">(촬영 디렉터 역할)</span></span>
+              </label>
+              <span class="text-xs text-slate-400 shrink-0">어떤 전문가가 찍을까요?</span>
+            </div>
+            <input type="text" id="input-persona" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm sm:text-[15px] text-white focus:outline-none focus:border-lime-bright" placeholder="예: 명품 화장품 광고 촬영감독">
+            <div class="flex flex-wrap gap-2" data-target="input-persona">
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">명품 화장품 광고 촬영감독</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">글로벌 커머스 제품 사진작가</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">하이엔드 주얼리 스튜디오 디렉터</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">푸드·음료 스타일링 포토그래퍼</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">테크·가전 3D 렌더링 아티스트</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">미니멀 라이프스타일 에디토리얼 작가</button>
+            </div>
+          </div>
+
+          <!-- T: Task / Product Subject (6 Examples) -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3.5 border-l-4 border-l-neon-blue">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="input-subject" class="flex items-center gap-2.5 leading-snug">
+                <span class="w-8 h-8 rounded-lg bg-neon-blue text-navy-950 font-mono font-black flex items-center justify-center text-sm shadow-[0_0_14px_rgba(56,189,248,0.4)] shrink-0">T</span>
+                <span class="text-base sm:text-lg font-black text-neon-blue tracking-tight">Task / Product <span class="text-sm sm:text-[15px] font-bold text-sky-200">(핵심 판매 상품)</span></span>
+              </label>
+              <span class="text-xs text-slate-400 shrink-0">어떤 제품을 촬영할까요?</span>
+            </div>
+            <input type="text" id="input-subject" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm sm:text-[15px] text-white focus:outline-none focus:border-neon-blue" placeholder="예: 앰버 유리병 고급 비타민 앰플 세럼">
+            <div class="flex flex-wrap gap-2" data-target="input-subject">
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">앰버 유리병 고급 비타민 앰플 세럼</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">매트 블랙 진공 스테인리스 텀블러</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">원목 받침대 위 콜드브루 커피 유리병</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">은은하게 빛나는 골드 진주 드롭 귀걸이</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">미니멀 화이트 무선 노이즈캔슬링 헤드셋</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">천연 식물성 시어버터 핸드크림 튜브</button>
+            </div>
+          </div>
+
+          <!-- C: Context / Stage & Mood (6 Examples) -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3.5 border-l-4 border-l-gold-400">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="input-context" class="flex items-center gap-2.5 leading-snug">
+                <span class="w-8 h-8 rounded-lg bg-gold-400 text-navy-950 font-mono font-black flex items-center justify-center text-sm shadow-[0_0_14px_rgba(251,191,36,0.4)] shrink-0">C</span>
+                <span class="text-base sm:text-lg font-black text-gold-400 tracking-tight">Context <span class="text-sm sm:text-[15px] font-bold text-gold-300/90">(무대·배경·감성)</span></span>
+              </label>
+              <span class="text-xs text-slate-400 shrink-0">어떤 분위기의 무대인가요?</span>
+            </div>
+            <input type="text" id="input-context" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm sm:text-[15px] text-white focus:outline-none focus:border-gold-400" placeholder="예: 다크 슬레이트 스톤과 은은한 물결 반사, 명품 무드">
+            <div class="flex flex-wrap gap-2" data-target="input-context">
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">다크 슬레이트 스톤과 물결 반사, 고급스러운 무드</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">따뜻한 트래버틴 대리석과 아침 햇살 그림자</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">얼음과 역동적인 물방울 스플래시, 청량한 에너지</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">고운 모래와 유칼립투스 잎이 놓인 자연주의 무드</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">딥네이비 벨벳 배경과 미세한 골드 림라이트 화보</button>
+              <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">깔끔한 파스텔 스튜디오 배경, 미니멀 상세페이지</button>
+            </div>
+          </div>
+
+          <!-- S & F: Surface Texture Detail (6 Examples) & Commerce Ratio -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4 border-l-4 border-l-violet-400">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="input-style-extra" class="flex items-center gap-2.5 leading-snug">
+                  <span class="w-8 h-8 rounded-lg bg-violet-400 text-navy-950 font-mono font-black flex items-center justify-center text-sm shadow-[0_0_14px_rgba(167,139,250,0.4)] shrink-0">S</span>
+                  <span class="text-base sm:text-lg font-black text-violet-300 tracking-tight">Style <span class="text-sm sm:text-[15px] font-bold text-violet-200">(표면 질감·디테일 보강)</span></span>
+                </label>
+                <span id="step2-cmd-tag" class="text-xs font-mono text-lime-bright bg-lime-bright/10 px-2.5 py-0.5 rounded shrink-0">/productshot 연동됨</span>
+              </div>
+              <input type="text" id="input-style-extra" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-sm sm:text-[15px] text-white focus:outline-none focus:border-violet-400" placeholder="예: 맺힌 이슬 물방울, 유리 굴절광, 8K 커머스 실사">
+              <div class="flex flex-wrap gap-2" data-target="input-style-extra">
+                <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">맺힌 이슬 물방울, 유리 굴절광, 8K 커머스 실사</button>
+                <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">부드러운 무광 매트 텍스처, 섬세한 금속 브러시 질감</button>
+                <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">정교한 라벨 디테일, 부드러운 바닥 접촉 그림자</button>
+                <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">천연 대리석 결, 투명 아크릴 빛 투과 에디토리얼</button>
+                <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">미세한 골드 하이라이트, 명품 암실 키라이트 연출</button>
+                <button type="button" class="chip-fill px-3.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-[13px] sm:text-sm font-medium text-slate-200 border border-slate-700">신선한 원료 질감, 과장 없는 실제 촬영 톤앤매너</button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-3 border-t border-slate-800/80">
+              <label class="flex items-center gap-2.5 leading-snug">
+                <span class="w-8 h-8 rounded-lg bg-emerald-400 text-navy-950 font-mono font-black flex items-center justify-center text-sm shadow-[0_0_14px_rgba(52,211,153,0.4)] shrink-0">F</span>
+                <span class="text-base sm:text-lg font-black text-emerald-400 tracking-tight">Format <span class="text-sm sm:text-[15px] font-bold text-emerald-200">(커머스 활용 비율)</span></span>
+              </label>
+              <div id="ratio-group" class="grid grid-cols-5 gap-2">
+                <button type="button" data-ratio="1:1" class="pill-btn active py-2.5 rounded-xl border text-xs sm:text-sm font-mono">1:1<span class="block text-[11px] font-sans opacity-75">대표컷</span></button>
+                <button type="button" data-ratio="3:4" class="pill-btn py-2.5 rounded-xl border text-xs sm:text-sm font-mono">3:4<span class="block text-[11px] font-sans opacity-75">상세컷</span></button>
+                <button type="button" data-ratio="4:5" class="pill-btn py-2.5 rounded-xl border text-xs sm:text-sm font-mono">4:5<span class="block text-[11px] font-sans opacity-75">인스타</span></button>
+                <button type="button" data-ratio="9:16" class="pill-btn py-2.5 rounded-xl border text-xs sm:text-sm font-mono">9:16<span class="block text-[11px] font-sans opacity-75">릴스</span></button>
+                <button type="button" data-ratio="16:9" class="pill-btn py-2.5 rounded-xl border text-xs sm:text-sm font-mono">16:9<span class="block text-[11px] font-sans opacity-75">배너</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Navigation Footer -->
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(1)" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> 이전: 촬영·명령어
+          </button>
+          <button type="button" onclick="goToStep(3)" class="px-6 py-3 rounded-xl bg-lime-bright hover:bg-lime-acid text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg shadow-lime-bright/20">
+            다음: 스튜디오 세팅 <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 03: 스튜디오 세팅 (조명·받침대/소품·카메라/화각·품질 보호)
+      ======================================================== -->
+      <section id="step-3" class="step-panel hidden space-y-6">
+        <div class="pt-2">
+          <span class="font-mono text-xs font-bold text-gold-400 uppercase tracking-wider">STEP 03 / STUDIO SET & LIGHTING</span>
+          <h3 class="text-2xl sm:text-3xl font-black text-white mt-1.5 leading-[1.35]">조명 · 받침대 무대 · 촬영 화각 세팅</h3>
+          <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+            같은 상품이라도 조명과 포디움(받침대)만 바꾸면 백화점 화보급으로 격이 달라집니다. 옵션을 클릭하세요.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Studio Lighting -->
+          <div class="glass-panel rounded-2xl p-5 space-y-3">
+            <h4 class="text-base font-black text-white flex items-center gap-2 leading-snug">
+              <i class="fa-solid fa-sun text-gold-400"></i> 스튜디오 조명 (Lighting)
+            </h4>
+            <div id="lighting-group" class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-val="부드러운 소프트박스 확산 조명" data-en="soft diffused studio softbox lighting" class="pill-btn active p-3 rounded-xl border text-[13px] text-left">소프트박스 확산</button>
+              <button type="button" data-val="극적인 스포트라이트 키라이트" data-en="dramatic spotlight with crisp shadows" class="pill-btn p-3 rounded-xl border text-[13px] text-left">스포트라이트</button>
+              <button type="button" data-val="유리 굴절 역광·백라이트" data-en="backlit glass refraction glow lighting" class="pill-btn p-3 rounded-xl border text-[13px] text-left">유리 굴절 역광</button>
+              <button type="button" data-val="아침 창가 나뭇잎 그림자광" data-en="morning sunlight dappled leaf shadows" class="pill-btn p-3 rounded-xl border text-[13px] text-left">나뭇잎 그림자광</button>
+              <button type="button" data-val="럭셔리 골드 림라이트" data-en="luxury golden rim accent lighting" class="pill-btn p-3 rounded-xl border text-[13px] text-left">골드 림라이트</button>
+              <button type="button" data-val="깔끔한 하이키 화이트 광" data-en="bright high-key commercial white lighting" class="pill-btn p-3 rounded-xl border text-[13px] text-left">하이키 화이트</button>
+            </div>
+          </div>
+
+          <!-- Podium / Props / Stage -->
+          <div class="glass-panel rounded-2xl p-5 space-y-3">
+            <h4 class="text-base font-black text-white flex items-center gap-2 leading-snug">
+              <i class="fa-solid fa-layer-group text-lime-bright"></i> 받침대·오브제 (Stage & Props)
+            </h4>
+            <div id="props-group" class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-val="화이트 대리석 원형 포디움" data-en="white marble cylindrical podium" class="pill-btn active p-3 rounded-xl border text-[13px] text-left">화이트 대리석</button>
+              <button type="button" data-val="다크 스톤과 잔잔한 수면 반사" data-en="dark slate stone with water ripple reflection" class="pill-btn p-3 rounded-xl border text-[13px] text-left">다크 스톤·수면</button>
+              <button type="button" data-val="베이지 트래버틴 자연석 블록" data-en="beige travertine stone block and minimal props" class="pill-btn p-3 rounded-xl border text-[13px] text-left">트래버틴 자연석</button>
+              <button type="button" data-val="투명 아크릴 큐브와 빛 프리즘" data-en="clear acrylic geometric cube with light prism" class="pill-btn p-3 rounded-xl border text-[13px] text-left">아크릴·프리즘</button>
+              <button type="button" data-val="내추럴 우드 트레이와 린넨 천" data-en="warm natural wood tray and draped linen fabric" class="pill-btn p-3 rounded-xl border text-[13px] text-left">우드·린넨 원단</button>
+              <button type="button" data-val="군더더기 없는 무배경 클린 무대" data-en="seamless clean minimalist studio backdrop" class="pill-btn p-3 rounded-xl border text-[13px] text-left">무배경 클린무대</button>
+            </div>
+          </div>
+
+          <!-- Camera Angle & Lens -->
+          <div class="glass-panel rounded-2xl p-5 space-y-3">
+            <h4 class="text-base font-black text-white flex items-center gap-2 leading-snug">
+              <i class="fa-solid fa-camera text-neon-blue"></i> 촬영 화각·렌즈 (Camera)
+            </h4>
+            <div id="camera-group" class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-val="정면 아이레벨 히어로 샷" data-en="eye-level front hero product shot" class="pill-btn active p-3 rounded-xl border text-[13px] text-left">정면 히어로 샷</button>
+              <button type="button" data-val="45도 입체 쿼터뷰 샷" data-en="45-degree dynamic three-quarter product angle" class="pill-btn p-3 rounded-xl border text-[13px] text-left">45도 쿼터뷰</button>
+              <button type="button" data-val="매크로 초근접 질감 디테일" data-en="extreme macro close-up texture detail lens" class="pill-btn p-3 rounded-xl border text-[13px] text-left">매크로 초근접</button>
+              <button type="button" data-val="90도 탑뷰 플랫레이" data-en="90-degree overhead flat-lay knolling view" class="pill-btn p-3 rounded-xl border text-[13px] text-left">탑뷰 플랫레이</button>
+              <button type="button" data-val="로우앵글 웅장한 광고 구도" data-en="dramatic low-angle heroic commercial perspective" class="pill-btn p-3 rounded-xl border text-[13px] text-left">로우앵글 광고컷</button>
+              <button type="button" data-val="85mm 배경 아웃포커싱" data-en="85mm lens shallow depth of field creamy bokeh" class="pill-btn p-3 rounded-xl border text-[13px] text-left">85mm 아웃포커싱</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commerce Quality & Brand Protection Constraints -->
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h4 class="text-base font-black text-white flex items-center gap-2 leading-snug">
+              <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+              <span>커머스 상품 보호 & 합성 티 방지 제약 (체크 시 자동 반영)</span>
+            </h4>
+            <span class="text-xs text-slate-400">실제 판매 상품의 신뢰도를 지키는 필수 규칙입니다.</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[13px]">
+            <label class="flex items-center gap-2.5 p-3.5 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer hover:border-slate-600">
+              <input type="checkbox" class="neg-check accent-lime-bright w-4 h-4" value="원본 제품의 형태·비율·색상 변형 금지" data-en="preserve original product shape, proportions, and colors" checked>
+              <span class="text-slate-200">원본 제품 형태·비율 고정</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3.5 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer hover:border-slate-600">
+              <input type="checkbox" class="neg-check accent-lime-bright w-4 h-4" value="깨진 글자나 임의 가짜 성분표·로고 삽입 금지" data-en="no garbled text, no fake logos, no random watermark" checked>
+              <span class="text-slate-200">깨진 글자·가짜 로고 금지</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3.5 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer hover:border-slate-600">
+              <input type="checkbox" class="neg-check accent-lime-bright w-4 h-4" value="소품이 상품을 가리지 않도록 배너 카피용 여백 확보" data-en="props never block product, clean negative space for copy" checked>
+              <span class="text-slate-200">상품 가림 방지·여백 확보</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3.5 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer hover:border-slate-600">
+              <input type="checkbox" class="neg-check accent-lime-bright w-4 h-4" value="인위적 플라스틱 광택 배제 및 자연스러운 바닥 접촉 그림자" data-en="realistic contact shadows, no artificial plastic glare" checked>
+              <span class="text-slate-200">합성 티 제거·접촉 그림자</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(2)" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> 이전: P.T.C.S.F. 주문
+          </button>
+          <button type="button" onclick="goToStep(4)" class="px-6 py-3 rounded-xl bg-lime-bright hover:bg-lime-acid text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg shadow-lime-bright/20">
+            다음: 3종 프롬프트 생성 <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 04: 3종 맞춤 프롬프트 자동 생성 & AI 툴 바로가기
+      ======================================================== -->
+      <section id="step-4" class="step-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-gold-400 uppercase tracking-wider">STEP 04 / AUTO PROMPT BUILDER</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white mt-1.5 leading-[1.35]">3종 맞춤 상품촬영 프롬프트 자동 완성</h3>
+            <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+              실제 상품 사진을 AI 채팅창에 먼저 첨부한 뒤 아래 프롬프트를 붙여넣으면 더욱 정확한 광고컷이 완성됩니다.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-neon-blue/15 hover:bg-neon-blue/25 text-neon-blue border border-neon-blue/40 text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-sparkles"></i> Gemini 열기
+            </a>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-robot"></i> ChatGPT 열기
+            </a>
+            <a href="https://labs.google/fx/tools/image-fx" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/40 text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-image"></i> ImageFX 열기
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Output 1: Korean P.T.C.S.F. -->
+          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4 border-t-4 border-t-lime-bright">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black text-lime-bright font-mono">TYPE 01 · KOREAN</span>
+                <span class="text-[11px] bg-lime-bright/10 text-lime-bright px-2 py-0.5 rounded">Gemini · Imagen 추천</span>
+              </div>
+              <h4 class="text-base font-bold text-white mb-3 leading-snug">한국어 커머스 촬영 주문서</h4>
+              <pre id="out-korean" class="whitespace-pre-wrap font-sans text-[13px] sm:text-sm text-slate-200 bg-navy-950 p-4 rounded-xl border border-slate-800 leading-relaxed min-h-[215px] select-all"></pre>
+            </div>
+            <button type="button" onclick="copyAndSavePrompt('out-korean', '한국어 촬영 주문서')" class="w-full py-3 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+              <i class="fa-regular fa-copy"></i> 복사 + 실습 기록 저장
+            </button>
+          </div>
+
+          <!-- Output 2: Slash Command Standard -->
+          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4 border-t-4 border-t-gold-400">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black text-gold-400 font-mono">TYPE 02 · COMMAND</span>
+                <span class="text-[11px] bg-gold-400/10 text-gold-300 px-2 py-0.5 rounded">2MAI 표준 문법</span>
+              </div>
+              <h4 class="text-base font-bold text-white mb-3 leading-snug">슬래시 명령어 요약본</h4>
+              <pre id="out-command" class="whitespace-pre-wrap font-mono text-xs sm:text-[13px] text-emerald-400 bg-navy-950 p-4 rounded-xl border border-slate-800 leading-relaxed min-h-[215px] select-all"></pre>
+            </div>
+            <button type="button" onclick="copyAndSavePrompt('out-command', '슬래시 명령어 요약본')" class="w-full py-3 rounded-xl bg-gold-400/20 hover:bg-gold-400/30 text-gold-300 border border-gold-400/40 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+              <i class="fa-regular fa-copy"></i> 명령어 복사하기
+            </button>
+          </div>
+
+          <!-- Output 3: English Global Prompt -->
+          <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4 border-t-4 border-t-violet-400">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black text-violet-300 font-mono">TYPE 03 · ENGLISH</span>
+                <span class="text-[11px] bg-violet-500/15 text-violet-300 px-2 py-0.5 rounded">Midjourney · 글로벌 툴</span>
+              </div>
+              <h4 class="text-base font-bold text-white mb-3 leading-snug">영문 글로벌 광고컷 프롬프트</h4>
+              <pre id="out-english" class="whitespace-pre-wrap font-mono text-xs sm:text-[13px] text-slate-200 bg-navy-950 p-4 rounded-xl border border-slate-800 leading-relaxed min-h-[215px] select-all"></pre>
+            </div>
+            <button type="button" onclick="copyAndSavePrompt('out-english', '영문 광고컷 프롬프트')" class="w-full py-3 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/40 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+              <i class="fa-regular fa-copy"></i> 영문 프롬프트 복사
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(3)" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> 이전: 스튜디오 세팅
+          </button>
+          <button type="button" onclick="goToStep(5)" class="px-6 py-3 rounded-xl bg-lime-bright hover:bg-lime-acid text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg shadow-lime-bright/20">
+            다음: 만들고 고치기(FIX) <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 05: 만들고 고치기 (실전 커머스 FIX 튜닝 랩)
+      ======================================================== -->
+      <section id="step-5" class="step-panel hidden space-y-6">
+        <div class="pt-2">
+          <span class="font-mono text-xs font-bold text-gold-400 uppercase tracking-wider">STEP 05 / ITERATIVE FIX TUNING</span>
+          <h3 class="text-2xl sm:text-3xl font-black text-white mt-1.5 leading-[1.35]">결과물이 아쉬울 때 쓰는 실전 보정(FIX) 카드</h3>
+          <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+            제품 사진은 반사광·그림자·라벨만 한 번 더 다듬어도 실제 스튜디오 컷처럼 완성됩니다. 필요한 카드를 조합하세요.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="fix-card-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Combined Fix Output -->
+        <div class="glass-panel rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-base font-black text-white flex items-center gap-2 leading-snug">
+              <i class="fa-solid fa-wrench text-lime-bright"></i>
+              <span>조합된 추가 수정(FIX) 요청문</span>
+            </h4>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="clearFixSelection()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30 text-xs font-bold">비우기</button>
+              <button type="button" onclick="copyTextById('fix-output-box', '수정(FIX) 요청문')" class="px-3.5 py-1.5 rounded-lg bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-black flex items-center gap-1.5">
+                <i class="fa-regular fa-copy"></i> 수정문 복사
+              </button>
+            </div>
+          </div>
+          <div id="fix-output-box" class="p-4 rounded-xl bg-navy-950 border border-slate-800 text-[13px] sm:text-sm text-slate-200 leading-relaxed min-h-[84px]">
+            위 수정 카드를 클릭하면 AI 채팅창에 바로 이어서 보낼 수 있는 수정 지시문이 여기에 조합됩니다.
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="goToStep(4)" class="px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> 이전: 프롬프트 생성
+          </button>
+          <button type="button" onclick="goToStep(6)" class="px-6 py-3 rounded-xl bg-lime-bright hover:bg-lime-acid text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg shadow-lime-bright/20">
+            다음: 완성·기록 확인 <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           STEP 06: 완성·기록 (커머스 검수 & 실습 아카이브)
+      ======================================================== -->
+      <section id="step-6" class="step-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-gold-400 uppercase tracking-wider">STEP 06 / COMPLETE & ARCHIVE</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white mt-1.5 leading-[1.35]">상품 화보 셀프 검수 & 내 실습 아카이브</h3>
+            <p class="text-sm text-slate-400 mt-1.5 leading-relaxed">
+              완성한 상품 촬영 프롬프트를 관리하고 텍스트 파일(.txt)로 내려받아 브랜드 매뉴얼로 보관하세요.
+            </p>
+          </div>
+          <button type="button" onclick="downloadHistoryTxt()" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs sm:text-sm font-black flex items-center gap-2 self-start sm:self-auto shadow-lg shadow-gold-400/20">
+            <i class="fa-solid fa-download"></i> 내 실습 기록 (.TXT) 다운로드
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Commerce QA Checklist -->
+          <div class="lg:col-span-5 glass-panel rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="text-base font-black text-white flex items-center gap-2 leading-snug">
+                <i class="fa-solid fa-list-check text-lime-bright"></i> 상품컷 셀프 검수 (5항목)
+              </h4>
+              <span id="check-score-badge" class="font-mono text-xs font-bold text-gold-400 bg-gold-400/10 px-2.5 py-0.5 rounded-full">0 / 5</span>
+            </div>
+
+            <div class="space-y-2.5 text-[13px]">
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer">
+                <input type="checkbox" class="qa-check accent-lime-bright w-4 h-4 mt-0.5">
+                <span class="text-slate-200 leading-relaxed">실제 상품의 형태, 비율, 색상이 왜곡 없이 정확하게 표현되었는가?</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer">
+                <input type="checkbox" class="qa-check accent-lime-bright w-4 h-4 mt-0.5">
+                <span class="text-slate-200 leading-relaxed">배경 소품보다 판매 상품 본체에 시선이 가장 먼저 집중되는가?</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer">
+                <input type="checkbox" class="qa-check accent-lime-bright w-4 h-4 mt-0.5">
+                <span class="text-slate-200 leading-relaxed">바닥 접촉 그림자와 빛 방향이 자연스러워 합성 티가 나지 않는가?</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer">
+                <input type="checkbox" class="qa-check accent-lime-bright w-4 h-4 mt-0.5">
+                <span class="text-slate-200 leading-relaxed">라벨이나 상세 영역에 깨진 글자·가짜 로고·오타가 없는가?</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-navy-950/80 border border-slate-800 cursor-pointer">
+                <input type="checkbox" class="qa-check accent-lime-bright w-4 h-4 mt-0.5">
+                <span class="text-slate-200 leading-relaxed">업로드 채널(스마트스토어 1:1, 상세컷, 배너) 규격과 여백이 적절한가?</span>
+              </label>
+            </div>
+
+            <div id="qa-complete-banner" class="hidden p-3.5 rounded-xl bg-lime-bright/15 border border-lime-bright/50 text-lime-bright text-xs sm:text-sm font-bold text-center">
+              🎉 훌륭합니다! TRACK 02 커머스 제품 사진 검수를 모두 통과했습니다!
+            </div>
+          </div>
+
+          <!-- Right: Saved Prompt Archive -->
+          <div class="lg:col-span-7 glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="text-base font-black text-white flex items-center gap-2 leading-snug">
+                  <i class="fa-solid fa-clock-rotate-left text-gold-400"></i>
+                  <span>내 실습 프롬프트 기록 (<span id="history-count" class="text-lime-bright">0</span>건)</span>
+                </h4>
+                <button type="button" onclick="clearHistory()" class="text-xs text-rose-400 hover:underline font-semibold">기록 전체 삭제</button>
+              </div>
+
+              <div id="history-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+                <!-- Populated by JavaScript -->
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <span>* 실습 기록은 현재 사용 중인 브라우저에 안전하게 임시 저장됩니다.</span>
+              <button type="button" onclick="goToStep(1)" class="text-gold-400 hover:underline font-bold">새 상품 컷 만들기 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =========================================================
+         COMMON 2MAI / KAICP FOOTER
+    ========================================================== -->
+    <footer class="border-t border-slate-800/80 bg-navy-950 py-8 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
+        <div>
+          <p class="text-white font-bold text-sm">2M 인재개발원 · 한국AI크리에이터진흥원 (KAICP)</p>
+          <p class="font-mono text-[11px] text-slate-500 mt-1">
+            Copyright &copy; 2026 2M Human Resources Development Institute (2M HRDI). All rights reserved.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-slate-800 text-slate-300 font-mono">
+            <i class="fa-solid fa-phone text-lime-bright mr-1.5"></i>교육 및 제작문의: 010-2490-9610
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-slate-800 text-gold-400 font-mono">
+            TRACK 02 · AI COMMERCE STUDIO
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-navy-800 border border-lime-bright/60 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-lime-bright"></i>
+    <span id="toast-msg">복사되었습니다!</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT ENGINE
+  ========================================================== -->
+  <script>
+    // Track 02 Access Code Verification (Pattern kept internal, not exposed in UI)
+    const AUTH_REGEX = /^2MAI27_B(00[1-9]|0[1-9]\d|[1-9]\d{2})$/i;
+    const STORAGE_AUTH_KEY = "2mai_track02_auth_code";
+    const STORAGE_HISTORY_KEY = "2mai_track02_history_v1";
+
+    // 10 Core Commerce Product Photography Commands for TRACK 02
+    const COMMANDS = [
+      {
+        cmd: "/productshot",
+        label: "스튜디오 대표 상품컷",
+        icon: "fa-camera",
+        grad: "from-amber-400 via-yellow-500 to-orange-500",
+        desc: "스마트스토어·쿠팡 썸네일과 브랜드 몰 첫 화면에 바로 쓸 수 있는 깔끔하고 신뢰감 있는 대표컷입니다.",
+        persona: "글로벌 커머스 제품 사진작가",
+        subject: "앰버 유리병 고급 비타민 앰플 세럼",
+        context: "깔끔한 파스텔 스톤 스튜디오 배경, 은은하고 정갈한 그림자가 놓인 미니멀 무대",
+        styleExtra: "정교한 라벨 디테일, 부드러운 바닥 접촉 그림자, 선명한 8K 커머스 실사",
+        enStyle: "clean commercial e-commerce studio product photography, sharp label focus, soft contact shadows, 8K photorealism"
+      },
+      {
+        cmd: "/luxuryshot",
+        label: "럭셔리 명품 광고컷",
+        icon: "fa-gem",
+        grad: "from-yellow-500 via-amber-600 to-stone-700",
+        desc: "어두운 톤의 키라이트와 미세한 하이라이트로 백화점·하이엔드 브랜드 화보 같은 아우라를 구현합니다.",
+        persona: "명품 화장품 광고 촬영감독",
+        subject: "은은하게 빛나는 골드 진주 드롭 귀걸이",
+        context: "딥네이비 벨벳 배경과 미세한 골드 림라이트가 고급스럽게 감도는 암실 화보 무드",
+        styleExtra: "미세한 골드 하이라이트, 명품 암실 키라이트 연출, 드라마틱한 명암 대비",
+        enStyle: "high-end luxury brand campaign photography, dark moody studio backdrop, dramatic golden key light, ultra crisp detail"
+      },
+      {
+        cmd: "/podiumshot",
+        label: "포디움 받침대 연출",
+        icon: "fa-cubes",
+        grad: "from-stone-400 via-amber-500 to-orange-600",
+        desc: "대리석·트래버틴·원목 받침대 위에 제품을 올려 공간감과 프리미엄 브랜드 무드를 극대화합니다.",
+        persona: "하이엔드 주얼리 스튜디오 디렉터",
+        subject: "천연 식물성 시어버터 핸드크림 튜브",
+        context: "따뜻한 트래버틴 대리석 받침대 위로 아침 햇살과 나뭇잎 그림자가 드리워진 장면",
+        styleExtra: "천연 대리석 결, 투명 아크릴 빛 투과, 감각적인 매거진 에디토리얼",
+        enStyle: "editorial product photography displayed on geometric marble podium, natural dappled shadow, tactile stone grain"
+      },
+      {
+        cmd: "/splashshot",
+        label: "물방울·스플래시 컷",
+        icon: "fa-droplet",
+        grad: "from-cyan-400 via-sky-500 to-blue-600",
+        desc: "역동적인 물줄기, 얼음, 에센스 방울을 초고속 셔터로 포착해 수분감과 청량함을 강조합니다.",
+        persona: "푸드·음료 스타일링 포토그래퍼",
+        subject: "매트 블랙 진공 스테인리스 텀블러",
+        context: "차가운 얼음 조각과 투명한 물방울 스플래시가 공중에서 튀어오르는 청량한 순간",
+        styleExtra: "맺힌 이슬 물방울, 초고속 셔터 동결, 생동감 있는 유리·수분 굴절광",
+        enStyle: "high-speed splash commercial product shot, frozen crystal water droplets and ice, crisp rim light, refreshing energy"
+      },
+      {
+        cmd: "/colorways",
+        label: "다중 컬러 변형 라인업",
+        icon: "fa-palette",
+        grad: "from-pink-500 via-violet-500 to-indigo-500",
+        desc: "동일한 제품을 블랙·화이트·베이지·골드 등 여러 컬러 옵션으로 나란히 배열해 옵션컷을 만듭니다.",
+        persona: "글로벌 커머스 제품 사진작가",
+        subject: "미니멀 화이트 무선 노이즈캔슬링 헤드셋 (4가지 파스텔 컬러 라인업)",
+        context: "깔끔한 그라데이션 스튜디오 무대에 컬러별 제품이 균형감 있게 정렬된 화면",
+        styleExtra: "부드러운 무광 매트 텍스처, 섬세한 금속 브러시 질감, 완벽한 대칭 구도",
+        enStyle: "lineup of identical product in harmonious pastel colorways, symmetrical studio arrangement, clean matte finish"
+      },
+      {
+        cmd: "/macrotexture",
+        label: "원료·질감 초근접 매크로",
+        icon: "fa-magnifying-glass-plus",
+        grad: "from-emerald-400 via-teal-500 to-cyan-600",
+        desc: "크림의 제형, 가죽의 결, 원단의 짜임, 유리 표면의 물방울을 확대해 품질 신뢰도를 높입니다.",
+        persona: "미니멀 라이프스타일 에디토리얼 작가",
+        subject: "앰버 유리병에서 떨어지는 황금빛 고농축 비타민 세럼 한 방울",
+        context: "부드러운 빛이 투과하는 투명한 원료 질감과 유리 표면의 미세한 결에 집중한 무드",
+        styleExtra: "신선한 원료 질감, 과장 없는 실제 촬영 톤앤매너, 초근접 매크로 심도",
+        enStyle: "extreme macro beauty texture photography, rich glossy serum droplet, sharp tactile material detail, soft backlit glow"
+      },
+      {
+        cmd: "/lifestylecut",
+        label: "실사용 라이프스타일 컷",
+        icon: "fa-mug-hot",
+        grad: "from-orange-400 via-amber-500 to-yellow-500",
+        desc: "실제 카페 테이블·서재·욕실 등 일상 공간 속에 제품을 배치해 고객의 구매 욕구를 자극합니다.",
+        persona: "미니멀 라이프스타일 에디토리얼 작가",
+        subject: "원목 받침대 위 콜드브루 커피 유리병과 얼음 유리잔",
+        context: "오후 햇살이 스며드는 따뜻한 우드 카페 창가 테이블, 자연스러운 일상 감성",
+        styleExtra: "자연광 창가 그림자, 따뜻한 필름 색감, 진정성 있는 라이프스타일 연출",
+        enStyle: "authentic lifestyle product photography in sunlit modern cafe interior, natural morning light, inviting cozy vibe"
+      },
+      {
+        cmd: "/flatlay",
+        label: "탑뷰 플랫레이 구성컷",
+        icon: "fa-border-all",
+        grad: "from-lime-400 via-emerald-500 to-teal-600",
+        desc: "하늘에서 수직(90도)으로 내려다보며 제품과 구성품·소품을 감각적으로 배치한 상세컷입니다.",
+        persona: "푸드·음료 스타일링 포토그래퍼",
+        subject: "스킨케어 3종 세트와 유칼립투스 잎, 천연 원석 소품 구성",
+        context: "정돈된 베이지 린넨 원단 위에 일정한 간격으로 정갈하게 놓인 브랜드 키트",
+        styleExtra: "정확한 수직 탑뷰 정렬, 부드러운 자연광 확산, 깔끔한 매거진 룩북",
+        enStyle: "90-degree overhead flat-lay knolling composition, neat balanced styling on linen fabric, crisp commercial lighting"
+      },
+      {
+        cmd: "/packshot",
+        label: "패키지·언박싱 목업 컷",
+        icon: "fa-box-open",
+        grad: "from-indigo-400 via-violet-500 to-purple-600",
+        desc: "제품 본품과 고급 단상자·쇼핑백·리본을 함께 연출해 선물용·와디즈 펀딩 대표컷으로 활용합니다.",
+        persona: "테크·가전 3D 렌더링 아티스트",
+        subject: "고급 무광 하드박스 패키지 옆에 놓인 무선 노이즈캔슬링 헤드셋 본품",
+        context: "미니멀한 스튜디오 받침대 위에서 정갈한 언박싱 설렘을 전하는 구성",
+        styleExtra: "종이 코팅 및 금박 엣지 질감, 완벽한 박스 원근감, 하이엔드 패키지 목업",
+        enStyle: "premium unboxing packaging mockup shot, matte rigid box alongside hero product, tactile paper grain, refined shadows"
+      },
+      {
+        cmd: "/floating",
+        label: "무중력 플로팅 연출컷",
+        icon: "fa-feather-pointed",
+        grad: "from-fuchsia-500 via-purple-600 to-sky-500",
+        desc: "제품과 원료 오브제가 공중에 떠 있는 듯한 초현실 구도로 SNS 광고 클릭률을 끌어올립니다.",
+        persona: "테크·가전 3D 렌더링 아티스트",
+        subject: "공중에 기울어져 떠오른 고급 앰플 병과 주변에 흩날리는 황금빛 물방울·감귤 슬라이스",
+        context: "입체적인 그라데이션 스튜디오 공간 속에서 중력을 거스르는 역동적인 광고 무드",
+        styleExtra: "정밀한 3D 부유 균형, 맑은 빛 반사, 시선을 사로잡는 히어로 배너 구도",
+        enStyle: "surreal zero-gravity floating product photography, levitating botanical ingredients, dynamic tilt, vibrant commercial render"
+      }
+    ];
+
+    // 8 Practical Commerce FIX Tuning Cards for STEP 05
+    const FIX_CARDS = [
+      { id: "fix1", title: "원본 제품 형태 고정", icon: "fa-lock", text: "방금 생성한 배경과 조명은 그대로 유지하되, 주인공 상품의 실제 형태·뚜껑 모양·비율·색상은 원본 사진과 100% 똑같이 맞춰줘." },
+      { id: "fix2", title: "카피라이팅 여백 확보", icon: "fa-expand", text: "배너 제목과 할인 문구를 넣을 수 있도록 상품을 화면 한쪽으로 살짝 옮기고 반대쪽에 깔끔하고 단정한 여백을 넓혀줘." },
+      { id: "fix3", title: "유리·금속 반사광 정리", icon: "fa-gem", text: "제품 표면의 지저분하거나 너무 강한 하얀 반사광을 부드럽게 정리하고, 윤곽을 살리는 고급스러운 긴 림라이트만 남겨줘." },
+      { id: "fix4", title: "자연스러운 접촉 그림자", icon: "fa-cloud", text: "상품이 공중에 떠 보이지 않도록 받침대와 닿는 바닥면에 실제 스튜디오 촬영 같은 깊고 부드러운 접촉 그림자를 추가해줘." },
+      { id: "fix5", title: "물방울·원료 생동감 업", icon: "fa-droplet", text: "상품 주변의 물방울, 얼음, 자연 원료 오브제를 더 투명하고 신선하게 표현해서 수분감과 식욕/구매 욕구를 자극해줘." },
+      { id: "fix6", title: "배경 소품 덜어내기", icon: "fa-eraser", text: "시선이 분산되지 않도록 배경에 놓인 불필요한 장식 소품들을 절반 이상 제거하고 미니멀하고 고급스러운 구도로 정리해줘." },
+      { id: "fix7", title: "상세페이지 톤 통일", icon: "fa-swatchbook", text: "전체 색온도와 채도를 너무 튀지 않게 조율해서 브랜드 상세페이지 전반에 일관되게 녹아드는 차분한 고급 톤으로 맞춰줘." },
+      { id: "fix8", title: "깨진 라벨 글자 정리", icon: "fa-font", text: "제품 라벨이나 배경에 생긴 알아볼 수 없는 깨진 영문·기호·워터마크를 모두 깔끔하게 지우고 깨끗한 표면으로 다듬어줘." }
+    ];
+
+    // App State (Commerce Tailored: Lighting + Stage/Props + Camera Angle)
+    let state = {
+      step: 1,
+      selectedCmdIndex: 0,
+      ratio: "1:1",
+      lighting: "부드러운 소프트박스 확산 조명",
+      lightingEn: "soft diffused studio softbox lighting",
+      props: "화이트 대리석 원형 포디움",
+      propsEn: "white marble cylindrical podium",
+      camera: "정면 아이레벨 히어로 샷",
+      cameraEn: "eye-level front hero product shot",
+      selectedFixes: []
+    };
+
+    // =========================================================
+    // AUTHENTICATION LOGIC (No alert/confirm, safe localStorage)
+    // =========================================================
+    const authGate = document.getElementById("auth-gate");
+    const mainApp = document.getElementById("main-app");
+    const authForm = document.getElementById("auth-form");
+    const authInput = document.getElementById("auth-code-input");
+    const authError = document.getElementById("auth-error-msg");
+    const headerAuthCode = document.getElementById("header-auth-code");
+
+    function unlockApp(code) {
+      const normalized = code.toUpperCase().trim();
+      try {
+        localStorage.setItem(STORAGE_AUTH_KEY, normalized);
+      } catch (e) {}
+      headerAuthCode.textContent = normalized;
+      authGate.classList.add("hidden");
+      mainApp.classList.remove("hidden");
+    }
+
+    function checkSavedAuth() {
+      try {
+        const saved = localStorage.getItem(STORAGE_AUTH_KEY);
+        if (saved && AUTH_REGEX.test(saved)) {
+          unlockApp(saved);
+          return;
+        }
+      } catch (e) {}
+      authGate.classList.remove("hidden");
+      mainApp.classList.add("hidden");
+      setTimeout(() => authInput.focus(), 100);
+    }
+
+    authForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = authInput.value.trim().toUpperCase();
+      if (AUTH_REGEX.test(val)) {
+        authError.classList.add("hidden");
+        unlockApp(val);
+        showToast(`${val} 인증 완료! TRACK 02 커머스 스튜디오에 오신 것을 환영합니다.`);
+      } else {
+        authError.classList.remove("hidden");
+        authInput.focus();
+      }
+    });
+
+    function logoutAuth() {
+      try {
+        localStorage.removeItem(STORAGE_AUTH_KEY);
+      } catch (e) {}
+      authInput.value = "";
+      authError.classList.add("hidden");
+      authGate.classList.remove("hidden");
+      mainApp.classList.add("hidden");
+    }
+
+    // =========================================================
+    // 6-STEP NAVIGATION
+    // =========================================================
+    function goToStep(stepNum) {
+      state.step = stepNum;
+      document.querySelectorAll(".step-panel").forEach(p => p.classList.add("hidden"));
+      const targetPanel = document.getElementById(`step-${stepNum}`);
+      if (targetPanel) targetPanel.classList.remove("hidden");
+
+      document.querySelectorAll(".step-tab").forEach(tab => {
+        const s = Number(tab.getAttribute("data-step"));
+        tab.classList.toggle("active", s === stepNum);
+      });
+
+      updateAllPrompts();
+      if (stepNum === 6) renderHistory();
+      window.scrollTo({ top: 180, behavior: "smooth" });
+    }
+
+    // =========================================================
+    // STEP 01 COMMAND GALLERY RENDERING
+    // =========================================================
+    function renderCommandGrid() {
+      const grid = document.getElementById("command-grid");
+      grid.innerHTML = "";
+      COMMANDS.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        // 확대된 텍스트가 균형 있게 보이도록 가운데 정렬과 상하 여백 조정
+        btn.className = `cmd-card text-center flex flex-col items-center justify-center py-4 px-2.5 sm:px-3.5 rounded-xl border ${idx === state.selectedCmdIndex ? "active" : ""}`;
+        btn.innerHTML = `
+          <span class="block w-full text-sm sm:text-[15px] font-semibold opacity-90 font-sans break-keep leading-snug">${item.label}</span>
+          <span class="block w-full font-mono text-[13px] sm:text-base font-bold mt-1 tracking-tight whitespace-nowrap">${item.cmd}</span>
+        `;
+        btn.addEventListener("click", () => selectCommand(idx, true));
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectCommand(idx, populateFields = false) {
+      state.selectedCmdIndex = idx;
+      const item = COMMANDS[idx];
+
+      document.querySelectorAll(".cmd-card").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+
+      document.getElementById("current-cmd-badge").textContent = `${item.label} (${item.cmd})`;
+      document.getElementById("step2-cmd-tag").textContent = `${item.cmd} 연동됨`;
+      document.getElementById("preview-title").textContent = item.label;
+      document.getElementById("preview-desc").textContent = item.desc;
+
+      const iconBox = document.getElementById("preview-icon-box");
+      iconBox.className = `w-16 h-20 rounded-2xl bg-gradient-to-tr ${item.grad} flex-shrink-0 flex items-center justify-center text-white text-2xl shadow-lg`;
+      iconBox.innerHTML = `<i class="fa-solid ${item.icon}"></i>`;
+
+      if (populateFields) {
+        document.getElementById("input-persona").value = item.persona;
+        document.getElementById("input-subject").value = item.subject;
+        document.getElementById("input-context").value = item.context;
+        document.getElementById("input-style-extra").value = item.styleExtra;
+      }
+
+      updateAllPrompts();
+    }
+
+    // =========================================================
+    // PROMPT BUILDER ENGINE
+    // =========================================================
+    function getNegativeConstraints() {
+      const ko = [];
+      const en = [];
+      document.querySelectorAll(".neg-check:checked").forEach(cb => {
+        ko.push(cb.value);
+        en.push(cb.getAttribute("data-en"));
+      });
+      return { ko, en };
+    }
+
+    function updateAllPrompts() {
+      const item = COMMANDS[state.selectedCmdIndex];
+      const persona = document.getElementById("input-persona").value.trim() || item.persona;
+      const subject = document.getElementById("input-subject").value.trim() || item.subject;
+      const context = document.getElementById("input-context").value.trim() || item.context;
+      const styleExtra = document.getElementById("input-style-extra").value.trim() || item.styleExtra;
+      const neg = getNegativeConstraints();
+
+      // 1. Slash Command Standard Format
+      const cmdPrompt = `${item.cmd} [상품명] ${subject} --무대 '${context}' --받침대 '${state.props}' --조명 '${state.lighting}' --화각 '${state.camera}' --질감 '${styleExtra}' --비율 ${state.ratio}`;
+
+      // 2. Korean Full P.T.C.S.F. Commercial Directing Prompt
+      const koPrompt = [
+        `[역할] 당신은 세계적인 '${persona}'입니다.`,
+        `[촬영 상품] '${subject}' 제품을 고급 커머스 광고컷으로 촬영·생성해 주세요.`,
+        `[배경·무드] ${context}`,
+        `[받침대·조명·화각] 무대: ${state.props} / 조명: ${state.lighting} / 화각: ${state.camera}`,
+        `[콘셉트·질감] ${item.label}(${item.cmd}) 스타일을 중심으로, ${styleExtra}`,
+        `[활용 비율] ${state.ratio} 비율 구도`,
+        neg.ko.length ? `[품질·상품보호] ${neg.ko.join(", ")}` : ""
+      ].filter(Boolean).join("\n");
+
+      // 3. English Global Prompt
+      const enPrompt = `Act as a luxury commercial product photographer. Shoot (${subject}) staged on (${state.props}), set in (${context}). Concept: ${item.enStyle}. Lighting: ${state.lightingEn}. Camera angle: ${state.cameraEn}.${neg.en.length ? " Commercial rules: " + neg.en.join(", ") + "." : ""} --ar ${state.ratio} --v 6.1`;
+
+      document.getElementById("step1-live-prompt").textContent = cmdPrompt;
+      document.getElementById("out-korean").textContent = koPrompt;
+      document.getElementById("out-command").textContent = cmdPrompt;
+      document.getElementById("out-english").textContent = enPrompt;
+    }
+
+    // =========================================================
+    // CONTROLS INITIALIZATION
+    // =========================================================
+    function initControls() {
+      ["input-persona", "input-subject", "input-context", "input-style-extra"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateAllPrompts);
+      });
+
+      document.querySelectorAll(".chip-fill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.parentElement.getAttribute("data-target");
+          const inputEl = document.getElementById(targetId);
+          if (inputEl) {
+            inputEl.value = btn.textContent.trim();
+            updateAllPrompts();
+            showToast("예시가 입력되었습니다.");
+          }
+        });
+      });
+
+      document.querySelectorAll("#ratio-group .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#ratio-group .pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.ratio = btn.getAttribute("data-ratio");
+          updateAllPrompts();
+        });
+      });
+
+      document.querySelectorAll("#lighting-group .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#lighting-group .pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.lighting = btn.getAttribute("data-val");
+          state.lightingEn = btn.getAttribute("data-en");
+          updateAllPrompts();
+        });
+      });
+
+      document.querySelectorAll("#props-group .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#props-group .pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.props = btn.getAttribute("data-val");
+          state.propsEn = btn.getAttribute("data-en");
+          updateAllPrompts();
+        });
+      });
+
+      document.querySelectorAll("#camera-group .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#camera-group .pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.camera = btn.getAttribute("data-val");
+          state.cameraEn = btn.getAttribute("data-en");
+          updateAllPrompts();
+        });
+      });
+
+      document.querySelectorAll(".neg-check").forEach(cb => {
+        cb.addEventListener("change", updateAllPrompts);
+      });
+
+      // Render FIX cards
+      const fixGrid = document.getElementById("fix-card-grid");
+      fixGrid.innerHTML = "";
+      FIX_CARDS.forEach(card => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.fixId = card.id;
+        btn.className = "fix-card text-left p-4 rounded-2xl bg-navy-900 border border-slate-800 hover:border-gold-400 transition-all space-y-2";
+        btn.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-navy-800 text-gold-400 flex items-center justify-center text-sm">
+              <i class="fa-solid ${card.icon}"></i>
+            </span>
+            <span class="fix-check-badge text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">선택</span>
+          </div>
+          <h5 class="text-sm font-bold text-white leading-snug">${card.title}</h5>
+          <p class="text-xs text-slate-400 leading-relaxed">${card.text}</p>
+        `;
+        btn.addEventListener("click", () => toggleFixCard(card.id, btn));
+        fixGrid.appendChild(btn);
+      });
+
+      document.querySelectorAll(".qa-check").forEach(cb => {
+        cb.addEventListener("change", updateQaScore);
+      });
+    }
+
+    function toggleFixCard(id, btnEl) {
+      const exists = state.selectedFixes.includes(id);
+      if (exists) {
+        state.selectedFixes = state.selectedFixes.filter(x => x !== id);
+        btnEl.classList.remove("border-lime-bright", "bg-lime-bright/10");
+        btnEl.classList.add("border-slate-800", "bg-navy-900");
+        const badge = btnEl.querySelector(".fix-check-badge");
+        badge.textContent = "선택";
+        badge.className = "fix-check-badge text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400";
+      } else {
+        state.selectedFixes.push(id);
+        btnEl.classList.add("border-lime-bright", "bg-lime-bright/10");
+        btnEl.classList.remove("border-slate-800", "bg-navy-900");
+        const badge = btnEl.querySelector(".fix-check-badge");
+        badge.textContent = "적용됨";
+        badge.className = "fix-check-badge text-[10px] font-mono px-2 py-0.5 rounded bg-lime-bright text-navy-950 font-bold";
+      }
+      renderFixOutput();
+    }
+
+    function renderFixOutput() {
+      const box = document.getElementById("fix-output-box");
+      if (state.selectedFixes.length === 0) {
+        box.textContent = "위 수정 카드를 클릭하면 AI 채팅창에 바로 이어서 보낼 수 있는 수정 지시문이 여기에 조합됩니다.";
+        return;
+      }
+      const lines = state.selectedFixes.map((id, i) => {
+        const found = FIX_CARDS.find(c => c.id === id);
+        return `${i + 1}. ${found.text}`;
+      });
+      box.textContent = `방금 생성한 상품 광고컷을 바탕으로 아래 사항을 반영해서 다시 보정해줘:\n` + lines.join("\n");
+    }
+
+    function clearFixSelection() {
+      state.selectedFixes = [];
+      document.querySelectorAll(".fix-card").forEach(btn => {
+        btn.classList.remove("border-lime-bright", "bg-lime-bright/10");
+        btn.classList.add("border-slate-800", "bg-navy-900");
+        const badge = btn.querySelector(".fix-check-badge");
+        badge.textContent = "선택";
+        badge.className = "fix-check-badge text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400";
+      });
+      renderFixOutput();
+    }
+
+    function applyRandomPreset() {
+      const randomIdx = Math.floor(Math.random() * COMMANDS.length);
+      selectCommand(randomIdx, true);
+      showToast(`'${COMMANDS[randomIdx].label}' 추천 예시가 채워졌습니다.`);
+    }
+
+    function updateQaScore() {
+      const checkedCount = document.querySelectorAll(".qa-check:checked").length;
+      document.getElementById("check-score-badge").textContent = `${checkedCount} / 5`;
+      const banner = document.getElementById("qa-complete-banner");
+      if (checkedCount === 5) {
+        banner.classList.remove("hidden");
+        showToast("🎉 셀프 검수 5/5 완료! 바로 상세페이지에 올려보세요!");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    // =========================================================
+    // COPY & ARCHIVE HISTORY (iFrame-safe execCommand copy)
+    // =========================================================
+    function copyRawText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyTextById(elId, label) {
+      const text = document.getElementById(elId).textContent.trim();
+      copyRawText(text);
+      showToast(`${label}가 클립보드에 복사되었습니다.`);
+    }
+
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function copyAndSavePrompt(elId, typeLabel) {
+      const text = document.getElementById(elId).textContent.trim();
+      copyRawText(text);
+
+      const item = COMMANDS[state.selectedCmdIndex];
+      const now = new Date();
+      const timeStr = now.toISOString().slice(0, 10) + " " + now.toTimeString().slice(0, 5);
+      const record = {
+        id: Date.now(),
+        time: timeStr,
+        cmd: item.cmd,
+        styleLabel: item.label,
+        type: typeLabel,
+        ratio: state.ratio,
+        prompt: text
+      };
+
+      try {
+        const list = getHistory();
+        list.unshift(record);
+        localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(list.slice(0, 30)));
+      } catch (e) {}
+      renderHistory();
+      showToast(`${typeLabel} 복사 완료! (STEP 06 실습 기록에 저장됨)`);
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      document.getElementById("history-count").textContent = list.length;
+      const container = document.getElementById("history-list");
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 rounded-xl bg-navy-950/60 border border-dashed border-slate-800 text-center text-xs text-slate-500">
+            아직 저장된 상품촬영 프롬프트가 없습니다.<br>
+            STEP 04에서 프롬프트를 복사하면 자동으로 기록됩니다.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = "";
+      list.forEach(rec => {
+        const div = document.createElement("div");
+        div.className = "p-3.5 rounded-xl bg-navy-950/90 border border-slate-800 space-y-2";
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-mono font-bold text-lime-bright bg-lime-bright/10 px-2 py-0.5 rounded">${rec.cmd}</span>
+              <span class="text-slate-300 font-semibold">${rec.type}</span>
+              <span class="text-slate-500 font-mono">${rec.ratio}</span>
+            </div>
+            <span class="text-slate-500 font-mono">${rec.time}</span>
+          </div>
+          <p class="text-xs sm:text-[13px] text-slate-300 line-clamp-2 leading-relaxed">${rec.prompt.replace(/</g, "&lt;")}</p>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" class="hist-copy px-2.5 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-gold-400 text-xs font-bold">다시 복사</button>
+            <button type="button" class="hist-del px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-bold">삭제</button>
+          </div>
+        `;
+        div.querySelector(".hist-copy").addEventListener("click", () => {
+          copyRawText(rec.prompt);
+          showToast("저장된 프롬프트를 다시 복사했습니다.");
+        });
+        div.querySelector(".hist-del").addEventListener("click", () => {
+          try {
+            const updated = getHistory().filter(x => x.id !== rec.id);
+            localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(updated));
+          } catch (e) {}
+          renderHistory();
+        });
+        container.appendChild(div);
+      });
+    }
+
+    function clearHistory() {
+      try {
+        localStorage.removeItem(STORAGE_HISTORY_KEY);
+      } catch (e) {}
+      renderHistory();
+      showToast("실습 기록이 초기화되었습니다.");
+    }
+
+    function downloadHistoryTxt() {
+      const list = getHistory();
+      let authCode = "GUEST";
+      try {
+        authCode = localStorage.getItem(STORAGE_AUTH_KEY) || "GUEST";
+      } catch (e) {}
+
+      if (list.length === 0) {
+        showToast("먼저 STEP 04에서 프롬프트를 복사·저장해 주세요.");
+        return;
+      }
+      let content = `=====================================================\n`;
+      content += `2M 인재개발원 · 한국AI크리에이터진흥원\n`;
+      content += `TRACK 02: 커머스 제품 사진 & 명품 연출 실습 기록\n`;
+      content += `인증번호: ${authCode} | 출력일: ${new Date().toLocaleString("ko-KR")}\n`;
+      content += `=====================================================\n\n`;
+
+      list.forEach((rec, i) => {
+        content += `[#${list.length - i}] ${rec.time} | ${rec.cmd} (${rec.styleLabel}) | ${rec.type} | 비율 ${rec.ratio}\n`;
+        content += `${rec.prompt}\n`;
+        content += `-----------------------------------------------------\n\n`;
+      });
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `2MAI_TRACK02_실습기록_${authCode}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("실습 기록 파일(.TXT) 다운로드가 시작되었습니다.");
+    }
+
+    function resetAllPractice() {
+      selectCommand(0, true);
+      state.ratio = "1:1";
+      state.lighting = "부드러운 소프트박스 확산 조명";
+      state.lightingEn = "soft diffused studio softbox lighting";
+      state.props = "화이트 대리석 원형 포디움";
+      state.propsEn = "white marble cylindrical podium";
+      state.camera = "정면 아이레벨 히어로 샷";
+      state.cameraEn = "eye-level front hero product shot";
+
+      document.querySelectorAll("#ratio-group .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll("#lighting-group .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll("#props-group .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll("#camera-group .pill-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll(".neg-check").forEach(cb => cb.checked = true);
+      document.querySelectorAll(".qa-check").forEach(cb => cb.checked = false);
+
+      updateQaScore();
+      clearFixSelection();
+      updateAllPrompts();
+      goToStep(1);
+      showToast("모든 실습 항목이 초기 상태로 리셋되었습니다.");
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden", "toast-show");
+      void toast.offsetWidth;
+      toast.classList.add("toast-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2600);
+    }
+
+    // Initialize Application
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCommandGrid();
+      initControls();
+      selectCommand(0, true);
+      renderHistory();
+      checkSavedAuth();
+    });
+  </script>
+</body>
+</html>
